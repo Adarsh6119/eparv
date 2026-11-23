@@ -3,15 +3,10 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import React from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   BookOpen,
   Calendar,
-  CheckCircle2,
   Clock,
-  HelpCircle,
-  Share2,
-  Sparkles,
   User,
 } from 'lucide-react'
 
@@ -62,16 +57,18 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   if (decodedSlug in GUIDES) {
     const guide = GUIDES[decodedSlug]
     const canonical = `${getServerSideURL()}/posts/${guide.slug}`
+    const metaTitle = guide.metaTitle || `${guide.title} | Eparv Guide`
+    const metaDescription = guide.metaDescription || guide.directAnswer
 
     return {
-      title: `${guide.title} | Eparv Guide`,
-      description: guide.directAnswer,
+      title: metaTitle,
+      description: metaDescription,
       alternates: {
         canonical,
       },
       openGraph: mergeOpenGraph({
-        title: guide.title,
-        description: guide.directAnswer,
+        title: metaTitle,
+        description: metaDescription,
         url: canonical,
       }),
     }
@@ -116,8 +113,8 @@ export default async function GuidePostPage({ params: paramsPromise }: Args) {
     const articleSchema = {
       '@context': 'https://schema.org',
       '@type': 'Article',
-      headline: guide.title,
-      description: guide.directAnswer,
+      headline: guide.metaTitle || guide.title,
+      description: guide.metaDescription || guide.directAnswer,
       datePublished: guide.lastReviewedDate,
       dateModified: guide.lastReviewedDate,
       author: {
@@ -224,8 +221,20 @@ export default async function GuidePostPage({ params: paramsPromise }: Args) {
             </div>
           </header>
 
+          {/* Editorial Disclosure */}
+          {guide.disclosure && (
+            <div className="my-6 rounded-xl border border-border/80 bg-muted/40 p-4 text-xs text-muted-foreground leading-relaxed">
+              <span className="font-bold text-foreground">Disclosure: </span>
+              {guide.disclosure}
+            </div>
+          )}
+
           {/* Direct Answer Block (Under 60 words, upfront) */}
-          <DirectAnswer text={guide.directAnswer} className="my-8" />
+          <DirectAnswer
+            text={guide.directAnswer}
+            keyPoints={guide.directAnswerKeyPoints}
+            className="my-8"
+          />
 
           {/* Commercial / Money Page Intent CTAs */}
           {guide.moneyPageLinks.length > 0 && (
@@ -250,13 +259,74 @@ export default async function GuidePostPage({ params: paramsPromise }: Args) {
           {/* Guide Sections */}
           <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8 my-10">
             {guide.sections.map((section, idx) => (
-              <section key={idx} className="space-y-3">
+              <section key={idx} className="space-y-4">
                 <h2 className="text-2xl font-bold tracking-tight text-foreground">
                   {section.heading}
                 </h2>
-                <p className="text-base text-muted-foreground leading-relaxed whitespace-pre-line">
-                  {section.body}
-                </p>
+                {section.body && (
+                  <p className="text-base text-muted-foreground leading-relaxed whitespace-pre-line">
+                    {section.body}
+                  </p>
+                )}
+                {section.table && (
+                  <div className="my-6 overflow-x-auto rounded-xl border border-border shadow-sm">
+                    <table className="w-full text-left text-sm border-collapse">
+                      <thead className="bg-muted/70 text-xs uppercase tracking-wider text-muted-foreground font-semibold border-b border-border">
+                        <tr>
+                          {section.table.headers.map((th, hIdx) => (
+                            <th key={hIdx} className="px-4 py-3.5 whitespace-nowrap">
+                              {th}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border bg-card">
+                        {section.table.rows.map((row, rIdx) => (
+                          <tr key={rIdx} className="hover:bg-muted/30 transition-colors">
+                            {row.map((cell, cIdx) => (
+                              <td
+                                key={cIdx}
+                                className={`px-4 py-3 text-sm ${
+                                  cIdx === 0
+                                    ? 'font-bold text-foreground'
+                                    : cIdx === 1
+                                    ? 'font-semibold text-primary'
+                                    : 'text-muted-foreground'
+                                }`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    {section.table.caption && (
+                      <div className="bg-muted/30 px-4 py-2.5 text-xs text-muted-foreground border-t border-border/60">
+                        {section.table.caption}
+                      </div>
+                    )}
+                  </div>
+                )}
+                {section.afterTableBody && (
+                  <p className="text-base text-muted-foreground leading-relaxed whitespace-pre-line">
+                    {section.afterTableBody}
+                  </p>
+                )}
+                {section.subsections && section.subsections.length > 0 && (
+                  <div className="space-y-4 pt-2">
+                    {section.subsections.map((sub, sIdx) => (
+                      <div key={sIdx} className="space-y-2">
+                        <h3 className="text-lg font-semibold text-foreground">
+                          {sub.subheading}
+                        </h3>
+                        <p className="text-base text-muted-foreground leading-relaxed whitespace-pre-line">
+                          {sub.body}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </section>
             ))}
           </div>
@@ -286,6 +356,7 @@ export default async function GuidePostPage({ params: paramsPromise }: Args) {
   }
 
   // 2. Fallback to Payload CMS Post
+  let cmsPost: any = null
   try {
     const payload = await getPayload({ config: configPromise })
     const result = await payload.find({
@@ -293,22 +364,22 @@ export default async function GuidePostPage({ params: paramsPromise }: Args) {
       limit: 1,
       where: { slug: { equals: decodedSlug } },
     })
-
-    const post = result.docs?.[0]
-    if (post) {
-      return (
-        <article className="pb-16 pt-16">
-          <div className="container max-w-4xl">
-            <PostHero post={post as any} />
-            <div className="mt-8">
-              <RichText data={post.content as any} enableGutter={false} />
-            </div>
-          </div>
-        </article>
-      )
-    }
-  } catch (e) {
+    cmsPost = result.docs?.[0] || null
+  } catch (_err) {
     // ignore
+  }
+
+  if (cmsPost) {
+    return (
+      <article className="pb-16 pt-16">
+        <div className="container max-w-4xl">
+          <PostHero post={cmsPost as any} />
+          <div className="mt-8">
+            <RichText data={cmsPost.content as any} enableGutter={false} />
+          </div>
+        </div>
+      </article>
+    )
   }
 
   notFound()

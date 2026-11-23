@@ -1,6 +1,18 @@
+export interface GuideTable {
+  headers: string[]
+  rows: string[][]
+  caption?: string
+}
+
 export interface GuideSection {
   heading: string
-  body: string
+  body?: string
+  table?: GuideTable
+  afterTableBody?: string
+  subsections?: {
+    subheading: string
+    body: string
+  }[]
 }
 
 export interface GuideFaq {
@@ -20,6 +32,10 @@ export interface GuidePost {
   lastReviewedDate: string
   readTimeMinutes: number
   directAnswer: string
+  directAnswerKeyPoints?: string[]
+  disclosure?: string
+  metaTitle?: string
+  metaDescription?: string
   moneyPageLinks: { anchor: string; url: string }[]
   siblingPostSlugs: string[]
   sections: GuideSection[]
@@ -147,7 +163,7 @@ export const GUIDES: Record<string, GuidePost> = {
       { anchor: 'compare all Eparv models', url: '/electric-cycles' },
       { anchor: 'test ride at your doorstep', url: '/book-test-ride' },
     ],
-    siblingPostSlugs: ['electric-cycles-explained', 'electric-cycle-running-cost-per-km'],
+    siblingPostSlugs: ['best-electric-cycle-in-india', 'electric-cycles-explained', 'electric-cycle-running-cost-per-km'],
     sections: [
       {
         heading: '1. Motor Wattage & Legal Compliance',
@@ -423,7 +439,11 @@ export const GUIDES: Record<string, GuidePost> = {
       { anchor: 'Eparv electric cycle lineup', url: '/electric-cycles' },
       { anchor: 'book a free test ride', url: '/book-test-ride' },
     ],
-    siblingPostSlugs: ['five-questions-before-buying-an-electric-cycle', 'electric-cycles-explained'],
+    siblingPostSlugs: [
+      'best-electric-cycle-in-india',
+      'five-questions-before-buying-an-electric-cycle',
+      'electric-cycles-explained',
+    ],
     sections: [
       {
         heading: 'Head-to-Head Specification Comparison: Eparv Panther vs EMotorad X1',
@@ -492,6 +512,327 @@ Choose Eparv Panther if:
         question: 'What is the warranty difference between Eparv Panther and EMotorad X1?',
         answer:
           'Both provide 5-year frame warranties and 1-year battery warranties. However, Eparv provides a 2-year (24-month) warranty on the BLDC hub motor, whereas EMotorad provides a 1-year (12-month) motor warranty.',
+      },
+    ],
+  },
+
+  'best-electric-cycle-in-india': {
+    slug: 'best-electric-cycle-in-india',
+    url: '/posts/best-electric-cycle-in-india',
+    title: 'Best Electric Cycle in India 2026: Top 7 Compared (Price, Range, Warranty)',
+    metaTitle: 'Best Electric Cycle in India 2026: Top 7 Compared (Price, Range, Warranty)',
+    metaDescription:
+      'Compare the top 7 electric cycles in India for 2026 by price, range and warranty. Find the best e-cycle for your budget, then book a free test ride.',
+    isPillar: true,
+    primaryKeyword: 'best electric cycle in india 2026',
+    secondaryKeywords: [
+      'best electric cycle in india',
+      'top electric cycles in india 2026',
+      'electric cycle price range warranty',
+      'eparv satya review',
+      'eparv lahari 110 km',
+    ],
+    author: 'Eparv Product Team',
+    authorRole: 'EV Mobility & Product Evaluation Group',
+    lastReviewedDate: '2026-11-23',
+    readTimeMinutes: 9,
+    disclosure:
+      'Eparv makes electric cycles, and two of the seven cycles below are ours. We have tried to judge every cycle on the same checklist, use the brands\' own published numbers where available, and say plainly where a different cycle is the better fit. Prices and specs change often, so please confirm on the brand\'s official page before you buy.',
+    directAnswer:
+      'There is no single best electric cycle for everyone. The right one depends on your daily distance, your budget, and how much you value after-sales support.',
+    directAnswerKeyPoints: [
+      'Best value all-rounder: Eparv Satya (around ₹21,000, up to 55 km claimed)',
+      'Best for long-distance riders: Eparv Lahari (up to 110 km in pedal-assist mode under ideal conditions)',
+      'Best for mountain-bike styling and online buying: EMotorad T-Rex Air',
+      'Best for a large brand and dealer presence: Hero Lectro H5',
+      'Best budget option with a chain drive: Stryder Amped 27.5T',
+      'Best for choosing between battery variants: Motovolt Kivo 24',
+      'Best simple hybrid at an entry price: Voltebyk Hybrid 7.8Ah',
+    ],
+    moneyPageLinks: [
+      { anchor: 'book a free test ride', url: '/book-test-ride' },
+      { anchor: 'compare all Eparv models', url: '/electric-cycles' },
+      { anchor: 'Eparv Satya (₹21,000)', url: '/electric-cycles/eparv-satya' },
+      { anchor: 'Eparv Lahari 110 km', url: '/electric-cycles/eparv-lahari' },
+    ],
+    siblingPostSlugs: [
+      'eparv-vs-emotorad-electric-cycle',
+      'five-questions-before-buying-an-electric-cycle',
+      'electric-cycles-explained',
+      'electric-cycle-real-range-pas-vs-throttle',
+    ],
+    sections: [
+      {
+        heading: 'Top 7 Electric Cycles in India (2026) at a Glance',
+        body: 'Here is how India\'s leading electric cycles compare side-by-side across retail pricing, claimed real-world range, motor configuration, and manufacturer warranty coverage:',
+        table: {
+          headers: [
+            '#',
+            'Electric Cycle',
+            'Approx. Price',
+            'Claimed Range',
+            'Motor',
+            'Warranty (as published)',
+          ],
+          rows: [
+            [
+              '1',
+              'Eparv Satya',
+              '₹21,000',
+              'Up to 55 km',
+              '250W BLDC hub',
+              '5 yrs frame, 24 months motor, 12 months battery',
+            ],
+            [
+              '2',
+              'EMotorad T-Rex Air',
+              '₹35,000–37,500',
+              '~50 km',
+              '250W, 10.2Ah battery',
+              'Varies by seller; confirm at purchase',
+            ],
+            [
+              '3',
+              'Hero Lectro H5',
+              '~₹29,000',
+              '~30 km',
+              '250W',
+              '60 months frame, 12 months battery (per retailer listing)',
+            ],
+            [
+              '4',
+              'Eparv Lahari',
+              '₹25,999',
+              'Up to 110 km (pedal assist)',
+              'See model page',
+              '5 yrs frame, 24 months motor, 12 months battery',
+            ],
+            [
+              '5',
+              'Stryder Amped 27.5T',
+              '~₹24,500',
+              'Up to 35 km',
+              '8.7Ah battery, throttle mode',
+              'Confirm with brand',
+            ],
+            [
+              '6',
+              'Motovolt Kivo 24',
+              '₹33,000–45,700 (by variant)',
+              'Varies by variant',
+              'Varies',
+              'Confirm with brand',
+            ],
+            [
+              '7',
+              'Voltebyk Hybrid 7.8Ah',
+              '~₹24,990',
+              'Confirm with brand',
+              '36V 7.8Ah battery',
+              'Confirm with brand',
+            ],
+          ],
+          caption:
+            'Prices are approximate market prices seen in October–November 2026 and can differ by city, seller and offers. "Claimed range" is what the brand states under ideal conditions, not a guarantee.',
+        },
+      },
+      {
+        heading: 'How We Compared These Electric Cycles',
+        body: `A good comparison should be repeatable. We scored each cycle on the same five points:
+
+1. Price against what you get: motor, battery, brakes, frame and display for the money.
+2. Range: the brand's claim, and how realistic it is for city riding.
+3. Warranty: frame, motor and battery are three separate promises. The battery is the costliest part to replace, so its cover matters most.
+4. Service and availability: can you get spares, a technician or a dealer near you?
+5. Legal comfort: does the cycle stay within the low-speed rules, so you do not need a licence or registration?`,
+      },
+      {
+        heading: '1. Eparv Satya: Best Value All-Rounder',
+        body: `Price: around ₹21,000 | Range: up to 55 km | Motor: 250W BLDC hub | Battery: 36V, 6.6Ah or 7.8Ah detachable Li-ion | Top speed: 25 km/h | Charging: 2–3 hours
+
+The Satya is built for the rider who wants a dependable everyday cycle without paying for features they will not use. It has a 250W hub motor, dual disc brakes, a detachable battery you can carry upstairs to charge at home, and a reinforced frame. The 5-year frame warranty is one of the longer frame promises in this price range.
+
+• Design and build: The Satya is a city commuter with knobby trail tyres, which grip better than slick tyres on broken roads and wet patches. The frame is reinforced, and Eparv lists a payload of roughly 110–140 kg, so it handles an adult rider with a bag or small cargo. It comes in a purple metallic finish and arrives about 95% pre-assembled, so setup is mostly fitting the pedals and straightening the handlebar.
+• Motor and battery: The 250W BLDC hub motor gives instant pull from a standstill, which helps at traffic signals and on flyover climbs. The battery is a 36V Li-ion NMC pack (6.6Ah or 7.8Ah) that detaches with a key, so you can charge it indoors on any standard 5A socket in about 2–3 hours. The larger 7.8Ah pack is the better choice if your daily round trip is above 20 km.
+• Safety and daily use: Dual disc brakes are fitted, along with a motor cut-off that stops the motor the moment you squeeze the brake lever. A digital LCD shows speed and battery level. Eparv states the wiring is weather-sealed for monsoon riding, but as with any electric vehicle, avoid parking it in standing water.
+• Warranty and running cost: The Satya carries a 5-year frame warranty, 24 months on the motor and 12 months on the battery. Eparv puts the running cost at around ₹0.05 per km, which is a brand estimate based on the cost of one charge; your own figure depends on your local electricity rate and how you ride.
+• Who should look elsewhere: If you want multiple gears or a large 10Ah+ battery, the Satya is simpler than some rivals. It is built for easy everyday use, not for performance riding.
+
+Best for: office commuters, college students, and anyone replacing a short petrol-scooter trip.
+Keep in mind: the 55 km figure is a maximum under favourable conditions. Heavier riders, hilly roads and constant throttle use will bring it down.`,
+      },
+      {
+        heading: '2. EMotorad T-Rex Air: Best for Mountain-Bike Styling',
+        body: `Price: roughly ₹35,000–37,500 | Range: about 50 km claimed | Motor: 250W | Battery: 10.2Ah removable | Top speed: 25 km/h | Charging: about 4–5 hours
+
+The T-Rex Air is a popular pick for riders who want a sporty look, multiple gears and pedal-assist levels. It sits at a higher price than the others on this list, and its larger battery takes longer to charge. It is widely available through online marketplaces and the brand's own site.
+
+• Design and build: The T-Rex Air is built like a mountain bike. It is sold in 27.5-inch and 29-inch wheel sizes, has disc brakes, multiple gears and a digital console, and weighs around 22 kg. Tube-type tyres are fitted, so you will carry a puncture kit like you would with a normal cycle.
+• Motor and battery: It uses a 250W motor with a 10.2Ah removable lithium-ion battery. At launch, EMotorad described it as offering over 50 km on pedal assist and about 40 km on throttle, with five pedal-assist levels. Charging takes roughly 4–5 hours, which is longer than the smaller-battery cycles on this list, so plan to charge it overnight.
+• Price and availability: At about ₹35,000–37,500 it is one of the more expensive cycles here. It is easy to buy online through marketplaces or EMotorad's own site, and also through dealers.
+• Warranty: Reports differ. The launch coverage mentioned a 5-year manufacturer warranty, while a marketplace listing shows 1 year on electrical parts. These are probably different components (frame versus electricals), so ask the seller for the exact terms for the cycle you buy.
+• Who should look elsewhere: If your budget is under ₹30,000 or you only ride short, flat routes, you may be paying for gears and features you will not use.
+
+Best for: riders who want a mountain-bike feel and are comfortable with a higher budget.`,
+      },
+      {
+        heading: '3. Hero Lectro H5: Best for Brand Familiarity',
+        body: `Price: about ₹29,000 | Range: about 30 km claimed | Motor: 250W | Charging: 3–4 hours | Top speed: 25 km/h
+
+Hero Lectro is one of the better-known names in Indian e-cycles, and the H5 is an entry-level model for short city rides. Its range is modest, so it suits shorter, flatter commutes better than long daily distances.
+
+• Design and build: The H5 is a single-speed 27.5-inch cycle with a single disc brake and tube-type tyres. It is built on Hero's own electric-cycle platform and is aimed at short, everyday trips rather than long rides.
+• Motor and battery: It has a 250W motor and a small battery of about 0.21 kWh. Hero claims around 30 km per charge, and charging takes about 3–4 hours. Top speed is 25 km/h. Owners who ride mostly in pedal-assist mode will see better numbers than those using throttle only.
+• Warranty: A retailer listing for the H5 states 60 months on the main frame and 12 months on the battery, with extended cover available if you register the cycle on Hero's warranty page within 7 days of purchase. Read the registration terms before you buy, because the extension depends on completing that step.
+• Service: Hero Lectro is a widely recognised name, which many buyers read as a sign of easier access to spares and service. Availability still varies by city, so check for an authorised dealer near you.
+• Who should look elsewhere: The 30 km claim is modest. If your round trip is above 20 km, a larger battery is a safer fit.
+
+Best for: short commutes where a familiar brand name matters to you.`,
+      },
+      {
+        heading: '4. Eparv Lahari: Best for Long Range',
+        body: `Price: ₹25,999 | Range: up to 110 km in pedal-assist (PAS) mode | Warranty: 5 years frame, 24 months motor, 12 months battery
+
+The Lahari is our long-range model, with multiple battery options, a comfort touring saddle and front suspension. The 110 km figure applies to pedal-assist mode under ideal conditions, where you contribute leg power. If you ride on throttle alone, expect a noticeably shorter range. That is true of every e-cycle, so always compare PAS range with PAS range and throttle range with throttle range.
+
+• What makes the range claim possible: Eparv offers the Lahari with multiple battery options, and the 110 km figure is for pedal-assist mode, where the motor only supports your pedalling. In throttle-only mode the motor does all the work, so the range is lower. If you ride with pedal assist most of the time, the Lahari can go several days between charges on a normal 15–20 km commute.
+• Comfort: This is the most comfort-focused model in the Eparv range. It has a touring saddle and front suspension, which absorb potholes and speed breakers on longer rides.
+• Price and warranty: It is priced at ₹25,999 (list price ₹27,999) with the same 5-year frame, 24-month motor and 12-month battery cover as the other Eparv models.
+• A tip for buyers: Long-range battery options cost more and weigh more. Ask which battery option the ₹25,999 price includes, and test ride it on your own route before ordering.
+• Who should look elsewhere: If you ride only 5–8 km a day, the smaller Satya or the Savitri will cover your needs for less.
+
+Best for: delivery riders, long commuters, and anyone who charges only a few times a week.`,
+      },
+      {
+        heading: '5. Stryder Amped 27.5T: Best Budget Chain-Drive Option',
+        body: `Price: about ₹24,500 | Range: up to 35 km | Battery: 8.7Ah | Top speed: 25 km/h | Modes: throttle and pedal assist
+
+The Amped is a straightforward 27.5-inch cycle with a chain drive and a throttle mode. It is a reasonable choice if you want a conventional cycle feel and your daily distance is modest.
+
+• Design and build: The Amped uses a 27.5-inch wheel and a chain drive, so it rides and feels like a regular geared-style cycle with an electric assist added. Many buyers prefer this over a hub-drive-only design because it behaves more like the cycle they already know.
+• Motor and battery: It has an 8.7Ah battery, a throttle mode and pedal assist, and a top speed of 25 km/h. The claimed range is up to 35 km. That is enough for a daily commute of around 10–12 km each way if you charge every night.
+• Price: At about ₹24,500 it sits close to the Eparv Satya and the Voltebyk Hybrid. The difference is range: the Satya claims up to 55 km, so compare those numbers if distance matters to you.
+• Warranty and service: We could not find consistent warranty terms for this model across sources, so ask the seller for the frame, motor and battery periods in writing before you pay.
+• Who should look elsewhere: Riders with long daily distances, or those who want the longest warranty on paper, should compare the other options first.
+
+Best for: casual riders with short daily trips.`,
+      },
+      {
+        heading: '6. Motovolt Kivo 24: Best for Choosing Your Battery Size',
+        body: `Price: about ₹33,000 to ₹45,700 depending on variant | Variants: Basic and Smart Plus, in normal, mid and long range
+
+Motovolt sells the Kivo in several battery and feature combinations, so you can pay more for more range. The price climbs quickly across variants, so compare the exact variant you plan to buy.
+
+Why the Kivo stands out: Most brands sell one battery per model. Motovolt sells the same cycle in several combinations, so you choose how much range and how many smart features you want to pay for.`,
+        table: {
+          headers: ['Variant', 'Approx. price'],
+          rows: [
+            ['Kivo 24 Basic, normal range', '₹32,999'],
+            ['Kivo 24 Basic, mid range', '₹37,735'],
+            ['Kivo 24 Basic, long range', '₹41,199'],
+            ['Kivo 24 Smart Plus, normal range', '₹39,431'],
+            ['Kivo 24 Smart Plus, mid range', '₹42,187'],
+            ['Kivo 24 Smart Plus, long range', '₹45,685'],
+          ],
+        },
+        afterTableBody: `How to read this: Moving from normal to long range adds roughly ₹6,000–8,000 depending on the trim, and choosing Smart Plus over Basic adds roughly ₹4,500–6,500. Decide first how far you ride each day, then pick the smallest battery that covers it with some margin.
+
+• Warranty and service: Warranty terms differ by seller and variant, so confirm them for the exact variant you plan to buy.
+• Who should look elsewhere: The long-range Smart Plus costs more than twice as much as the entry-level Eparv Satya, so it makes sense only if you want its specific features.
+
+Best for: buyers who want to pick range and features separately and have a higher budget.`,
+      },
+      {
+        heading: '7. Voltebyk Hybrid 7.8Ah: Best Simple Hybrid Under ₹25,000',
+        body: `Price: about ₹24,990 | Battery: 36V 7.8Ah
+
+The Voltebyk Hybrid is an entry-price hybrid e-cycle sold with online-friendly offers. Check the brand's page for the current range claim and warranty terms before ordering.
+
+• Variants: The Hybrid comes with a 36V 7.8Ah battery at about ₹24,990, and a larger 13Ah version is listed at about ₹31,990. The bigger battery gives more range, but you pay about ₹7,000 more for it.
+• Buying experience: Voltebyk sells mainly through its own online store and says it offers cash on delivery and no-cost EMI on its cycles. These are the seller's own offers, so check the terms at checkout.
+• Warranty: The brand's own buying guide mentions a 1-year warranty on its cycles. Compared with the 5-year frame cover offered by some other brands here, ask what the 1 year covers (frame, motor, battery or all three).
+• Who should look elsewhere: If you value a long frame warranty or a published range figure you can compare directly, look at models that state both clearly on their product page.
+
+Best for: first-time buyers comparing several entry-level options.`,
+      },
+      {
+        heading: 'Do You Need a Licence or Registration for an Electric Cycle in India?',
+        body: `In India, an electric cycle that stays within the low-speed limits (motor power up to 250W and a maximum assisted speed of 25 km/h) is treated as a non-motorised cycle under the Central Motor Vehicles Rules. That means no driving licence, no RTO registration and no road tax. Always check that the cycle you buy states these figures clearly, because a more powerful or faster model may be classed differently.`,
+      },
+      {
+        heading: 'How Far Will an Electric Cycle Really Go?',
+        body: `Brands publish the best-case range. Your real range depends on:
+
+• Riding mode: pedal assist stretches the battery much further than throttle-only.
+• Rider and load weight: heavier loads use more power.
+• Terrain: flyovers, slopes and rough roads drain the battery faster.
+• Tyre pressure and wind: both make a visible difference.
+• Battery health: capacity falls slowly over hundreds of charge cycles.
+
+A useful rule: choose a cycle whose claimed range is comfortably higher than your daily round trip, so you are not riding on an almost empty battery every day.`,
+      },
+      {
+        heading: 'What Does It Cost to Run an Electric Cycle?',
+        body: `A full charge of a typical e-cycle battery uses only a few rupees of electricity. Compared with a petrol scooter or bike, the running cost per kilometre is a small fraction. Over a year, a daily commuter can save a meaningful amount on fuel, though the exact figure depends on your distance and your current vehicle.`,
+      },
+      {
+        heading: 'Buying Checklist: 8 Things to Check Before You Pay',
+        body: `1. Motor and speed: 250W and 25 km/h keep it in the no-licence category.
+2. Battery capacity and type: look for the voltage and Ah rating, and a removable battery if you live in a flat or upper floor.
+3. Battery warranty: ask the exact months and what it covers.
+4. Frame warranty: a longer frame warranty shows confidence in the build.
+5. Brakes: disc brakes with a motor cut-off are safer, especially in rain.
+6. Service access: find out how spares and technicians reach your city.
+7. Test ride: fit, seat height and handling matter more than a spec sheet.
+8. Seller: buy from the brand or an authorised dealer so the warranty is honoured.`,
+      },
+      {
+        heading: 'Which Electric Cycle Should You Choose?',
+        body: `• Under ₹22,000, daily commute: Eparv Satya
+• Long daily distance or delivery work: Eparv Lahari
+• Mountain-bike look, higher budget: EMotorad T-Rex Air
+• Short, flat commute, familiar brand: Hero Lectro H5
+• Conventional chain-drive feel: Stryder Amped 27.5T`,
+      },
+      {
+        heading: 'Ready to Try One?',
+        body: `If you want to feel the difference before you decide, book a free test ride with Eparv. Pick a model, choose doorstep or showroom, and ride it on your own route.
+
+• Book a test ride: https://eparvmotors.com/book-test-ride
+• Compare all Eparv models: https://eparvmotors.com/electric-cycles
+• WhatsApp us: +91 99689 84030`,
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which is the best electric cycle in India in 2026?',
+        answer:
+          'It depends on your budget and daily distance. For value and warranty under ₹25,000, the Eparv Satya is a strong choice. For long range, the Eparv Lahari is built for it. For a mountain-bike look, many riders look at the EMotorad T-Rex Air.',
+      },
+      {
+        question: 'Which electric cycle has the longest range in India?',
+        answer:
+          'Some models claim 100 km or more in pedal-assist mode, including the Eparv Lahari at up to 110 km. Real range depends on mode, weight and terrain.',
+      },
+      {
+        question: 'Do I need a licence to ride an electric cycle in India?',
+        answer:
+          'Not if it stays within 250W motor power and 25 km/h assisted speed under Central Motor Vehicles Rules (CMVR).',
+      },
+      {
+        question: 'How long does an e-cycle battery take to charge?',
+        answer:
+          'Most take between 2 and 5 hours on a standard home socket, depending on battery size.',
+      },
+      {
+        question: 'How long does an e-cycle battery last?',
+        answer:
+          'Battery life is measured in charge cycles. With regular charging and care, many last a few years before capacity drops noticeably.',
+      },
+      {
+        question: 'Can I try an electric cycle before buying?',
+        answer:
+          'Eparv offers free test rides at your doorstep or at an authorised dealer across supported cities.',
       },
     ],
   },

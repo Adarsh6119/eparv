@@ -28,7 +28,11 @@ export const MODEL_LINK_GRAPH: Record<string, ModelLinkMapping> = {
     siblings: ['savitri', 'visalka'],
     intentHubs: ['under-25000', 'for-delivery'],
     topCities: ['lucknow', 'patna'],
-    guides: ['electric-cycle-real-range-pas-vs-throttle', 'electric-cycle-for-delivery-business-guide'],
+    guides: [
+      'best-electric-cycle-in-india',
+      'electric-cycle-real-range-pas-vs-throttle',
+      'electric-cycle-for-delivery-business-guide',
+    ],
   },
   savitri: {
     siblings: ['panther', 'lahari'],
@@ -40,7 +44,11 @@ export const MODEL_LINK_GRAPH: Record<string, ModelLinkMapping> = {
     siblings: ['visalka', 'panther'],
     intentHubs: ['under-25000', 'for-students'],
     topCities: ['delhi', 'indore'],
-    guides: ['electric-cycle-license-rto-rules-india', 'electric-cycle-in-rain-monsoon-safety'],
+    guides: [
+      'best-electric-cycle-in-india',
+      'electric-cycle-license-rto-rules-india',
+      'electric-cycle-in-rain-monsoon-safety',
+    ],
   },
 }
 

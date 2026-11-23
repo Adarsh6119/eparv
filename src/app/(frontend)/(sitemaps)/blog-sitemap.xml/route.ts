@@ -38,7 +38,7 @@ const getPostsSitemap = unstable_cache(
           }))
       : []
 
-    // 10 Code-defined technical guides from data/guides.ts
+    // Code-defined technical guides from data/guides.ts
     const guidePosts = Object.values(GUIDES).map((guide) => ({
       loc: `${SITE_URL}/posts/${guide.slug}`,
       lastmod: guide.lastReviewedDate ? `${guide.lastReviewedDate}T00:00:00.000Z` : dateFallback,

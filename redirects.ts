@@ -86,6 +86,21 @@ export const redirects: NextConfig['redirects'] = async () => {
       destination: '/posts/eparv-vs-emotorad-electric-cycle',
       permanent: true,
     },
+    {
+      source: '/blog/best-electric-cycle-in-india',
+      destination: '/posts/best-electric-cycle-in-india',
+      permanent: true,
+    },
+    {
+      source: '/best-electric-cycle-in-india',
+      destination: '/posts/best-electric-cycle-in-india',
+      permanent: true,
+    },
+    {
+      source: '/compare/best-electric-cycle-in-india',
+      destination: '/posts/best-electric-cycle-in-india',
+      permanent: true,
+    },
   ]
 
   // Apex domain enforcement for www duplicates (308 Permanent Redirect)
