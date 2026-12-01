@@ -4,6 +4,8 @@
  * - form_submit
  * - whatsapp_click
  * - call_click
+ * - dealership_form_view
+ * - dealership_form_submit
  */
 
 export interface AnalyticsEventParams {
@@ -14,12 +16,21 @@ export interface AnalyticsEventParams {
   form_name?: string
   product_name?: string
   city?: string
+  state?: string
+  tier?: string
+  page_type?: string
   lead_type?: string
   [key: string]: unknown
 }
 
 export function trackEvent(
-  eventName: 'form_submit' | 'whatsapp_click' | 'call_click' | 'lead_generated',
+  eventName:
+    | 'form_submit'
+    | 'whatsapp_click'
+    | 'call_click'
+    | 'lead_generated'
+    | 'dealership_form_view'
+    | 'dealership_form_submit',
   params: AnalyticsEventParams = {},
 ): void {
   if (typeof window === 'undefined') return
@@ -57,5 +68,29 @@ export function trackFormSubmit(formName: string, details?: Record<string, unkno
     event_category: 'conversion',
     form_name: formName,
     ...details,
+  })
+}
+
+export function trackDealershipFormView(params: {
+  city?: string
+  state?: string
+  tier?: string
+  page_type: string
+}): void {
+  trackEvent('dealership_form_view', {
+    event_category: 'dealership',
+    ...params,
+  })
+}
+
+export function trackDealershipFormSubmit(params: {
+  city?: string
+  state?: string
+  tier?: string
+  page_type: string
+}): void {
+  trackEvent('dealership_form_submit', {
+    event_category: 'dealership_conversion',
+    ...params,
   })
 }

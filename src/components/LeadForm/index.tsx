@@ -13,7 +13,11 @@ import {
   leadFormSchema,
   type LeadType,
 } from '@/services/leadSchemas'
-import { trackFormSubmit } from '@/utilities/analytics'
+import {
+  trackDealershipFormSubmit,
+  trackDealershipFormView,
+  trackFormSubmit,
+} from '@/utilities/analytics'
 
 type ProductOption = { slug: string; name: string }
 
@@ -72,13 +76,27 @@ export const LeadForm: React.FC<{
   products?: ProductOption[]
   defaultProductSlug?: string
   defaultCity?: string
+  defaultState?: string
+  defaultTier?: string
+  pageType?: string
   submitLabel?: string
   className?: string
-}> = ({ type, products, defaultProductSlug, defaultCity, submitLabel, className }) => {
+}> = ({
+  type,
+  products,
+  defaultProductSlug,
+  defaultCity,
+  defaultState,
+  defaultTier,
+  pageType,
+  submitLabel,
+  className,
+}) => {
   const [values, setValues] = useState<FormValues>({
     ...EMPTY_VALUES,
     productSlug: defaultProductSlug ?? '',
     city: defaultCity ?? '',
+    state: defaultState ?? '',
   })
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [submitting, setSubmitting] = useState(false)
@@ -87,6 +105,7 @@ export const LeadForm: React.FC<{
 
   const startedAt = useRef<number>(0)
   const utm = useRef<Record<string, string>>({})
+  const resolvedPageType = pageType ?? (type === 'dealer' ? 'dealership_national' : type)
 
   useEffect(() => {
     // Record when the form actually mounted — used server-side as a
@@ -103,7 +122,16 @@ export const LeadForm: React.FC<{
       }
     }
     utm.current = captured
-  }, [])
+
+    if (type === 'dealer') {
+      trackDealershipFormView({
+        city: defaultCity,
+        state: defaultState,
+        tier: defaultTier,
+        page_type: resolvedPageType,
+      })
+    }
+  }, [type, defaultCity, defaultState, defaultTier, resolvedPageType])
 
   const set = <K extends keyof FormValues>(key: K, value: FormValues[K]) => {
     setValues((prev) => ({ ...prev, [key]: value }))
@@ -179,6 +207,14 @@ export const LeadForm: React.FC<{
           product_name: values.productSlug,
           lead_id: data.leadId,
         })
+        if (type === 'dealer') {
+          trackDealershipFormSubmit({
+            city: values.city || defaultCity,
+            state: values.state || defaultState,
+            tier: values.investmentRange || defaultTier,
+            page_type: resolvedPageType,
+          })
+        }
       } else {
         if (data.fieldErrors) {
           setFieldErrors(data.fieldErrors)
@@ -230,6 +266,10 @@ export const LeadForm: React.FC<{
       className={cn('grid grid-cols-1 gap-4 sm:grid-cols-2', className)}
       noValidate
     >
+      <input type="hidden" name="page_type" value={resolvedPageType} />
+      <input type="hidden" name="city_tag" value={values.city} />
+      <input type="hidden" name="state_tag" value={values.state} />
+
       {/* Honeypot — hidden from humans, irresistible to bots */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="companyWebsite">Company website</label>

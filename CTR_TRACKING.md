@@ -10,8 +10,12 @@
   ```
 - **Page Filter (Regex — Matches):**
   ```regex
-  ^https://eparvmotors\.com/(become-a-dealer|dealers(/.*)?|electric-cycle-dealership.*)$
+  ^https://eparvmotors\.com/(become-a-dealer|dealers(/.*)?|electric-cycle-dealership(/.*)?)$
   ```
+
+- **GA4 Events:**
+  - `dealership_form_view` (`city`, `state`, `tier`, `page_type`)
+  - `dealership_form_submit` (`city`, `state`, `tier`, `page_type`)
 
 ## Change Log
 

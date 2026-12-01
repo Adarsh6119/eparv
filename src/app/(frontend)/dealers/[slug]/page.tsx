@@ -8,7 +8,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { DemoNotice } from '@/components/DemoNotice'
 import { JsonLd } from '@/components/JsonLd'
 import { PayloadRedirects } from '@/components/PayloadRedirects'
-import type { Dealer } from '@/payload-types'
+import { getVerifiedDealerBySlug } from '@/data/dealers'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
@@ -18,24 +18,80 @@ type Args = {
   }>
 }
 
-const queryDealerBySlug = cache(async ({ slug }: { slug: string }) => {
-  const payload = await getPayload({ config: configPromise })
+type ResolvedDealer = {
+  businessName: string
+  contactPerson?: string | null
+  slug: string
+  city?: string | null
+  state?: string | null
+  address?: string | null
+  phone?: string | null
+  openingHours?: string | null
+  about?: string | null
+  modelsStocked?: string[]
+  serviceableLocations?: Array<{ city: string; state: string }> | null
+  geoCoordinates?: { latitude?: number | null; longitude?: number | null } | null
+  isDemoData?: boolean | null
+  metaTitle?: string | null
+  metaDescription?: string | null
+}
 
-  // overrideAccess: false — unverified or unlisted dealers 404 for the public.
-  const result = await payload.find({
-    collection: 'dealers',
-    depth: 1,
-    limit: 1,
-    overrideAccess: false,
-    pagination: false,
-    where: {
-      slug: {
-        equals: slug,
+const queryDealerBySlug = cache(async ({ slug }: { slug: string }): Promise<ResolvedDealer | null> => {
+  try {
+    const payload = await getPayload({ config: configPromise })
+
+    // overrideAccess: false — unverified or unlisted dealers 404 for the public.
+    const result = await payload.find({
+      collection: 'dealers',
+      depth: 1,
+      limit: 1,
+      overrideAccess: false,
+      pagination: false,
+      where: {
+        slug: {
+          equals: slug,
+        },
       },
-    },
-  })
+    })
 
-  return result.docs?.[0] || null
+    const doc = result.docs?.[0]
+    if (doc) {
+      return {
+        businessName: doc.businessName,
+        contactPerson: doc.contactPerson,
+        slug: doc.slug,
+        city: doc.city,
+        state: doc.state,
+        address: doc.address,
+        phone: doc.phone,
+        openingHours: doc.openingHours,
+        about: doc.about,
+        serviceableLocations: doc.serviceableLocations,
+        geoCoordinates: doc.geoCoordinates,
+        isDemoData: doc.isDemoData,
+        metaTitle: doc.meta?.title,
+        metaDescription: doc.meta?.description,
+      }
+    }
+  } catch {
+    // Fallback to static verified dealers registry
+  }
+
+  const staticDealer = getVerifiedDealerBySlug(slug)
+  if (!staticDealer) return null
+
+  return {
+    businessName: staticDealer.businessName,
+    contactPerson: staticDealer.contactPerson,
+    slug: staticDealer.slug,
+    city: staticDealer.city,
+    state: staticDealer.state,
+    address: staticDealer.address,
+    phone: staticDealer.phone,
+    openingHours: staticDealer.hours,
+    modelsStocked: staticDealer.modelsStocked,
+    isDemoData: false,
+  }
 })
 
 export default async function DealerPage({ params: paramsPromise }: Args) {
@@ -47,8 +103,20 @@ export default async function DealerPage({ params: paramsPromise }: Args) {
     return <PayloadRedirects url={`/dealers/${decodedSlug}`} />
   }
 
-  const { businessName, contactPerson, city, state, address, openingHours, about, serviceableLocations, geoCoordinates, isDemoData } =
-    dealer
+  const {
+    businessName,
+    contactPerson,
+    city,
+    state,
+    address,
+    phone,
+    openingHours,
+    about,
+    modelsStocked,
+    serviceableLocations,
+    geoCoordinates,
+    isDemoData,
+  } = dealer
 
   const hasGeo =
     geoCoordinates &&
@@ -75,7 +143,7 @@ export default async function DealerPage({ params: paramsPromise }: Args) {
             {businessName}
           </h1>
           <p className="text-muted-foreground">
-            Verified Eparv dealer
+            Authorized Eparv dealer
             {city ? ` · ${city}` : ''}
             {state ? `, ${state}` : ''}
             {isDemoData && <span className="ml-2 text-xs">(demo data)</span>}
@@ -87,7 +155,21 @@ export default async function DealerPage({ params: paramsPromise }: Args) {
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-lg border border-border bg-card p-6">
             <h2 className="mb-3 font-semibold">Showroom</h2>
-            {address && <p className="whitespace-pre-line text-sm text-muted-foreground">{address}</p>}
+            {address ? (
+              <p className="whitespace-pre-line text-sm text-muted-foreground">{address}</p>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                Showroom address available on call{city ? ` (${city}${state ? `, ${state}` : ''})` : ''}.
+              </p>
+            )}
+            {phone && (
+              <p className="mt-3 text-sm font-medium text-foreground">
+                Phone:{' '}
+                <a href={`tel:${phone.replace(/\s+/g, '')}`} className="text-primary hover:underline">
+                  {phone}
+                </a>
+              </p>
+            )}
             {mapUrl && (
               <a
                 href={mapUrl}
@@ -101,16 +183,21 @@ export default async function DealerPage({ params: paramsPromise }: Args) {
           </div>
 
           <div className="rounded-lg border border-border bg-card p-6">
-            <h2 className="mb-3 font-semibold">Visiting & service</h2>
+            <h2 className="mb-3 font-semibold">Visiting &amp; service</h2>
             {openingHours ? (
               <p className="mb-2 text-sm text-muted-foreground">{openingHours}</p>
             ) : (
               <p className="mb-2 text-sm text-muted-foreground">
-                Opening hours available on request.
+                Opening hours available on call.
               </p>
             )}
             {contactPerson && (
               <p className="text-sm text-muted-foreground">Contact: {contactPerson}</p>
+            )}
+            {modelsStocked && modelsStocked.length > 0 && (
+              <p className="mt-2 text-sm text-muted-foreground">
+                Models stocked: {modelsStocked.join(', ')}
+              </p>
             )}
           </div>
         </div>
@@ -132,12 +219,14 @@ export default async function DealerPage({ params: paramsPromise }: Args) {
         )}
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            href={`/book-test-ride${city ? `?city=${encodeURIComponent(city)}` : ''}`}
-            className="inline-flex h-11 items-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-          >
-            Book a test ride{city ? ` in ${city}` : ''}
-          </Link>
+          {phone && (
+            <a
+              href={`tel:${phone.replace(/\s+/g, '')}`}
+              className="inline-flex h-11 items-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+            >
+              Call {businessName}
+            </a>
+          )}
           <Link
             href="/electric-cycles"
             className="inline-flex h-11 items-center rounded-md border border-input bg-background px-8 text-sm font-medium hover:bg-accent"
@@ -155,6 +244,7 @@ export default async function DealerPage({ params: paramsPromise }: Args) {
             '@context': 'https://schema.org',
             '@type': 'LocalBusiness',
             name: businessName,
+            ...(phone ? { telephone: phone } : {}),
             address: {
               '@type': 'PostalAddress',
               streetAddress: address,
@@ -187,12 +277,12 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
     return { title: 'Dealer not found | Eparv' }
   }
 
-  const title = dealer.meta?.title
-    ? `${dealer.meta.title} | Eparv`
+  const title = dealer.metaTitle
+    ? `${dealer.metaTitle} | Eparv`
     : `${dealer.businessName}${dealer.city ? `, ${dealer.city}` : ''} | Eparv Dealers`
   const description =
-    dealer.meta?.description ??
-    `Verified Eparv electric cycle dealer${dealer.city ? ` in ${dealer.city}` : ''}${dealer.state ? `, ${dealer.state}` : ''} — test rides, delivery and service.`
+    dealer.metaDescription ??
+    `Authorized Eparv electric cycle dealer${dealer.city ? ` in ${dealer.city}` : ''}${dealer.state ? `, ${dealer.state}` : ''} — contact for model availability and showroom visit.`
 
   return {
     title,

@@ -198,9 +198,13 @@ export const DealerDirectory: React.FC<DealerDirectoryProps> = ({
                     {dealer.state ? `, ${dealer.state}` : ''}
                   </p>
 
-                  {dealer.address && (
+                  {dealer.address ? (
                     <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
                       {dealer.address}
+                    </p>
+                  ) : (
+                    <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+                      Address &amp; hours available on call.
                     </p>
                   )}
 

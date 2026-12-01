@@ -2,6 +2,7 @@ import { getServerSideSitemap } from 'next-sitemap'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
+import { VERIFIED_DEALERS } from '@/data/dealers'
 import { getServerSideURL } from '@/utilities/getURL'
 
 const getDealersSitemap = unstable_cache(
@@ -28,9 +29,9 @@ const getDealersSitemap = unstable_cache(
       },
     })
 
-    const dateFallback = '2026-11-17T00:00:00.000Z'
+    const dateFallback = '2026-12-01T00:00:00.000Z'
 
-    const sitemap = results.docs
+    const dbEntries = results.docs
       ? results.docs
           .filter((dealer) => Boolean(dealer?.slug))
           .map((dealer) => ({
@@ -39,7 +40,15 @@ const getDealersSitemap = unstable_cache(
           }))
       : []
 
-    return sitemap
+    const seen = new Set(dbEntries.map((e) => e.loc))
+    const staticEntries = VERIFIED_DEALERS.filter((d) => d.isPublicListing && Boolean(d.slug))
+      .map((d) => ({
+        loc: `${SITE_URL}/dealers/${d.slug}`,
+        lastmod: d.verifiedDate ? `${d.verifiedDate}T00:00:00.000Z` : dateFallback,
+      }))
+      .filter((e) => !seen.has(e.loc))
+
+    return [...dbEntries, ...staticEntries]
   },
   ['dealers-sitemap'],
   {

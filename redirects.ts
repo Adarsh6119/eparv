@@ -21,6 +21,12 @@ export const redirects: NextConfig['redirects'] = async () => {
     source: '/home',
   }
 
+  const dealershipRootRedirect = {
+    source: '/electric-cycle-dealership',
+    destination: '/become-a-dealer',
+    statusCode: 301,
+  }
+
   // Canonical Fix: 301-redirect any -electric-bike or legacy Visakka model URL to clean canonical URL
   const modelElectricBikeRedirects = [
     {
@@ -143,6 +149,7 @@ export const redirects: NextConfig['redirects'] = async () => {
   return [
     internetExplorerRedirect,
     homeRedirect,
+    dealershipRootRedirect,
     ...domainRedirects,
     ...modelElectricBikeRedirects,
     ...citySubpathRedirects,

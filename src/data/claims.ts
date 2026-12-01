@@ -11,6 +11,13 @@ export type ClaimKey =
   | 'battery12m'
   | 'ip65'
   | 'savings25k'
+  | 'dealerMargin25_35'
+  | 'territoryExclusivity'
+  | 'leadPassThrough'
+  | 'zeroRoyalty'
+  | 'launch14Days'
+  | 'roi4to6Months'
+  | 'spares48Hours'
 
 export interface ClaimRecord {
   key: ClaimKey
@@ -29,7 +36,8 @@ export interface ClaimRecord {
 export const CLAIMS: Record<ClaimKey, ClaimRecord> = {
   noLicenseRto: {
     key: 'noLicenseRto',
-    statement: 'No RTO registration or driving license required (CMVR low-speed non-motorized EV cycle rule: <250W, <25 km/h)',
+    statement:
+      'No RTO registration or driving license required (CMVR low-speed non-motorized EV cycle rule: <250W, <25 km/h)',
     verified: false, // Default false until official MoRTH notification verified
     sourceOrDocNumber: null,
     lastVerifiedDate: null,
@@ -52,7 +60,7 @@ export const CLAIMS: Record<ClaimKey, ClaimRecord> = {
   dealers150plus: {
     key: 'dealers150plus',
     statement: '150+ Verified Dealers Across India',
-    verified: false, // DB currently has 0 verified public dealers
+    verified: false,
     sourceOrDocNumber: null,
     lastVerifiedDate: null,
   },
@@ -112,6 +120,62 @@ export const CLAIMS: Record<ClaimKey, ClaimRecord> = {
     sourceOrDocNumber: null,
     lastVerifiedDate: null,
   },
+  dealerMargin25_35: {
+    key: 'dealerMargin25_35',
+    statement: '25%–35% gross retail margin per cycle sold',
+    verified: false,
+    sourceOrDocNumber: null,
+    lastVerifiedDate: null,
+    disclaimerIfUnverified: 'Contact us for terms',
+  },
+  territoryExclusivity: {
+    key: 'territoryExclusivity',
+    statement: '100% pin-code territory exclusivity with zero local competition',
+    verified: false,
+    sourceOrDocNumber: null,
+    lastVerifiedDate: null,
+    disclaimerIfUnverified: 'Contact us for terms',
+  },
+  leadPassThrough: {
+    key: 'leadPassThrough',
+    statement: '100% website lead pass-through routed directly to showroom',
+    verified: false,
+    sourceOrDocNumber: null,
+    lastVerifiedDate: null,
+    disclaimerIfUnverified: 'Contact us for terms',
+  },
+  zeroRoyalty: {
+    key: 'zeroRoyalty',
+    statement: '0% franchise royalty fee',
+    verified: false,
+    sourceOrDocNumber: null,
+    lastVerifiedDate: null,
+    disclaimerIfUnverified: 'Contact us for terms',
+  },
+  launch14Days: {
+    key: 'launch14Days',
+    statement: 'Application to first sale in 14 days',
+    verified: false,
+    sourceOrDocNumber: null,
+    lastVerifiedDate: null,
+    disclaimerIfUnverified: 'Contact us for terms',
+  },
+  roi4to6Months: {
+    key: 'roi4to6Months',
+    statement: 'Break-even within 4 to 6 months',
+    verified: false,
+    sourceOrDocNumber: null,
+    lastVerifiedDate: null,
+    disclaimerIfUnverified: 'Contact us for terms',
+  },
+  spares48Hours: {
+    key: 'spares48Hours',
+    statement: 'Guaranteed 48-hour dispatch for genuine spare parts',
+    verified: false,
+    sourceOrDocNumber: null,
+    lastVerifiedDate: null,
+    disclaimerIfUnverified: 'Contact us for terms',
+  },
 }
 
 export function isClaimVerified(key: ClaimKey): boolean {
@@ -120,4 +184,16 @@ export function isClaimVerified(key: ClaimKey): boolean {
 
 export function getClaim(key: ClaimKey): ClaimRecord {
   return CLAIMS[key]
+}
+
+export function getConfirmedClaimOrFallback(
+  key: ClaimKey,
+  confirmedText?: string,
+  fallbackText: string = 'Contact us for terms',
+): string {
+  const record = CLAIMS[key]
+  if (record?.verified === true) {
+    return confirmedText ?? record.statement
+  }
+  return fallbackText
 }
