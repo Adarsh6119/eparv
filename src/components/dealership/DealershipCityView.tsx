@@ -17,14 +17,13 @@ import { COMPANY_DETAILS } from '@/data/company'
 import { getVerifiedDealerBySlug, getVerifiedDealersByCity } from '@/data/dealers'
 import {
   DEALERSHIP_WHO_CAN_APPLY,
-  getDealershipGeneralFaqs,
+  getCitySpecificFaqs,
   getDealershipOnboardingSteps,
   getDealershipTiers,
   type DealershipFaqItem,
 } from '@/data/dealershipConfig'
 import {
   getDealershipCity,
-  isDealershipCityIndexable,
   type DealershipCityRecord,
 } from '@/data/dealershipCities'
 import { getServerSideURL } from '@/utilities/getURL'
@@ -54,8 +53,9 @@ export const DealershipCityView: React.FC<DealershipCityViewProps> = ({
 
   const tiers = getDealershipTiers()
   const steps = getDealershipOnboardingSteps()
-  const recommendedTier =
-    tiers.find((t) => t.id === cityData.recommended_tier) ?? tiers[0]
+  const explicitRecommendedTier = cityData.recommended_tier
+    ? (tiers.find((t) => t.id === cityData.recommended_tier) ?? null)
+    : null
 
   const matchedDealers = [
     ...(cityData.existing_dealer_id
@@ -66,7 +66,7 @@ export const DealershipCityView: React.FC<DealershipCityViewProps> = ({
 
   const liveNearbyCities = cityData.nearby_cities
     .map((slug) => getDealershipCity(cityData.state_slug, slug))
-    .filter((c): c is DealershipCityRecord => Boolean(c && isDealershipCityIndexable(c)))
+    .filter((c): c is DealershipCityRecord => Boolean(c))
     .slice(0, 5)
 
   const validSignals = (cityData.local_demand_signals ?? []).filter(
@@ -76,7 +76,28 @@ export const DealershipCityView: React.FC<DealershipCityViewProps> = ({
     (n) => Boolean(n?.text?.trim()) && Boolean(n?.source?.trim()),
   )
 
-  const combinedFaqs = [...cityFaqs, ...getDealershipGeneralFaqs()].slice(0, 5)
+  const combinedFaqs =
+    cityFaqs.length > 0
+      ? [...cityFaqs, ...getCitySpecificFaqs({
+          city: cityData.city,
+          state: cityData.state,
+          territoryStatus: cityData.territory_status,
+          nearbyCityNames: liveNearbyCities.map((c) => c.city),
+          verifiedDealerNames: matchedDealers
+            .map((d) => d?.businessName)
+            .filter((name): name is string => Boolean(name)),
+          customerCityPageUrl: cityData.customer_city_page_url,
+        })].slice(0, 5)
+      : getCitySpecificFaqs({
+          city: cityData.city,
+          state: cityData.state,
+          territoryStatus: cityData.territory_status,
+          nearbyCityNames: liveNearbyCities.map((c) => c.city),
+          verifiedDealerNames: matchedDealers
+            .map((d) => d?.businessName)
+            .filter((name): name is string => Boolean(name)),
+          customerCityPageUrl: cityData.customer_city_page_url,
+        })
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -171,16 +192,26 @@ export const DealershipCityView: React.FC<DealershipCityViewProps> = ({
           {/* 3 Config Bullets: Tier fit, Space requirement, Investment range */}
           <ul className="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm">
             <li className="rounded-xl border border-border bg-card p-3.5">
-              <span className="text-muted-foreground block text-[11px]">Recommended Tier</span>
-              <strong className="text-foreground">{recommendedTier.name}</strong>
+              <span className="text-muted-foreground block text-[11px]">
+                {explicitRecommendedTier ? 'Recommended Tier' : 'Partnership Options'}
+              </span>
+              <strong className="text-foreground">
+                {explicitRecommendedTier ? explicitRecommendedTier.name : '3 Tiers Available'}
+              </strong>
             </li>
             <li className="rounded-xl border border-border bg-card p-3.5">
               <span className="text-muted-foreground block text-[11px]">Space Requirement</span>
-              <strong className="text-foreground">{recommendedTier.spaceRequirement}</strong>
+              <strong className="text-foreground">
+                {explicitRecommendedTier
+                  ? explicitRecommendedTier.spaceRequirement
+                  : '150 – 800+ sq.ft.'}
+              </strong>
             </li>
             <li className="rounded-xl border border-border bg-card p-3.5">
               <span className="text-muted-foreground block text-[11px]">Investment Range</span>
-              <strong className="text-foreground">{recommendedTier.investmentRange}</strong>
+              <strong className="text-foreground">
+                {explicitRecommendedTier ? explicitRecommendedTier.investmentRange : 'From ₹1.5 Lakh'}
+              </strong>
             </li>
           </ul>
 
@@ -225,20 +256,40 @@ export const DealershipCityView: React.FC<DealershipCityViewProps> = ({
               <p className="text-xs sm:text-sm text-muted-foreground">
                 Authorized showroom listing(s) in {cityData.city}:
               </p>
-              <ul className="space-y-1.5 text-sm">
+              <ul className="space-y-2 text-sm">
                 {matchedDealers.map((d) =>
                   d ? (
-                    <li key={d.id}>
-                      <Link
-                        href={`/dealers/${d.slug}`}
-                        className="font-semibold text-primary hover:underline"
+                    <li
+                      key={d.id}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/60 bg-muted/20 px-4 py-2.5"
+                    >
+                      <div>
+                        <Link
+                          href={`/dealers/${d.slug}`}
+                          className="font-semibold text-primary hover:underline"
+                        >
+                          {d.businessName}
+                        </Link>
+                        {d.contactPerson && (
+                          <span className="text-xs text-muted-foreground ml-2">
+                            (Contact: {d.contactPerson})
+                          </span>
+                        )}
+                      </div>
+                      <a
+                        href={`tel:${d.phone.replace(/\s+/g, '')}`}
+                        className="text-xs font-semibold text-foreground hover:text-primary"
                       >
-                        {d.businessName} — {d.city} →
-                      </Link>
+                        {d.phone}
+                      </a>
                     </li>
                   ) : null,
                 )}
               </ul>
+              <p className="text-xs text-muted-foreground pt-1">
+                Interested in opening an Eparv showroom in {cityData.city}? Submit your enquiry
+                below to check adjacent pin-code and sub-dealer availability.
+              </p>
             </>
           ) : (
             <>
@@ -297,41 +348,90 @@ export const DealershipCityView: React.FC<DealershipCityViewProps> = ({
           </section>
         )}
 
-        {/* (d) Recommended Dealership Tier */}
-        <section className="rounded-2xl border border-primary/20 bg-card p-6 space-y-4">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
-            <Building2 className="size-4" />
-            <span>Recommended Dealership Tier for {cityData.city}</span>
-          </div>
-          <h2 className="text-2xl font-bold text-foreground">{recommendedTier.name}</h2>
-          {tierFitReason && (
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              {tierFitReason}
-            </p>
-          )}
-          <div className="grid sm:grid-cols-3 gap-3 text-xs">
-            <div className="rounded-xl bg-muted/40 p-3">
-              <span className="text-muted-foreground block">Investment</span>
-              <strong className="text-foreground">{recommendedTier.investmentRange}</strong>
+        {/* (d) Recommended Dealership Tier (or 3 Tier Options when city tier is pending decision) */}
+        {explicitRecommendedTier ? (
+          <section className="rounded-2xl border border-primary/20 bg-card p-6 space-y-4">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
+              <Building2 className="size-4" />
+              <span>Recommended Dealership Tier for {cityData.city}</span>
             </div>
-            <div className="rounded-xl bg-muted/40 p-3">
-              <span className="text-muted-foreground block">Space</span>
-              <strong className="text-foreground">{recommendedTier.spaceRequirement}</strong>
+            <h2 className="text-2xl font-bold text-foreground">{explicitRecommendedTier.name}</h2>
+            {tierFitReason && (
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                {tierFitReason}
+              </p>
+            )}
+            <div className="grid sm:grid-cols-3 gap-3 text-xs">
+              <div className="rounded-xl bg-muted/40 p-3">
+                <span className="text-muted-foreground block">Investment</span>
+                <strong className="text-foreground">
+                  {explicitRecommendedTier.investmentRange}
+                </strong>
+              </div>
+              <div className="rounded-xl bg-muted/40 p-3">
+                <span className="text-muted-foreground block">Space</span>
+                <strong className="text-foreground">
+                  {explicitRecommendedTier.spaceRequirement}
+                </strong>
+              </div>
+              <div className="rounded-xl bg-muted/40 p-3">
+                <span className="text-muted-foreground block">Initial Inventory</span>
+                <strong className="text-foreground">
+                  {explicitRecommendedTier.initialInventory}
+                </strong>
+              </div>
             </div>
-            <div className="rounded-xl bg-muted/40 p-3">
-              <span className="text-muted-foreground block">Initial Inventory</span>
-              <strong className="text-foreground">{recommendedTier.initialInventory}</strong>
+            <ul className="space-y-1.5 text-xs text-muted-foreground">
+              {explicitRecommendedTier.features.map((feat) => (
+                <li key={feat} className="flex items-start gap-2">
+                  <CheckCircle2 className="size-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : (
+          <section className="space-y-4">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
+                <Building2 className="size-4" />
+                <span>Dealership Tiers for {cityData.city}</span>
+              </div>
+              <h2 className="text-2xl font-bold text-foreground mt-1">
+                3 Partnership Models (Recommended Tier Confirmed on Review)
+              </h2>
             </div>
-          </div>
-          <ul className="space-y-1.5 text-xs text-muted-foreground">
-            {recommendedTier.features.map((feat) => (
-              <li key={feat} className="flex items-start gap-2">
-                <CheckCircle2 className="size-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                <span>{feat}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+            <div className="grid md:grid-cols-3 gap-4">
+              {tiers.map((tier) => (
+                <div
+                  key={tier.id}
+                  className="rounded-2xl border border-border bg-card p-5 space-y-3"
+                >
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
+                      {tier.badge}
+                    </span>
+                    <h3 className="text-lg font-bold text-foreground">{tier.name}</h3>
+                  </div>
+                  <div className="rounded-xl bg-muted/40 p-3 space-y-1 text-xs">
+                    <div>
+                      <span className="text-muted-foreground">Investment: </span>
+                      <strong className="text-foreground">{tier.investmentRange}</strong>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Space: </span>
+                      <strong className="text-foreground">{tier.spaceRequirement}</strong>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Initial Stock: </span>
+                      <strong className="text-foreground">{tier.initialInventory}</strong>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* (e) Sample Economics (only if assumptions provided) */}
         {sampleEconomics && (

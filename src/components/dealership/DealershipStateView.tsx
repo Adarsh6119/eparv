@@ -13,18 +13,17 @@ import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { JsonLd } from '@/components/JsonLd'
 import { LeadForm } from '@/components/LeadForm'
 import { COMPANY_DETAILS } from '@/data/company'
+import { getVerifiedDealersByCity, getVerifiedDealersByState } from '@/data/dealers'
 import {
   DEALERSHIP_WHO_CAN_APPLY,
   getDealershipGeneralFaqs,
   getDealershipOnboardingSteps,
   getDealershipTiers,
+  getStateDealershipIntro,
   type DealershipFaqItem,
   type DealershipStateMeta,
 } from '@/data/dealershipConfig'
-import {
-  isDealershipCityIndexable,
-  type DealershipCityRecord,
-} from '@/data/dealershipCities'
+import { type DealershipCityRecord } from '@/data/dealershipCities'
 import { getServerSideURL } from '@/utilities/getURL'
 
 export interface DealershipStateViewProps {
@@ -46,8 +45,15 @@ export const DealershipStateView: React.FC<DealershipStateViewProps> = ({
   const steps = getDealershipOnboardingSteps()
   const faqs = [...stateFaqs, ...getDealershipGeneralFaqs()]
 
-  const liveCities = cities.filter(isDealershipCityIndexable)
+  const stateDealers = getVerifiedDealersByState(stateMeta.stateSlug)
   const tierMap = new Map(tiers.map((t) => [t.id, t]))
+  const resolvedIntro =
+    stateIntro?.trim() ||
+    getStateDealershipIntro(
+      stateMeta,
+      cities.map((c) => c.city),
+      stateDealers.length,
+    )
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -118,14 +124,7 @@ export const DealershipStateView: React.FC<DealershipStateViewProps> = ({
             Electric Cycle Dealership in {stateMeta.state}
           </h1>
 
-          {stateIntro ? (
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">{stateIntro}</p>
-          ) : (
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              TODO: Add confirmed state-specific dealership opportunity overview for{' '}
-              {stateMeta.state}.
-            </p>
-          )}
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">{resolvedIntro}</p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <a
@@ -167,22 +166,23 @@ export const DealershipStateView: React.FC<DealershipStateViewProps> = ({
               </thead>
               <tbody className="divide-y divide-border">
                 {cities.map((c) => {
-                  const isLive = liveCities.some((lc) => lc.slug === c.slug)
                   const tierInfo = c.recommended_tier ? tierMap.get(c.recommended_tier) : undefined
+                  const cityDealerCount = getVerifiedDealersByCity(c.slug).length
                   return (
                     <tr key={c.slug} className="hover:bg-muted/20">
                       <td className="py-3 px-4 font-semibold text-foreground">
-                        {isLive ? (
-                          <Link
-                            href={`/electric-cycle-dealership/${stateMeta.stateSlug}/${c.slug}`}
-                            className="text-primary hover:underline inline-flex items-center gap-1"
-                          >
-                            <MapPin className="size-3.5" />
-                            <span>{c.city}</span>
-                          </Link>
-                        ) : (
+                        <Link
+                          href={`/electric-cycle-dealership/${stateMeta.stateSlug}/${c.slug}`}
+                          className="text-primary hover:underline inline-flex items-center gap-1.5"
+                        >
+                          <MapPin className="size-3.5 shrink-0" />
                           <span>{c.city}</span>
-                        )}
+                          {cityDealerCount > 0 && (
+                            <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                              {cityDealerCount} Listed Dealer{cityDealerCount === 1 ? '' : 's'}
+                            </span>
+                          )}
+                        </Link>
                       </td>
                       <td className="py-3 px-4 capitalize text-muted-foreground">
                         {c.territory_status ?? 'Contact us'}

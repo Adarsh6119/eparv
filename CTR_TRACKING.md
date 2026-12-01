@@ -23,6 +23,10 @@
 |---|---|---|---|
 | 2026-12-01 | `/become-a-dealer` | Split franchise intent onto `/become-a-dealer`, updated title (53 chars) & meta (153 chars) | `electric cycle dealership` |
 | 2026-12-01 | `/dealers` | Scoped `/dealers` to showroom directory only, updated title (53 chars) & meta (146 chars) | `Eparv dealer near me` |
+| 2026-12-01 | `/electric-cycle-dealership/delhi-ncr` | Launched Delhi NCR state dealership page | `electric cycle dealership in delhi ncr` |
+| 2026-12-01 | `/electric-cycle-dealership/uttar-pradesh` | Launched Uttar Pradesh state dealership page | `electric cycle dealership in uttar pradesh` |
+| 2026-12-01 | `/electric-cycle-dealership/bihar` | Launched Bihar state dealership page | `electric cycle dealership in bihar` |
+| 2026-12-01 | `/electric-cycle-dealership/madhya-pradesh` | Launched Madhya Pradesh state dealership page | `electric cycle dealership in madhya pradesh` |
 
 ## 28-Day Before / After Comparison Template
 
@@ -35,5 +39,8 @@ Post-change window: 28 days post-launch (`2026-12-02` – `2026-12-29`)
 | `/become-a-dealer` | After (28d) | _TBD_ | _TBD_ | _TBD_ | _TBD_ | Target: `electric cycle dealership` / `franchise` |
 | `/dealers` | Before (28d) | _TBD_ | _TBD_ | _TBD_ | _TBD_ | Baseline before directory split |
 | `/dealers` | After (28d) | _TBD_ | _TBD_ | _TBD_ | _TBD_ | Target: `Eparv dealer near me` |
-| Future Dealership Hub / State / City Pages | Before (28d) | _N/A_ | _N/A_ | _N/A_ | _N/A_ | Track upon launch |
-| Future Dealership Hub / State / City Pages | After (28d) | _TBD_ | _TBD_ | _TBD_ | _TBD_ | Apply city/state variable snippet rules |
+| `/electric-cycle-dealership/delhi-ncr` | After (28d) | _TBD_ | _TBD_ | _TBD_ | _TBD_ | State hub launch (`2026-12-01`) |
+| `/electric-cycle-dealership/uttar-pradesh` | After (28d) | _TBD_ | _TBD_ | _TBD_ | _TBD_ | State hub launch (`2026-12-01`) |
+| `/electric-cycle-dealership/bihar` | After (28d) | _TBD_ | _TBD_ | _TBD_ | _TBD_ | State hub launch (`2026-12-01`) |
+| `/electric-cycle-dealership/madhya-pradesh` | After (28d) | _TBD_ | _TBD_ | _TBD_ | _TBD_ | State hub launch (`2026-12-01`) |
+| `/electric-cycle-dealership/{state}/{city}` | After (28d) | _TBD_ | _TBD_ | _TBD_ | _TBD_ | City pages (`noindex,follow` until gate passed) |

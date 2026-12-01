@@ -15,6 +15,7 @@ import {
 
 import { allStatePages, getIndexableCitiesForStatePage, isCityOrStateIndexable } from '@/cities'
 import { COMPANY_DETAILS } from '@/data/company'
+import { DEALERSHIP_STATES } from '@/data/dealershipConfig'
 import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
 import { CMSLink } from '@/components/Link'
 import { Logo } from '@/components/Logo/Logo'
@@ -307,6 +308,22 @@ export async function Footer() {
             <ShieldCheck className="size-4 text-emerald-400" />
             <span>5-Year Frame Warranty • 100% CMVR Compliant</span>
           </div>
+        </div>
+
+        {/* Dealership by State Links */}
+        <div className="py-5 border-b border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
+          <span className="font-bold uppercase tracking-wider text-white">
+            Dealership by State:
+          </span>
+          {DEALERSHIP_STATES.map((st) => (
+            <Link
+              key={st.stateSlug}
+              href={`/electric-cycle-dealership/${st.stateSlug}`}
+              className="text-slate-400 hover:text-primary transition-colors"
+            >
+              {st.state} Dealership
+            </Link>
+          ))}
         </div>
 
         {/* Bottom Bar: Copyright & Theme */}

@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { CustomerCityDealershipBanner } from '@/components/dealership/CustomerCityDealershipBanner'
 import {
   ArrowRight,
   Battery,
@@ -1648,6 +1649,8 @@ export const LucknowPageView: React.FC = () => {
             ))}
           </div>
         </section>
+
+        <CustomerCityDealershipBanner citySlug="lucknow" cityName="Lucknow" />
       </div>
 
       {/* ─── JSON-LD Schemas ─── */}

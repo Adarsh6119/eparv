@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { CustomerCityDealershipBanner } from '@/components/dealership/CustomerCityDealershipBanner'
 import { DirectAnswer, FaqBlock, RelatedLinks } from '@/components/seo'
 import { JsonLd } from '@/components/JsonLd'
 import { getServerSideURL } from '@/utilities/getURL'
@@ -385,6 +386,8 @@ export const CityPageView: React.FC<CityPageViewProps> = ({ city }) => {
           subheading={`Fast delivery and service coverage across ${stateHub.displayName} and neighboring cities.`}
           links={relatedLinks}
         />
+
+        <CustomerCityDealershipBanner citySlug={city.slug} cityName={city.displayName} />
       </div>
 
       {/* Local Business JSON-LD schemas for verified dealers */}

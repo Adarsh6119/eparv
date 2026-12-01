@@ -15,7 +15,7 @@ module.exports = {
   generateRobotsTxt: true,
   // Exclude the dynamic route catch-alls from the static sitemap — content
   // URLs come from the dedicated collection sitemaps below.
-  exclude: ['/*', '/electric-cycles/*', '/dealers/*', '/blog/*', '/compare/*'],
+  exclude: ['/*', '/electric-cycles/*', '/dealers/*', '/electric-cycle-dealership/*', '/blog/*', '/compare/*'],
   robotsTxtOptions: {
     policies: [
       {
@@ -29,6 +29,7 @@ module.exports = {
       `${SITE_URL}/blog-sitemap.xml`,
       `${SITE_URL}/products-sitemap.xml`,
       `${SITE_URL}/dealers-sitemap.xml`,
+      `${SITE_URL}/dealership-sitemap.xml`,
     ],
   },
 }

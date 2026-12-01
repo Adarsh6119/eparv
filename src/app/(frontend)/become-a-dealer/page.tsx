@@ -9,6 +9,8 @@ import { DealerBenefits } from '@/components/dealers/DealerBenefits'
 import { DealerTiers } from '@/components/dealers/DealerTiers'
 import { DealerOnboarding } from '@/components/dealers/DealerOnboarding'
 import { DealerApplicationSection } from '@/components/dealers/DealerApplicationSection'
+import { getDealershipCitiesByState } from '@/data/dealershipCities'
+import { DEALERSHIP_STATES } from '@/data/dealershipConfig'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
@@ -62,6 +64,40 @@ export default function BecomeADealerPage() {
 
       {/* 4-Step Launch Timeline, Server-Rendered FAQs + FAQPage JSON-LD, Expansion Desk */}
       <DealerOnboarding />
+
+      {/* Dealership by State Internal Links */}
+      <section className="container max-w-5xl py-10 space-y-5">
+        <div className="space-y-1">
+          <h2 className="text-2xl font-bold text-foreground">Dealership by State</h2>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            Explore state-wise territory availability and priority launch cities across India.
+          </p>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {DEALERSHIP_STATES.map((st) => {
+            const count = getDealershipCitiesByState(st.stateSlug, {
+              includeNonIndexable: true,
+            }).length
+            return (
+              <Link
+                key={st.stateSlug}
+                href={`/electric-cycle-dealership/${st.stateSlug}`}
+                className="rounded-2xl border border-border bg-card p-5 hover:border-primary/50 hover:shadow-sm transition-all flex flex-col justify-between gap-2"
+              >
+                <div>
+                  <h3 className="font-bold text-base text-foreground">{st.state}</h3>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {count} priority launch {count === 1 ? 'city' : 'cities'}
+                  </p>
+                </div>
+                <span className="text-xs font-semibold text-primary">
+                  View {st.state} territories →
+                </span>
+              </Link>
+            )
+          })}
+        </div>
+      </section>
 
       {/* Confidential Dealership Application Form */}
       <DealerApplicationSection />

@@ -242,3 +242,132 @@ export function getDealershipGeneralFaqs(): DealershipFaqItem[] {
     },
   ]
 }
+
+export function getStateDealershipSeo(
+  stateMeta: DealershipStateMeta,
+  cityCount: number,
+  verifiedDealerCount: number,
+): { title: string; description: string } {
+  const titleByState: Record<DealershipStateSlug, string> = {
+    'delhi-ncr': 'Electric Cycle Dealership in Delhi NCR | Eparv Motors', // 53 chars
+    'uttar-pradesh': 'Electric Cycle Dealership in Uttar Pradesh | Eparv', // 50 chars
+    bihar: 'Electric Cycle Dealership in Bihar: 3 Tiers | Eparv', // 51 chars
+    'madhya-pradesh': 'Electric Cycle Dealership in Madhya Pradesh | Eparv', // 51 chars
+  }
+
+  const dealerSuffix =
+    verifiedDealerCount > 0 ? ` (${verifiedDealerCount} listed dealers)` : ''
+
+  const rawDescriptionByState: Record<DealershipStateSlug, string> = {
+    'delhi-ncr': `Planning an e-cycle dealership in Delhi NCR? Explore 3 investment tiers starting from ₹1.5 Lakh across ${cityCount} priority NCR cities. Check availability now.`,
+    'uttar-pradesh': `Planning an e-cycle dealership in Uttar Pradesh? Check 3 investment tiers from ₹1.5 Lakh across ${cityCount} UP cities${dealerSuffix}. Check availability today.`,
+    bihar: `Planning an e-cycle dealership in Bihar? Review 3 investment tiers starting from ₹1.5 Lakh across ${cityCount} Bihar cities. Check territory availability now.`,
+    'madhya-pradesh': `Planning an e-cycle dealership in Madhya Pradesh? Explore 3 investment tiers from ₹1.5 Lakh across ${cityCount} MP cities. Check territory availability today.`,
+  }
+
+  return {
+    title: titleByState[stateMeta.stateSlug],
+    description: rawDescriptionByState[stateMeta.stateSlug],
+  }
+}
+
+export function getStateDealershipIntro(
+  stateMeta: DealershipStateMeta,
+  cityNames: string[],
+  verifiedDealerCount: number,
+): string {
+  const cityList = cityNames.join(', ')
+  const dealerNote =
+    verifiedDealerCount > 0
+      ? ` Currently, ${verifiedDealerCount} dealer listing${verifiedDealerCount === 1 ? ' is' : 's are'} active in the ${stateMeta.state} directory.`
+      : ''
+
+  return `Explore Eparv electric cycle dealership and distribution opportunities in ${stateMeta.state}. Priority launch coverage spans ${cityNames.length} cities (${cityList}) with 3 partnership tiers starting from ₹1.5 Lakh.${dealerNote} Commercial margins, territory scope, and launch timelines are confirmed directly during partner review — contact us for terms.`
+}
+
+export function getCityDealershipSeo(
+  cityName: string,
+  stateName: string,
+  territoryStatus: string | null,
+  verifiedDealerCount: number,
+): { title: string; description: string } {
+  const candidateTitles = [
+    `Electric Cycle Dealership in ${cityName} | Eparv Enquiry`,
+    `Electric Cycle Dealership in ${cityName} – 3 Tiers | Eparv`,
+    `Electric Cycle Dealership in ${cityName} | Eparv Motors`,
+    `Electric Cycle Dealership in ${cityName} | Eparv EV`,
+    `Electric Cycle Dealership in ${cityName} | Eparv`,
+  ]
+  const title =
+    candidateTitles.find((t) => t.length >= 50 && t.length <= 60) ??
+    candidateTitles.find((t) => t.length <= 60) ??
+    candidateTitles[candidateTitles.length - 1]
+
+  const statusText =
+    territoryStatus === 'taken'
+      ? 'territory allocated'
+      : territoryStatus === 'reserved'
+      ? 'territory under review'
+      : 'territory open'
+
+  const proofPoint =
+    verifiedDealerCount > 0
+      ? `${verifiedDealerCount} listed dealers and 3 investment tiers from ₹1.5 Lakh`
+      : `3 investment tiers starting from ₹1.5 Lakh (${statusText})`
+
+  const candidateDescriptions = [
+    `Planning an e-cycle dealership in ${cityName}, ${stateName}? Explore ${proofPoint}. Apply online today.`,
+    `Planning an e-cycle dealership in ${cityName}? Explore ${proofPoint}. Check territory availability today.`,
+    `Start an e-cycle dealership in ${cityName}, ${stateName}. Review 3 tiers from ₹1.5 Lakh (${statusText}). Check availability today.`,
+  ]
+
+  const description =
+    candidateDescriptions.find((d) => d.length >= 140 && d.length <= 155) ??
+    candidateDescriptions.find((d) => d.length <= 155) ??
+    candidateDescriptions[candidateDescriptions.length - 1]
+
+  return { title, description }
+}
+
+export function getCitySpecificFaqs(params: {
+  city: string
+  state: string
+  territoryStatus: string | null
+  nearbyCityNames: string[]
+  verifiedDealerNames: string[]
+  customerCityPageUrl: string | null
+}): DealershipFaqItem[] {
+  const { city, state, territoryStatus, nearbyCityNames, verifiedDealerNames, customerCityPageUrl } =
+    params
+
+  const territoryDirect =
+    territoryStatus === 'taken'
+      ? `Primary dealership territory in ${city} is currently allocated, though sub-dealer or nearby zones may be open.`
+      : territoryStatus === 'reserved'
+      ? `Dealership applications for ${city} are currently under review on a first-come priority basis.`
+      : `Eparv dealership territory in ${city}, ${state} is currently marked open for new retail and experience-center applications.`
+
+  const dealerOrNearbySentence =
+    verifiedDealerNames.length > 0
+      ? `Listed Eparv partners in ${city} include ${verifiedDealerNames.join(', ')}. Additional retail zones are evaluated during onboarding — contact us for terms.`
+      : nearbyCityNames.length > 0
+      ? `Priority launch cities tracked nearby in ${state} include ${nearbyCityNames.slice(0, 4).join(', ')}.${
+          customerCityPageUrl
+            ? ` Riders can already view Eparv cycle availability on the ${city} customer page.`
+            : ''
+        }`
+      : `Contact our partnerships desk with your shop address and pin-code in ${city} to verify local zone availability.`
+
+  const cityFaq1: DealershipFaqItem = {
+    question: `Is the Eparv electric cycle dealership territory available in ${city}?`,
+    answer: `${territoryDirect} ${dealerOrNearbySentence}`,
+  }
+
+  const cityFaq2: DealershipFaqItem = {
+    question: `How can shop owners in ${city}, ${state} apply for an Eparv dealership?`,
+    answer: `Submit the ${city} dealership enquiry form below with your contact details, city, and preferred investment tier from ₹1.5 Lakh. Our partnerships team reviews retail space and shares commercial terms directly with shortlisted applicants.`,
+  }
+
+  const general = getDealershipGeneralFaqs()
+  return [cityFaq1, cityFaq2, general[0], general[1], general[3]]
+}
