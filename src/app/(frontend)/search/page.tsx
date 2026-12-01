@@ -7,10 +7,11 @@ import React from 'react'
 import { Search } from '@/search/Component'
 import PageClient from './page.client'
 import { CardPostData } from '@/components/Card'
+import { getServerSideURL } from '@/utilities/getURL'
 
 type Args = {
   searchParams: Promise<{
-    q: string
+    q?: string
   }>
 }
 export default async function Page({ searchParams: searchParamsPromise }: Args) {
@@ -81,16 +82,21 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
   )
 }
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata({ searchParams: searchParamsPromise }: Args): Promise<Metadata> {
+  const { q } = await searchParamsPromise
+  const hasQuery = Boolean(q?.trim())
+  const canonicalUrl = `${getServerSideURL()}/search`
+
   return {
-    title: `Search | Eparv`,
-    description: 'Search Eparv electric cycles, technical guides and dealership information.',
+    title: hasQuery ? `Search: ${q?.trim()} | Eparv` : 'Search Eparv Electric Cycles & Guides | Eparv',
+    description:
+      'Search Eparv electric cycles, technical guides, city pages, and dealership information.',
     robots: {
-      index: false,
+      index: !hasQuery,
       follow: true,
     },
     alternates: {
-      canonical: '/search',
+      canonical: canonicalUrl,
     },
   }
 }

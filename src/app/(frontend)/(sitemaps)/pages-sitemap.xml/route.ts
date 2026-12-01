@@ -54,6 +54,7 @@ const getPagesSitemap = unstable_cache(
       { loc: `${SITE_URL}/dealers`, lastmod: dateFallback },
       { loc: `${SITE_URL}/book-test-ride`, lastmod: dateFallback },
       { loc: `${SITE_URL}/about`, lastmod: dateFallback },
+      { loc: `${SITE_URL}/search`, lastmod: dateFallback },
     ]
 
     // Deduplicate by URL
