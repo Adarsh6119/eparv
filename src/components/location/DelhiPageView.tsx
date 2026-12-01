@@ -38,6 +38,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { FaqBlock } from '@/components/seo'
 import { JsonLd } from '@/components/JsonLd'
 import { LeadForm } from '@/components/LeadForm'
+import { COMPANY_DETAILS } from '@/data/company'
 import { MODEL_LIST } from '@/data/models'
 import { getServerSideURL } from '@/utilities/getURL'
 
@@ -214,12 +215,12 @@ const DELHI_FAQS = [
   {
     question: 'Can I buy an electric cycle on EMI in Delhi?',
     answer:
-      'Eparv does not publish any fixed or automated finance scheme directly on the website. For easy instalment options, credit card EMIs, or NBFC partner schemes, call or WhatsApp +91 99689 84030 to speak directly with the team. Always verify interest rates, processing fees and total repayment terms in writing.',
+      `Eparv does not publish any fixed or automated finance scheme directly on the website. For easy instalment options, credit card EMIs, or NBFC partner schemes, call or WhatsApp ${COMPANY_DETAILS.contact.phoneFormatted} to speak directly with the team. Always verify interest rates, processing fees and total repayment terms in writing.`,
   },
   {
     question: 'Where is an electric cycle shop or showroom in Delhi?',
     answer:
-      'Eparv’s official corporate office and demo showroom is located at B-306 Top Floor, Krishna Mall, Plot No 5, Sector 12, Dwarka, New Delhi – 110078. You can also view authorized dealer points in the dealer directory or arrange a free doorstep test ride directly to your home address.',
+      `Eparv’s official corporate office and demo showroom is located at ${COMPANY_DETAILS.registeredAddress.full}. You can also view authorized dealer points in the dealer directory or arrange a free doorstep test ride directly to your home address.`,
   },
   {
     question: 'Which electric cycle is good for ladies in Delhi?',
@@ -274,7 +275,7 @@ const DELHI_FAQS = [
   {
     question: 'How do I get service and spare parts in Delhi?',
     answer:
-      'Routine mechanical upkeep (brake pads, cables, tyres, chains) can be handled at any local bicycle workshop across Delhi. For electrical components, Eparv provides technician video assistance, factory-direct warranty coverage, and genuine spare parts dispatch within 24 to 48 hours. Call +91 99689 84030 for service support.',
+      `Routine mechanical upkeep (brake pads, cables, tyres, chains) can be handled at any local bicycle workshop across Delhi. For electrical components, Eparv provides technician video assistance, factory-direct warranty coverage, and genuine spare parts dispatch within 24 to 48 hours. Call ${COMPANY_DETAILS.contact.phoneFormatted} for service support.`,
   },
   {
     question: 'Is the test ride in Delhi really free?',
@@ -359,21 +360,21 @@ export const DelhiPageView: React.FC = () => {
     '@context': 'https://schema.org',
     '@type': ['LocalBusiness', 'Store'],
     name: 'Eparv Motors - Electric Cycle in Delhi',
-    legalName: 'EPARV INGENUITY PRIVATE LIMITED',
+    legalName: COMPANY_DETAILS.legalName,
     url: `${siteUrl}/electric-cycle-in-delhi`,
     logo: `${siteUrl}/eparv-logo.png`,
     image: `${siteUrl}/eparv-og.png`,
     founder: {
       '@type': 'Person',
-      name: 'Rajendra Kumar Mishra',
+      name: COMPANY_DETAILS.founder.name,
     },
-    foundingDate: '2021-03-31',
+    foundingDate: COMPANY_DETAILS.foundedDate,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'B-306 Top Floor, Krishna Mall, Plot No 5, Sector 12, Dwarka',
-      addressLocality: 'New Delhi',
-      addressRegion: 'Delhi',
-      postalCode: '110078',
+      streetAddress: `${COMPANY_DETAILS.registeredAddress.line1}, ${COMPANY_DETAILS.registeredAddress.line2}`,
+      addressLocality: COMPANY_DETAILS.registeredAddress.city,
+      addressRegion: COMPANY_DETAILS.registeredAddress.state,
+      postalCode: COMPANY_DETAILS.registeredAddress.pincode,
       addressCountry: 'IN',
     },
     geo: {
@@ -381,8 +382,8 @@ export const DelhiPageView: React.FC = () => {
       latitude: '28.5921',
       longitude: '77.0460',
     },
-    telephone: '+919968984030',
-    email: 'contact@eparvmotors.com',
+    telephone: `+91${COMPANY_DETAILS.contact.phone}`,
+    email: COMPANY_DETAILS.contact.email,
     priceRange: '₹18,999 - ₹25,999',
     openingHoursSpecification: [
       {
@@ -543,7 +544,7 @@ export const DelhiPageView: React.FC = () => {
               },
               {
                 q: 'Delhi showroom & office',
-                a: 'B-306 Top Floor, Krishna Mall, Plot No 5, Sector 12, Dwarka, New Delhi – 110078',
+                a: COMPANY_DETAILS.registeredAddress.full,
               },
             ].map((item) => (
               <div
@@ -1153,7 +1154,7 @@ export const DelhiPageView: React.FC = () => {
                 <span>Head Office &amp; Demo Room</span>
               </div>
               <p className="text-muted-foreground">
-                B-306 Top Floor, Krishna Mall, Plot No 5, Sector 12, Dwarka, New Delhi – 110078
+                {COMPANY_DETAILS.registeredAddress.full}
               </p>
             </div>
 
@@ -1163,8 +1164,8 @@ export const DelhiPageView: React.FC = () => {
                 <span>Phone &amp; WhatsApp</span>
               </div>
               <p className="text-muted-foreground">
-                <a href="tel:+919968984030" className="hover:underline text-foreground font-semibold">
-                  +91 99689 84030
+                <a href={COMPANY_DETAILS.contact.phoneTel} className="hover:underline text-foreground font-semibold">
+                  {COMPANY_DETAILS.contact.phoneFormatted}
                 </a>
               </p>
               <p className="text-[11px] text-muted-foreground">Mon–Sat, 9:30 AM to 7:00 PM</p>
@@ -1206,8 +1207,8 @@ export const DelhiPageView: React.FC = () => {
           <p className="text-sm text-muted-foreground leading-relaxed">
             To explore available credit card EMI options, easy payment arrangements, or third-party NBFC
             support, call or WhatsApp{' '}
-            <a href="tel:+919968984030" className="font-semibold text-primary hover:underline">
-              +91 99689 84030
+            <a href={COMPANY_DETAILS.contact.phoneTel} className="font-semibold text-primary hover:underline">
+              {COMPANY_DETAILS.contact.phoneFormatted}
             </a>{' '}
             directly. Never enter into an installment plan without receiving the interest rate, processing
             fee and total repayment cost in writing.
@@ -1385,22 +1386,22 @@ export const DelhiPageView: React.FC = () => {
                 </tr>
                 <tr className="hover:bg-muted/20">
                   <td className="p-3 sm:p-4 font-bold text-foreground">CIN</td>
-                  <td className="p-3 sm:p-4 font-mono text-muted-foreground">U34300DL2021PTC379435</td>
+                  <td className="p-3 sm:p-4 font-mono text-muted-foreground">{COMPANY_DETAILS.cin ?? 'U34300DL2021PTC379435'}</td>
                 </tr>
                 <tr className="hover:bg-muted/20">
                   <td className="p-3 sm:p-4 font-bold text-foreground">GSTIN</td>
-                  <td className="p-3 sm:p-4 font-mono text-muted-foreground">07AAGCE4054K1ZJ</td>
+                  <td className="p-3 sm:p-4 font-mono text-muted-foreground">{COMPANY_DETAILS.gstin}</td>
                 </tr>
                 <tr className="hover:bg-muted/20">
                   <td className="p-3 sm:p-4 font-bold text-foreground">Corporate Office</td>
                   <td className="p-3 sm:p-4 text-muted-foreground">
-                    B-306 Top Floor, Krishna Mall, Plot No 5, Sector 12, Dwarka, New Delhi – 110078
+                    {COMPANY_DETAILS.registeredAddress.full}
                   </td>
                 </tr>
                 <tr className="hover:bg-muted/20">
                   <td className="p-3 sm:p-4 font-bold text-foreground">Official Helpline</td>
                   <td className="p-3 sm:p-4 text-muted-foreground">
-                    +91 99689 84030 (Phone &amp; WhatsApp) • contact@eparvmotors.com
+                    {COMPANY_DETAILS.contact.phoneFormatted} (Phone &amp; WhatsApp) • {COMPANY_DETAILS.contact.email}
                   </td>
                 </tr>
                 <tr className="hover:bg-muted/20">
@@ -1496,8 +1497,8 @@ export const DelhiPageView: React.FC = () => {
               warranty, and 1-year battery warranty. Nationwide doorstep delivery, video technician
               guidance, and factory-direct genuine spare parts dispatch within 24–48 hours ensure you are
               never stranded. For service assistance, call{' '}
-              <a href="tel:+919968984030" className="text-primary font-semibold hover:underline">
-                +91 99689 84030
+              <a href={COMPANY_DETAILS.contact.phoneTel} className="text-primary font-semibold hover:underline">
+                {COMPANY_DETAILS.contact.phoneFormatted}
               </a>
               .
             </p>
@@ -1574,10 +1575,10 @@ export const DelhiPageView: React.FC = () => {
           <p className="text-sm text-muted-foreground leading-relaxed">
             Call or WhatsApp{' '}
             <a
-              href="tel:+919968984030"
+              href={COMPANY_DETAILS.contact.phoneTel}
               className="text-primary font-semibold hover:underline underline-offset-2"
             >
-              +91 99689 84030
+              {COMPANY_DETAILS.contact.phoneFormatted}
             </a>{' '}
             to schedule your free test ride slot today.
           </p>
@@ -1696,17 +1697,17 @@ export const DelhiPageView: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <a
-              href="tel:+919968984030"
+              href={COMPANY_DETAILS.contact.phoneTel}
               className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-6 text-xs sm:text-sm font-bold text-white hover:bg-primary/90 transition-all"
             >
               <Phone className="size-4" />
-              Call / WhatsApp: +91 99689 84030
+              Call / WhatsApp: {COMPANY_DETAILS.contact.phoneFormatted}
             </a>
             <a
-              href="mailto:contact@eparvmotors.com"
+              href={`mailto:${COMPANY_DETAILS.contact.email}`}
               className="inline-flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-6 text-xs sm:text-sm font-semibold text-foreground hover:bg-muted/30 transition-all"
             >
-              Email: contact@eparvmotors.com
+              Email: {COMPANY_DETAILS.contact.email}
             </a>
           </div>
         </section>

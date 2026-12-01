@@ -61,17 +61,18 @@ export const DealerHero: React.FC = () => {
 
           {/* Headline */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1]">
-            Grow Your Business with India&apos;s{' '}
+            Electric Cycle{' '}
             <span className="bg-gradient-to-r from-primary via-[#5eead4] to-energy bg-clip-text text-transparent">
-              Next-Gen Electric Cycles
-            </span>
+              Dealership &amp; Franchise
+            </span>{' '}
+            Opportunity
           </h1>
 
           {/* Subheading */}
           <p className="max-w-2xl mx-auto text-base sm:text-lg text-white/70 leading-relaxed">
-            Partner with Eparv to establish an authorized showroom or store-in-store in your city.
-            Enjoy high retail margins, complete territory protection, zero royalty, and guaranteed
-            digital customer leads routed directly to you.
+            Partner with Eparv to launch an authorized electric cycle dealership or store-in-store
+            franchise in your city. Enjoy high retail margins, complete territory protection, zero
+            royalty, and guaranteed digital customer leads routed directly to you.
           </p>
 
           {/* Action CTAs */}
@@ -87,11 +88,11 @@ export const DealerHero: React.FC = () => {
 
             <button
               type="button"
-              onClick={() => scrollTo('directory')}
+              onClick={() => scrollTo('tiers')}
               className="cursor-pointer inline-flex h-12 items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 text-sm font-bold text-white backdrop-blur-md hover:bg-white/10 hover:border-white/30 transition-all hover:-translate-y-0.5"
             >
               <Store className="size-4 text-energy" />
-              <span>Browse Existing Dealers</span>
+              <span>View Investment Tiers</span>
             </button>
           </div>
 

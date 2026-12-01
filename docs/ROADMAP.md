@@ -34,3 +34,11 @@ To activate:
 - **Image CDN** — Next image optimization is active; an external CDN can be
   added later for scale.
 - **Transactional emails beyond lead alerts** (welcome/confirmation emails).
+
+
+## TODO — Channel Conflict Policy (Online Orders in Dealer Territory)
+
+> **Status:** Pending business confirmation — **do not invent policy wording**.
+
+- **Conflict:** `/become-a-dealer` promises pin-code territory exclusivity and direct website lead routing, while customer pages advertise online enquiries/orders with nationwide doorstep delivery.
+- **Action needed:** Define and confirm the exact rule for online customer orders placed inside an active dealer's protected territory (e.g., fulfilment routing, commission/margin split, or direct-dispatch exception) and apply the approved wording on `/become-a-dealer` and customer checkout/enquiry pages.

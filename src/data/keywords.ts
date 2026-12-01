@@ -64,18 +64,6 @@ export const KEYWORD_MAP: Record<string, KeywordEntry> = {
     recommendedMetaDescription:
       'Eparv Visalka all-terrain electric cycle: front suspension fork, 250W high-torque motor, 60 km range, and dual disc brakes for rough roads and trails.',
   },
-  '/electric-cycles/eparv-visakka': {
-    pageUrl: '/electric-cycles/eparv-visalka',
-    pageType: 'model',
-    primaryKeyword: 'eparv visalka',
-    secondaryKeywords: [
-      'eparv visakka',
-      'eparv visalka',
-    ],
-    recommendedTitle: 'Eparv Visalka Electric Cycle: Price, Range & Specs | Eparv',
-    recommendedMetaDescription:
-      'Eparv Visalka all-terrain electric cycle: front suspension fork, 250W high-torque motor, 60 km range, and dual disc brakes for rough roads and trails.',
-  },
   '/electric-cycles/eparv-lahari': {
     pageUrl: '/electric-cycles/eparv-lahari',
     pageType: 'model',

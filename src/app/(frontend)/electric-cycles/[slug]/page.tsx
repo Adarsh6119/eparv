@@ -81,7 +81,13 @@ export async function generateStaticParams() {
     const dbSlugs =
       products?.docs
         ?.map(({ slug }) => slug)
-        .filter((s): s is string => Boolean(s) && !s.endsWith('-electric-bike') && s !== 'smoke-test-cycle') ?? []
+        .filter(
+          (s): s is string =>
+            Boolean(s) &&
+            !s.endsWith('-electric-bike') &&
+            s !== 'eparv-visakka' &&
+            s !== 'smoke-test-cycle',
+        ) ?? []
     const allSlugs = Array.from(new Set([...officialSlugs, ...dbSlugs]))
     return allSlugs.map((slug) => ({ slug }))
   } catch (e) {

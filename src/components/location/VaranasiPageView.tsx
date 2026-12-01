@@ -36,6 +36,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { FaqBlock } from '@/components/seo'
 import { JsonLd } from '@/components/JsonLd'
 import { LeadForm } from '@/components/LeadForm'
+import { COMPANY_DETAILS } from '@/data/company'
 import { MODEL_LIST } from '@/data/models'
 import { getServerSideURL } from '@/utilities/getURL'
 
@@ -184,17 +185,17 @@ const WARRANTY_TABLE = [
 ]
 
 const COMPANY_TABLE = [
-  { label: 'Legal name', value: 'EPARV INGENUITY PRIVATE LIMITED' },
-  { label: 'Founder & Managing Director', value: 'Rajendra Kumar Mishra' },
-  { label: 'Incorporated', value: '31 March 2021' },
-  { label: 'CIN', value: 'U34300DL2021PTC379435' },
-  { label: 'GSTIN', value: '07AAGCE4054K1ZJ' },
+  { label: 'Legal name', value: COMPANY_DETAILS.legalName },
+  { label: 'Founder & Managing Director', value: COMPANY_DETAILS.founder.name },
+  { label: 'Incorporated', value: COMPANY_DETAILS.foundingDateDisplay },
+  { label: 'CIN', value: COMPANY_DETAILS.cin ?? 'U34300DL2021PTC379435' },
+  { label: 'GSTIN', value: COMPANY_DETAILS.gstin },
   {
     label: 'Registered office',
-    value: 'B-306 Top Floor, Krishna Mall, Plot No 5, Sector 12, Dwarka, New Delhi – 110078',
+    value: COMPANY_DETAILS.registeredAddress.full,
   },
-  { label: 'Phone / WhatsApp', value: '+91 99689 84030' },
-  { label: 'Email', value: 'contact@eparvmotors.com' },
+  { label: 'Phone / WhatsApp', value: COMPANY_DETAILS.contact.phoneFormatted },
+  { label: 'Email', value: COMPANY_DETAILS.contact.email },
 ]
 
 const VARANASI_FAQS = [
@@ -221,7 +222,7 @@ const VARANASI_FAQS = [
   {
     question: 'Is there an electric cycle shop in Varanasi where I can see the cycle?',
     answer:
-      'You don\'t need to visit a shop. Eparv offers a free doorstep test ride in Varanasi, so you can ride the cycle on your own route before buying. Call +91 99689 84030 to check showroom or dealer availability near you.',
+      `You don't need to visit a shop. Eparv offers a free doorstep test ride in Varanasi, so you can ride the cycle on your own route before buying. Call ${COMPANY_DETAILS.contact.phoneFormatted} to check showroom or dealer availability near you.`,
   },
   {
     question: 'Is EMI available on electric cycles in Varanasi?',
@@ -345,23 +346,23 @@ export const VaranasiPageView: React.FC = () => {
   const orgSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'EPARV INGENUITY PRIVATE LIMITED',
+    name: COMPANY_DETAILS.legalName,
     url: siteUrl,
     logo: `${siteUrl}/eparv-logo.png`,
     founder: {
       '@type': 'Person',
-      name: 'Rajendra Kumar Mishra',
+      name: COMPANY_DETAILS.founder.name,
     },
-    foundingDate: '2021-03-31',
+    foundingDate: COMPANY_DETAILS.foundedDate,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'B-306 Top Floor, Krishna Mall, Plot No 5, Sector 12, Dwarka',
-      addressLocality: 'New Delhi',
-      postalCode: '110078',
+      streetAddress: `${COMPANY_DETAILS.registeredAddress.line1}, ${COMPANY_DETAILS.registeredAddress.line2}`,
+      addressLocality: COMPANY_DETAILS.registeredAddress.city,
+      postalCode: COMPANY_DETAILS.registeredAddress.pincode,
       addressCountry: 'IN',
     },
-    telephone: '+919968984030',
-    email: 'contact@eparvmotors.com',
+    telephone: `+91${COMPANY_DETAILS.contact.phone}`,
+    email: COMPANY_DETAILS.contact.email,
   }
 
   return (
@@ -929,10 +930,10 @@ export const VaranasiPageView: React.FC = () => {
           <p className="text-sm text-muted-foreground">
             Prefer talking to someone? Call or WhatsApp{' '}
             <a
-              href="tel:+919968984030"
+              href={COMPANY_DETAILS.contact.phoneTel}
               className="text-primary font-semibold hover:underline underline-offset-2"
             >
-              +91 99689 84030
+              {COMPANY_DETAILS.contact.phoneFormatted}
             </a>{' '}
             for model advice, price confirmation and delivery timelines for Varanasi.
           </p>
@@ -1352,10 +1353,10 @@ export const VaranasiPageView: React.FC = () => {
             बुज़ुर्गों के लिए Savitri, और लंबी दूरी या डिलीवरी के काम के लिए Lahari सबसे अच्छा
             विकल्प है। ज़्यादा जानकारी के लिए{' '}
             <a
-              href="tel:+919968984030"
+              href={COMPANY_DETAILS.contact.phoneTel}
               className="text-primary font-semibold hover:underline underline-offset-2"
             >
-              +91 99689 84030
+              {COMPANY_DETAILS.contact.phoneFormatted}
             </a>{' '}
             पर कॉल या WhatsApp करें।
           </p>
@@ -1475,17 +1476,17 @@ export const VaranasiPageView: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <a
-              href="tel:+919968984030"
+              href={COMPANY_DETAILS.contact.phoneTel}
               className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-6 text-xs sm:text-sm font-bold text-white hover:bg-primary/90 transition-all"
             >
               <Phone className="size-4" />
-              Call / WhatsApp: +91 99689 84030
+              Call / WhatsApp: {COMPANY_DETAILS.contact.phoneFormatted}
             </a>
             <a
-              href="mailto:contact@eparvmotors.com"
+              href={`mailto:${COMPANY_DETAILS.contact.email}`}
               className="inline-flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-6 text-xs sm:text-sm font-semibold text-foreground hover:bg-muted/30 transition-all"
             >
-              Email: contact@eparvmotors.com
+              Email: {COMPANY_DETAILS.contact.email}
             </a>
           </div>
         </section>

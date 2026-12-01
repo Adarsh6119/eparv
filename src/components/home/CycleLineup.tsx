@@ -183,7 +183,11 @@ export function mapCmsProductToCycle(product: any): CycleModel {
       pSlug.includes(m.id) ||
       m.slug.toLowerCase() === pSlug ||
       pName.toLowerCase().includes(m.name.toLowerCase().replace('eparv ', '')) ||
-      (m.id === 'visakka' && (pSlug.includes('visal') || pName.toLowerCase().includes('visal'))),
+      (m.id === 'visalka' &&
+        (pSlug.includes('visak') ||
+          pSlug.includes('visal') ||
+          pName.toLowerCase().includes('visak') ||
+          pName.toLowerCase().includes('visal'))),
   )
 
   // Clean transparent PNG fallback cutouts for guaranteed visual fidelity
@@ -274,12 +278,13 @@ export function mapCmsProductToCycle(product: any): CycleModel {
     ? 'trail'
     : canonical?.categorySlug || 'city-commute'
 
-  const displayName = pName.toLowerCase().startsWith('eparv') ? pName : `Eparv ${pName}`
+  const displayName =
+    canonical?.name || (pName.toLowerCase().startsWith('eparv') ? pName : `Eparv ${pName}`)
 
   return {
     id: String(product.id || pSlug || canonical?.id || 'cycle'),
     name: displayName,
-    slug: product.slug || canonical?.slug || 'eparv-cycle',
+    slug: canonical?.slug || product.slug || 'eparv-cycle',
     tagline:
       product.tagline ||
       canonical?.tagline ||

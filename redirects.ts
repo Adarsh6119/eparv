@@ -17,46 +17,46 @@ export const redirects: NextConfig['redirects'] = async () => {
   // The homepage lives at "/" — a CMS page at /home would duplicate it.
   const homeRedirect = {
     destination: '/',
-    permanent: true,
+    statusCode: 301,
     source: '/home',
   }
 
-  // Phase 1 Canonical Fix: 301-redirect any -electric-bike model URL to clean model URL
+  // Canonical Fix: 301-redirect any -electric-bike or legacy Visakka model URL to clean canonical URL
   const modelElectricBikeRedirects = [
     {
       source: '/electric-cycles/eparv-panther-electric-bike',
       destination: '/electric-cycles/eparv-panther',
-      permanent: true,
+      statusCode: 301,
     },
     {
       source: '/electric-cycles/eparv-visakka-electric-bike',
       destination: '/electric-cycles/eparv-visalka',
-      permanent: true,
+      statusCode: 301,
     },
     {
       source: '/electric-cycles/eparv-visakka',
       destination: '/electric-cycles/eparv-visalka',
-      permanent: true,
+      statusCode: 301,
     },
     {
       source: '/electric-cycles/eparv-visalka-electric-bike',
       destination: '/electric-cycles/eparv-visalka',
-      permanent: true,
+      statusCode: 301,
     },
     {
       source: '/electric-cycles/eparv-lahari-electric-bike',
       destination: '/electric-cycles/eparv-lahari',
-      permanent: true,
+      statusCode: 301,
     },
     {
       source: '/electric-cycles/eparv-savitri-electric-bike',
       destination: '/electric-cycles/eparv-savitri',
-      permanent: true,
+      statusCode: 301,
     },
     {
       source: '/electric-cycles/eparv-satya-electric-bike',
       destination: '/electric-cycles/eparv-satya',
-      permanent: true,
+      statusCode: 301,
     },
   ]
 
@@ -65,7 +65,7 @@ export const redirects: NextConfig['redirects'] = async () => {
     {
       source: '/electric-cycle-in/:slug',
       destination: '/electric-cycle-in-:slug',
-      permanent: true,
+      statusCode: 301,
     },
   ]
 
@@ -74,37 +74,37 @@ export const redirects: NextConfig['redirects'] = async () => {
     {
       source: '/posts/electric-cycle-running-cost-calculator',
       destination: '/posts/electric-cycle-running-cost-per-km',
-      permanent: true,
+      statusCode: 301,
     },
     {
       source: '/compare/eparv-vs-emotorad',
       destination: '/posts/eparv-vs-emotorad-electric-cycle',
-      permanent: true,
+      statusCode: 301,
     },
     {
       source: '/eparv-vs-emotorad',
       destination: '/posts/eparv-vs-emotorad-electric-cycle',
-      permanent: true,
+      statusCode: 301,
     },
     {
       source: '/blog/best-electric-cycle-in-india',
       destination: '/posts/best-electric-cycle-in-india',
-      permanent: true,
+      statusCode: 301,
     },
     {
       source: '/best-electric-cycle-in-india',
       destination: '/posts/best-electric-cycle-in-india',
-      permanent: true,
+      statusCode: 301,
     },
     {
       source: '/compare/best-electric-cycle-in-india',
       destination: '/posts/best-electric-cycle-in-india',
-      permanent: true,
+      statusCode: 301,
     },
   ]
 
-  // Apex domain enforcement for www duplicates (308 Permanent Redirect)
-  const wwwRedirects = [
+  // Apex domain enforcement for www & legacy eparvingenuity.com -> https://eparvmotors.com
+  const domainRedirects = [
     {
       source: '/:path*',
       has: [
@@ -114,7 +114,18 @@ export const redirects: NextConfig['redirects'] = async () => {
         },
       ],
       destination: 'https://eparvmotors.com/:path*',
-      permanent: true,
+      statusCode: 301,
+    },
+    {
+      source: '/:path*',
+      has: [
+        {
+          type: 'host' as const,
+          value: 'eparvingenuity.com',
+        },
+      ],
+      destination: 'https://eparvmotors.com/:path*',
+      statusCode: 301,
     },
     {
       source: '/:path*',
@@ -124,15 +135,15 @@ export const redirects: NextConfig['redirects'] = async () => {
           value: 'www.eparvingenuity.com',
         },
       ],
-      destination: 'https://eparvingenuity.com/:path*',
-      permanent: true,
+      destination: 'https://eparvmotors.com/:path*',
+      statusCode: 301,
     },
   ]
 
   return [
     internetExplorerRedirect,
     homeRedirect,
-    ...wwwRedirects,
+    ...domainRedirects,
     ...modelElectricBikeRedirects,
     ...citySubpathRedirects,
     ...guideAliases,

@@ -36,6 +36,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { FaqBlock } from '@/components/seo'
 import { JsonLd } from '@/components/JsonLd'
 import { LeadForm } from '@/components/LeadForm'
+import { COMPANY_DETAILS } from '@/data/company'
 import { MODEL_LIST } from '@/data/models'
 import { getServerSideURL } from '@/utilities/getURL'
 
@@ -183,17 +184,17 @@ const WARRANTY_TABLE = [
 ]
 
 const COMPANY_TABLE = [
-  { label: 'Legal name', value: 'EPARV INGENUITY PRIVATE LIMITED' },
-  { label: 'Founder & Managing Director', value: 'Rajendra Kumar Mishra' },
-  { label: 'Incorporated', value: '31 March 2021' },
-  { label: 'CIN', value: 'U34300DL2021PTC379435' },
-  { label: 'GSTIN', value: '07AAGCE4054K1ZJ' },
+  { label: 'Legal name', value: COMPANY_DETAILS.legalName },
+  { label: 'Founder & Managing Director', value: COMPANY_DETAILS.founder.name },
+  { label: 'Incorporated', value: COMPANY_DETAILS.foundingDateDisplay },
+  { label: 'CIN', value: COMPANY_DETAILS.cin ?? 'U34300DL2021PTC379435' },
+  { label: 'GSTIN', value: COMPANY_DETAILS.gstin },
   {
     label: 'Registered office',
-    value: 'B-306 Top Floor, Krishna Mall, Plot No 5, Sector 12, Dwarka, New Delhi – 110078',
+    value: COMPANY_DETAILS.registeredAddress.full,
   },
-  { label: 'Phone / WhatsApp', value: '+91 99689 84030' },
-  { label: 'Email', value: 'contact@eparvmotors.com' },
+  { label: 'Phone / WhatsApp', value: COMPANY_DETAILS.contact.phoneFormatted },
+  { label: 'Email', value: COMPANY_DETAILS.contact.email },
 ]
 
 const PRAYAGRAJ_FAQS = [
@@ -225,7 +226,7 @@ const PRAYAGRAJ_FAQS = [
   {
     question: 'Can I take a test ride on an electric cycle before buying?',
     answer:
-      'Yes. Eparv offers a free doorstep test ride with no obligation to purchase. You can send a request by choosing Prayagraj on the website’s Book a Test Ride page, or WhatsApp +91 99689 84030.',
+      `Yes. Eparv offers a free doorstep test ride with no obligation to purchase. You can send a request by choosing Prayagraj on the website’s Book a Test Ride page, or WhatsApp ${COMPANY_DETAILS.contact.phoneFormatted}.`,
   },
   {
     question: 'How is EMI available for an electric cycle in Prayagraj?',
@@ -354,23 +355,23 @@ export const PrayagrajPageView: React.FC = () => {
   const orgSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'EPARV INGENUITY PRIVATE LIMITED',
+    name: COMPANY_DETAILS.legalName,
     url: siteUrl,
     logo: `${siteUrl}/eparv-logo.png`,
     founder: {
       '@type': 'Person',
-      name: 'Rajendra Kumar Mishra',
+      name: COMPANY_DETAILS.founder.name,
     },
-    foundingDate: '2021-03-31',
+    foundingDate: COMPANY_DETAILS.foundedDate,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'B-306 Top Floor, Krishna Mall, Plot No 5, Sector 12, Dwarka',
-      addressLocality: 'New Delhi',
-      postalCode: '110078',
+      streetAddress: `${COMPANY_DETAILS.registeredAddress.line1}, ${COMPANY_DETAILS.registeredAddress.line2}`,
+      addressLocality: COMPANY_DETAILS.registeredAddress.city,
+      postalCode: COMPANY_DETAILS.registeredAddress.pincode,
       addressCountry: 'IN',
     },
-    telephone: '+919968984030',
-    email: 'contact@eparvmotors.com',
+    telephone: `+91${COMPANY_DETAILS.contact.phone}`,
+    email: COMPANY_DETAILS.contact.email,
   }
 
   return (
@@ -482,7 +483,7 @@ export const PrayagrajPageView: React.FC = () => {
               },
               {
                 q: 'Helpline',
-                a: '+91 99689 84030 (Mon–Sat, 9:30 AM to 7:00 PM)',
+                a: `${COMPANY_DETAILS.contact.phoneFormatted} (${COMPANY_DETAILS.contact.hours})`,
               },
             ].map((item) => (
               <div
@@ -945,10 +946,10 @@ export const PrayagrajPageView: React.FC = () => {
             For Prayagraj, the website gives the delivery time as &ldquo;a few working days&rdquo;.
             Call or WhatsApp{' '}
             <a
-              href="tel:+919968984030"
+              href={COMPANY_DETAILS.contact.phoneTel}
               className="text-primary font-semibold hover:underline underline-offset-2"
             >
-              +91 99689 84030
+              {COMPANY_DETAILS.contact.phoneFormatted}
             </a>{' '}
             for model advice and delivery timelines.
           </p>
@@ -974,7 +975,7 @@ export const PrayagrajPageView: React.FC = () => {
             >
               Dealers page
             </Link>{' '}
-            or call/WhatsApp +91 99689 84030 to ask whether there is an authorised dealer near you.
+            or call/WhatsApp {COMPANY_DETAILS.contact.phoneFormatted} to ask whether there is an authorised dealer near you.
             Always confirm the shop is an authorised dealer to ensure you get a valid factory warranty
             bill.
           </p>
@@ -1191,9 +1192,9 @@ export const PrayagrajPageView: React.FC = () => {
               'Do not go by website brochure range alone; ride the cycle on your own route during the free test ride.',
               'Check that the seat height, handlebar posture and weight are comfortable for you.',
               'Check where it will be charged — ensure the detachable battery can be taken indoors and charged safely.',
-              'Make sure the warranty and invoice carry the correct company name (EPARV INGENUITY PRIVATE LIMITED, GSTIN 07AAGCE4054K1ZJ) and model.',
+              `Make sure the warranty and invoice carry the correct company name (${COMPANY_DETAILS.legalName}, GSTIN ${COMPANY_DETAILS.gstin}) and model.`,
               'Get all EMI charges (down payment, interest, processing fee, total amount) in writing.',
-              'Take the seller’s helpline number (+91 99689 84030) and the support process in advance.',
+              `Take the seller’s helpline number (${COMPANY_DETAILS.contact.phoneFormatted}) and the support process in advance.`,
             ].map((tip, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-emerald-500 shrink-0 mt-0.5" />
@@ -1288,10 +1289,10 @@ export const PrayagrajPageView: React.FC = () => {
           <p className="text-sm text-muted-foreground leading-relaxed">
             Call or WhatsApp{' '}
             <a
-              href="tel:+919968984030"
+              href={COMPANY_DETAILS.contact.phoneTel}
               className="text-primary font-semibold hover:underline underline-offset-2"
             >
-              +91 99689 84030
+              {COMPANY_DETAILS.contact.phoneFormatted}
             </a>{' '}
             to book your free test ride slot.
           </p>
@@ -1412,17 +1413,17 @@ export const PrayagrajPageView: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <a
-              href="tel:+919968984030"
+              href={COMPANY_DETAILS.contact.phoneTel}
               className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-6 text-xs sm:text-sm font-bold text-white hover:bg-primary/90 transition-all"
             >
               <Phone className="size-4" />
-              Call / WhatsApp: +91 99689 84030
+              Call / WhatsApp: {COMPANY_DETAILS.contact.phoneFormatted}
             </a>
             <a
-              href="mailto:contact@eparvmotors.com"
+              href={`mailto:${COMPANY_DETAILS.contact.email}`}
               className="inline-flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-6 text-xs sm:text-sm font-semibold text-foreground hover:bg-muted/30 transition-all"
             >
-              Email: contact@eparvmotors.com
+              Email: {COMPANY_DETAILS.contact.email}
             </a>
           </div>
         </section>

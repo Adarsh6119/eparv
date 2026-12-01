@@ -50,7 +50,7 @@ const TIERS: Tier[] = [
     investment: '₹5 L – ₹10 Lakh',
     space: '350 – 600 sq.ft.',
     target: 'Entrepreneurs wanting a flagship, dedicated Eparv showroom',
-    inventory: '10 to 15 Cycles + Test Ride Fleet',
+    inventory: '10 to 15 Cycles + Demo Fleet',
     features: [
       'Exclusive territorial lock on entire city zone',
       'Full 5-model lineup (Visalka, Panther, Lahari, Savitri, Satya)',
@@ -87,7 +87,7 @@ export const DealerTiers: React.FC = () => {
   }
 
   return (
-    <section className="py-20 bg-muted/30 relative border-t border-border">
+    <section id="tiers" className="py-20 bg-muted/30 relative border-t border-border scroll-mt-20">
       <div className="container relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">

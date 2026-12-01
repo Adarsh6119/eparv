@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 
 import { LeadForm } from '@/components/LeadForm'
+import { COMPANY_DETAILS } from '@/data/company'
 
 const TRUST_POINTS = [
   {
@@ -32,7 +33,7 @@ const TRUST_POINTS = [
   {
     icon: Zap,
     title: 'Direct Digital Customer Leads',
-    desc: 'Qualified test-ride inquiries and local buyers from eparvingenuity.com are routed straight to your phone.',
+    desc: 'Qualified customer inquiries and local buyers from eparvmotors.com are routed straight to your phone.',
   },
   {
     icon: Award,
@@ -120,18 +121,20 @@ export const DealerApplicationSection: React.FC = () => {
 
               <div className="space-y-2 text-xs sm:text-sm">
                 <a
-                  href="tel:+919968984030"
+                  href={COMPANY_DETAILS.contact.phoneTel}
                   className="flex items-center gap-2.5 text-foreground hover:text-primary font-medium transition-colors"
                 >
                   <PhoneCall className="size-4 text-primary" />
-                  <span>+91 99689 84030 (Mon–Sat, 9:30 AM – 7:00 PM)</span>
+                  <span>
+                    {COMPANY_DETAILS.contact.phoneFormatted} ({COMPANY_DETAILS.contact.hours})
+                  </span>
                 </a>
                 <a
-                  href="mailto:contact@eparvmotors.com"
+                  href={`mailto:${COMPANY_DETAILS.contact.email}`}
                   className="flex items-center gap-2.5 text-foreground hover:text-primary font-medium transition-colors"
                 >
                   <Mail className="size-4 text-primary" />
-                  <span>contact@eparvmotors.com</span>
+                  <span>{COMPANY_DETAILS.contact.email}</span>
                 </a>
               </div>
             </div>

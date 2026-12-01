@@ -320,3 +320,9 @@ export const VERIFIED_INDEXABLE_CITY_SLUGS = new Set<string>([
 
 export const isCityOrStateIndexable = (slug: string): boolean =>
   VERIFIED_INDEXABLE_CITY_SLUGS.has(slug)
+
+export const getIndexableCitiesForStatePage = (page: StatePageData): CityPageData[] =>
+  citiesForStatePage(page).filter((city) => isCityOrStateIndexable(city.slug))
+
+export const getIndexableStatePages = (): StatePageData[] =>
+  STATE_PAGES.filter((page) => isCityOrStateIndexable(page.slug))

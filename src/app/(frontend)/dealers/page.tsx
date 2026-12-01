@@ -1,27 +1,26 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import React from 'react'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
+import { ArrowRight, MapPin } from 'lucide-react'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
-import { DealerHero } from '@/components/dealers/DealerHero'
-import { DealerBenefits } from '@/components/dealers/DealerBenefits'
-import { DealerTiers } from '@/components/dealers/DealerTiers'
-import { DealerDirectory } from '@/components/dealers/DealerDirectory'
-import { DealerOnboarding } from '@/components/dealers/DealerOnboarding'
-import { DealerApplicationSection } from '@/components/dealers/DealerApplicationSection'
+import { DealerDirectory, type DirectoryDealerItem } from '@/components/dealers/DealerDirectory'
+import { JsonLd } from '@/components/JsonLd'
+import { VERIFIED_DEALERS } from '@/data/dealers'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
-import type { Dealer } from '@/payload-types'
 
 type Args = {
   searchParams: Promise<{
     state?: string
+    city?: string
   }>
 }
 
 export default async function DealersPage({ searchParams }: Args) {
-  const { state } = await searchParams
+  const { state, city } = await searchParams
   const payload = await getPayload({ config: configPromise })
 
   // overrideAccess: false — the dealers read access rule means the public
@@ -39,32 +38,98 @@ export default async function DealersPage({ searchParams }: Args) {
         { applicationStatus: { equals: 'verified' } },
         { publicListing: { equals: true } },
         ...(state ? [{ state: { equals: state } }] : []),
+        ...(city ? [{ city: { equals: city } }] : []),
       ],
     },
   })
 
-  const dealers = result.docs
-  const anyDemo = dealers.some((dealer) => dealer.isDemoData)
+  const dbDealers: DirectoryDealerItem[] = result.docs.map((d) => ({
+    id: d.id,
+    slug: d.slug,
+    businessName: d.businessName,
+    city: d.city,
+    state: d.state,
+    address: d.address,
+    phone: d.phone,
+    openingHours: d.openingHours,
+  }))
+  const seenSlugs = new Set(dbDealers.map((d) => d.slug).filter(Boolean))
+  const staticDealers: DirectoryDealerItem[] = VERIFIED_DEALERS.filter(
+    (d) =>
+      d.isPublicListing &&
+      !seenSlugs.has(d.slug) &&
+      (!state || d.state.toLowerCase() === state.toLowerCase()) &&
+      (!city || d.city.toLowerCase() === city.toLowerCase()),
+  ).map((d) => ({
+    id: d.id,
+    slug: d.slug,
+    businessName: d.businessName,
+    city: d.city,
+    state: d.state,
+    address: d.address,
+    phone: d.phone,
+    openingHours: d.hours,
+    modelsStocked: d.modelsStocked,
+  }))
+  const dealers = [...dbDealers, ...staticDealers]
+  const anyDemo = result.docs.some((dealer) => dealer.isDemoData)
 
-  // Group by state for easy scanning.
-  const byState = new Map<string, Dealer[]>()
+  // Group states and cities from live verified dealers for filter controls.
+  const byState = new Map<string, DirectoryDealerItem[]>()
+  const citySet = new Set<string>()
   for (const dealer of dealers) {
     const key = dealer.state ?? 'Other'
     byState.set(key, [...(byState.get(key) ?? []), dealer])
+    if (dealer.city) {
+      citySet.add(dealer.city)
+    }
   }
   const states = Array.from(byState.keys()).sort()
+  const cities = Array.from(citySet).sort()
+
+  const baseUrl = getServerSideURL()
+  const breadcrumbsSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: baseUrl,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Dealers',
+        item: `${baseUrl}/dealers`,
+      },
+    ],
+  }
 
   return (
-    <article className="pb-12">
+    <article className="pb-16 pt-16">
       {/* Top Breadcrumb Bar */}
       <div className="bg-muted/30 border-b border-border/40 py-3">
         <div className="container">
-          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Dealers & Franchise' }]} />
+          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Dealers' }]} />
         </div>
       </div>
 
-      {/* Hero Showcase with Key Franchise Value Pillars */}
-      <DealerHero />
+      {/* Customer-Focused Directory Header */}
+      <header className="container pt-10 pb-2 max-w-5xl">
+        <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary mb-3">
+          <MapPin className="size-3.5 text-energy" />
+          <span>Authorized Dealer Directory</span>
+        </div>
+        <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          Find an Eparv Dealer Near You
+        </h1>
+        <p className="mt-3 max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
+          Locate an authorized Eparv electric cycle showroom in your city or state for local
+          availability, pricing, and support.
+        </p>
+      </header>
 
       {/* Demo data notice only in local development */}
       {process.env.NODE_ENV !== 'production' && anyDemo && (
@@ -75,24 +140,33 @@ export default async function DealersPage({ searchParams }: Args) {
         </div>
       )}
 
-      {/* Core Business Advantages (Margins, Territory Lock, Turnkey Support) */}
-      <DealerBenefits />
-
-      {/* Dealership Investment Tiers & Model Specifications */}
-      <DealerTiers />
-
-      {/* Interactive Dealer Directory & Open Territory Finder */}
+      {/* Dealer Directory + City/State Filters */}
       <DealerDirectory
         dealers={dealers}
         states={states}
+        cities={cities}
         selectedState={state}
+        selectedCity={city}
       />
 
-      {/* 4-Step Launch Onboarding Timeline, FAQs, and Direct Expansion Hotline */}
-      <DealerOnboarding />
+      {/* Small Secondary Link to Franchise Page */}
+      <section className="container max-w-5xl pt-4">
+        <div className="rounded-2xl border border-border bg-muted/30 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="text-sm text-muted-foreground">
+            <span className="font-semibold text-foreground">Want to become a dealer?</span>{' '}
+            Explore dealership requirements and submit a partner application.
+          </p>
+          <Link
+            href="/become-a-dealer"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline shrink-0"
+          >
+            <span>Become a Dealer</span>
+            <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      </section>
 
-      {/* Lead Application Form Section with Trust Commitments */}
-      <DealerApplicationSection />
+      <JsonLd data={breadcrumbsSchema} />
     </article>
   )
 }
@@ -102,12 +176,12 @@ export const metadata: Metadata = {
     canonical: `${getServerSideURL()}/dealers`,
   },
   description:
-    'Start an authorized Eparv electric cycle dealership. Earn 25%–35% gross margins, territory exclusivity, turnkey branding, and direct customer leads. Locate authorized dealers or apply today.',
+    'Find an Eparv electric cycle dealer near you by city or state. Get direct showroom availability, pricing, and support via phone or WhatsApp today.',
   openGraph: mergeOpenGraph({
     description:
-      'Partner with Eparv Electric Cycles: High retail margins, territory lock, turnkey showroom support, and zero royalty. Find existing showrooms or apply now.',
-    title: 'Electric Cycle Dealership & Franchise Program | Eparv',
+      'Find an Eparv electric cycle dealer near you by city or state. Get direct showroom availability, pricing, and support via phone or WhatsApp today.',
+    title: 'Eparv Dealer Near Me: Check City Availability | Eparv',
     url: '/dealers',
   }),
-  title: 'Electric Cycle Dealership & Franchise Program | Eparv',
+  title: 'Eparv Dealer Near Me: Check City Availability | Eparv',
 }

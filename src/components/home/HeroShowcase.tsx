@@ -128,7 +128,11 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({ cmsProducts }) => {
             h.id === cycle.id ||
             cycle.slug.toLowerCase().includes(h.id) ||
             cycle.name.toLowerCase().includes(h.name.toLowerCase().replace('eparv ', '')) ||
-            (h.id === 'visakka' && (cycle.slug.includes('visal') || cycle.name.toLowerCase().includes('visal'))),
+            (h.id === 'visalka' &&
+              (cycle.slug.includes('visak') ||
+                cycle.slug.includes('visal') ||
+                cycle.name.toLowerCase().includes('visak') ||
+                cycle.name.toLowerCase().includes('visal'))),
         )
         return {
           id: cycle.id,

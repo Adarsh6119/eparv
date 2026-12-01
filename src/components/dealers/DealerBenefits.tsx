@@ -43,7 +43,7 @@ const BENEFITS = [
     title: 'Direct Customer Leads to Your Phone',
     highlight: '100% website lead pass-through',
     description:
-      'Riders visiting eparvingenuity.com from your city who request test rides, model quotes, or availability are automatically routed directly to your showroom phone and WhatsApp.',
+      'Riders visiting eparvmotors.com from your city who request product quotes, availability, or showroom visits are automatically routed directly to your showroom phone and WhatsApp.',
     color: 'from-emerald-500/20 to-teal-500/20',
     iconColor: 'text-emerald-500',
   },

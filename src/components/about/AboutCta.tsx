@@ -16,6 +16,8 @@ import {
   Zap,
 } from 'lucide-react'
 
+import { COMPANY_DETAILS } from '@/data/company'
+
 export const AboutCta: React.FC = () => {
   return (
     <section className="py-20 relative bg-background overflow-hidden">
@@ -92,14 +94,14 @@ export const AboutCta: React.FC = () => {
 
             <div className="space-y-2.5 pt-2">
               <Link
-                href="/dealers#apply"
+                href="/become-a-dealer#apply"
                 className="w-full inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-primary/90 transition-all"
               >
                 <span>Apply for Dealership</span>
                 <ArrowRight className="size-4" />
               </Link>
               <Link
-                href="/dealers"
+                href="/become-a-dealer#tiers"
                 className="w-full inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-muted/40 px-4 text-xs sm:text-sm font-semibold text-foreground hover:bg-muted transition-all"
               >
                 <span>View Franchise Tiers</span>
@@ -152,18 +154,18 @@ export const AboutCta: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="tel:+919968984030"
+              href={COMPANY_DETAILS.contact.phoneTel}
               className="inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-4 text-xs sm:text-sm font-bold text-white hover:bg-primary/90 transition-all"
             >
               <PhoneCall className="size-4" />
-              <span>+91 99689 84030</span>
+              <span>{COMPANY_DETAILS.contact.phoneFormatted}</span>
             </a>
             <a
-              href="mailto:contact@eparvmotors.com"
+              href={`mailto:${COMPANY_DETAILS.contact.email}`}
               className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-xs sm:text-sm font-semibold text-foreground hover:border-primary/50 transition-all"
             >
               <Mail className="size-4 text-primary" />
-              <span>contact@eparvmotors.com</span>
+              <span>{COMPANY_DETAILS.contact.email}</span>
             </a>
           </div>
         </div>

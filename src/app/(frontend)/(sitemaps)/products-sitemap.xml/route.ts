@@ -44,6 +44,7 @@ const getProductsSitemap = unstable_cache(
             (product) =>
               Boolean(product?.slug) &&
               !product.slug.endsWith('-electric-bike') &&
+              product.slug !== 'eparv-visakka' &&
               product.slug !== 'smoke-test-cycle',
           )
           .map((product) => ({

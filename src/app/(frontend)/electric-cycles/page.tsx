@@ -26,7 +26,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { EPARV_MODELS, MODEL_LIST } from '@/data/models'
-import { STATE_HUBS } from '@/data/cities'
+import { allStatePages, getIndexableCitiesForStatePage, isCityOrStateIndexable } from '@/cities'
 import { INTENT_HUBS } from '@/data/intents'
 
 type Args = {
@@ -70,8 +70,8 @@ export default async function CataloguePage({ searchParams }: Args) {
       ? 'city-commute'
       : 'all'
 
-  const models = Object.values(EPARV_MODELS)
-  const stateHubsList = Object.values(STATE_HUBS)
+  const models = MODEL_LIST
+  const stateHubsList = allStatePages().filter((hub) => isCityOrStateIndexable(hub.slug))
   const intentHubsList = Object.values(INTENT_HUBS)
 
   const faqs = [
@@ -389,30 +389,35 @@ export default async function CataloguePage({ searchParams }: Args) {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {stateHubsList.map((hub) => (
-              <Link
-                key={hub.slug}
-                href={`/electric-cycle-in-${hub.slug}`}
-                className="group flex flex-col justify-between rounded-xl border border-border bg-background p-4 hover:border-primary transition-all"
-              >
-                <div>
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-primary mb-1">
-                    <MapPin className="size-3 text-energy" />
-                    <span>{hub.cities.length} Cities</span>
+            {stateHubsList.map((hub) => {
+              const liveCount = getIndexableCitiesForStatePage(hub).length
+              return (
+                <Link
+                  key={hub.slug}
+                  href={`/${hub.slug}`}
+                  className="group flex flex-col justify-between rounded-xl border border-border bg-background p-4 hover:border-primary transition-all"
+                >
+                  <div>
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-primary mb-1">
+                      <MapPin className="size-3 text-energy" />
+                      <span>
+                        {liveCount} {liveCount === 1 ? 'City' : 'Cities'}
+                      </span>
+                    </div>
+                    <h3 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors">
+                      {hub.state}
+                    </h3>
+                    <p className="mt-1 text-[11px] text-muted-foreground">
+                      Direct showrooms, door-to-door shipping & test rides
+                    </p>
                   </div>
-                  <h3 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors">
-                    {hub.displayName}
-                  </h3>
-                  <p className="mt-1 text-[11px] text-muted-foreground">
-                    Direct showrooms, door-to-door shipping & test rides
-                  </p>
-                </div>
-                <div className="mt-3 text-[11px] font-bold text-primary flex items-center gap-1">
-                  <span>View State Hub</span>
-                  <ArrowRight className="size-3 group-hover:translate-x-0.5 transition-transform" />
-                </div>
-              </Link>
-            ))}
+                  <div className="mt-3 text-[11px] font-bold text-primary flex items-center gap-1">
+                    <span>View State Hub</span>
+                    <ArrowRight className="size-3 group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>

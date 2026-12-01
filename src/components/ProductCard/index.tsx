@@ -49,7 +49,6 @@ export const ProductCard: React.FC<{
   }
 
   const { slug, name, category, tagline, price, promotionalPrice, availability, isDemoData, featuredImage, imageUrl } = product
-  const href = `/electric-cycles/${slug}`
   const image = featuredImage && typeof featuredImage === 'object' ? featuredImage : null
 
   // Match against canonical CYCLE_MODELS by slug for rich specs, badges, and clean PNGs
@@ -57,8 +56,13 @@ export const ProductCard: React.FC<{
     (m) =>
       slug?.toLowerCase().includes(m.id) ||
       m.slug.toLowerCase() === slug?.toLowerCase() ||
-      name?.toLowerCase().includes(m.name.toLowerCase().replace('eparv ', ''))
+      name?.toLowerCase().includes(m.name.toLowerCase().replace('eparv ', '')) ||
+      (m.id === 'visalka' &&
+        (slug?.toLowerCase().includes('visak') || name?.toLowerCase().includes('visak'))),
   )
+  const resolvedSlug = canonical?.slug || slug
+  const displayName = canonical?.name || name
+  const href = `/electric-cycles/${resolvedSlug}`
 
   const fallbackCycleImage =
     (slug?.includes('visak') || slug?.includes('visal')) ? '/cycles/visakka.png' :
@@ -122,7 +126,7 @@ export const ProductCard: React.FC<{
           {resolvedImage ? (
             <img
               src={resolvedImage}
-              alt={name}
+              alt={displayName}
               className="w-full h-full object-contain filter drop-shadow-[0_12px_20px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_15px_30px_rgba(0,0,0,0.7)] transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
             />
@@ -141,7 +145,7 @@ export const ProductCard: React.FC<{
             {canonical?.category || CATEGORY_LABELS[category ?? ''] || category || 'Electric Cycle'}
           </span>
           <h3 className="text-xl font-black text-foreground mt-0.5 group-hover:text-primary transition-colors">
-            <Link href={href}>{name}</Link>
+            <Link href={href}>{displayName}</Link>
           </h3>
           <p className="text-xs text-muted-foreground line-clamp-2 mt-1 leading-relaxed">
             {tagline || canonical?.tagline || product.shortDescription}
@@ -189,7 +193,7 @@ export const ProductCard: React.FC<{
         </Link>
 
         <Link
-          href={`/book-test-ride?model=${slug}`}
+          href={`/book-test-ride?model=${resolvedSlug}`}
           className="w-full inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-border bg-card text-xs font-bold text-foreground hover:bg-muted transition-colors"
         >
           <Calendar className="size-3.5 text-energy" />

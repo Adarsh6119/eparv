@@ -215,8 +215,7 @@ export default function ContactPage() {
 
 export const metadata: Metadata = {
   title: 'Contact Us | Eparv Ingenuity Private Limited',
-  description:
-    'Contact EPARV INGENUITY PRIVATE LIMITED: Registered office at Krishna Mall, Sector 12 Dwarka, New Delhi. Phone: +91 99689 84030, Email: contact@eparvmotors.com, GSTIN: 07AAGCE4054K1ZJ.',
+  description: `Contact ${COMPANY_DETAILS.legalName}: Registered office at ${COMPANY_DETAILS.registeredAddress.full}. Phone: ${COMPANY_DETAILS.contact.phoneFormatted}, Email: ${COMPANY_DETAILS.contact.email}, GSTIN: ${COMPANY_DETAILS.gstin}.`,
   alternates: {
     canonical: `${getServerSideURL()}/contact`,
   },

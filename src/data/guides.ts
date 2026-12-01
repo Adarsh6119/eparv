@@ -1,3 +1,5 @@
+import { COMPANY_DETAILS } from './company'
+
 export interface GuideTable {
   headers: string[]
   rows: string[][]
@@ -800,7 +802,7 @@ A useful rule: choose a cycle whose claimed range is comfortably higher than you
 
 • Book a test ride: https://eparvmotors.com/book-test-ride
 • Compare all Eparv models: https://eparvmotors.com/electric-cycles
-• WhatsApp us: +91 99689 84030`,
+• WhatsApp us: ${COMPANY_DETAILS.contact.phoneFormatted}`,
       },
     ],
     faqs: [

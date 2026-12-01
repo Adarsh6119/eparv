@@ -15,6 +15,9 @@ import {
   Users,
 } from 'lucide-react'
 
+import { JsonLd } from '@/components/JsonLd'
+import { COMPANY_DETAILS } from '@/data/company'
+
 const ONBOARDING_STEPS = [
   {
     step: '01',
@@ -41,7 +44,7 @@ const ONBOARDING_STEPS = [
     step: '04',
     title: 'Grand Launch & Lead Routing',
     timeframe: 'Day 12+',
-    desc: 'Inaugurate with a targeted hyper-local digital advertising blitz. Direct customer leads from eparvingenuity.com route to your phone.',
+    desc: 'Inaugurate with a targeted hyper-local digital advertising blitz. Direct customer leads from eparvmotors.com route to your phone.',
     deliverable: 'Live dealer directory listing & real-time WhatsApp inquiry stream.',
   },
 ]
@@ -65,7 +68,7 @@ const FAQS = [
   {
     question: 'How does Eparv protect my business territory?',
     answer:
-      'We offer strict pin-code and territorial exclusivity. Once you are onboarded as an authorized partner for a designated pin-code or micro-market, no other Eparv dealer will be allotted in your operational zone. Online orders and test-ride bookings from your area are prioritized to your dealership.',
+      'We offer strict pin-code and territorial exclusivity. Once you are onboarded as an authorized partner for a designated pin-code or micro-market, no other Eparv dealer will be allotted in your operational zone. Online orders and customer enquiries from your area are prioritized to your dealership.',
   },
   {
     question: 'What after-sales and warranty support does Eparv provide?',
@@ -84,6 +87,19 @@ export const DealerOnboarding: React.FC = () => {
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index)
+  }
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
   }
 
   return (
@@ -160,6 +176,7 @@ export const DealerOnboarding: React.FC = () => {
           <div className="space-y-3">
             {FAQS.map((faq, idx) => {
               const isOpen = openFaq === idx
+              const answerId = `dealer-faq-answer-${idx}`
               return (
                 <div
                   key={idx}
@@ -168,6 +185,8 @@ export const DealerOnboarding: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => toggleFaq(idx)}
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
                     className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-semibold text-sm sm:text-base text-foreground hover:text-primary transition-colors cursor-pointer"
                   >
                     <span>{faq.question}</span>
@@ -177,11 +196,14 @@ export const DealerOnboarding: React.FC = () => {
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <div className="px-4 pb-5 sm:px-5 sm:pb-6 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/40 pt-3">
-                      {faq.answer}
-                    </div>
-                  )}
+                  <div
+                    id={answerId}
+                    className={`px-4 pb-5 sm:px-5 sm:pb-6 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/40 pt-3 ${
+                      isOpen ? 'block' : 'hidden'
+                    }`}
+                  >
+                    {faq.answer}
+                  </div>
                 </div>
               )
             })}
@@ -202,14 +224,16 @@ export const DealerOnboarding: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="tel:+919968984030"
+              href={COMPANY_DETAILS.contact.phoneTel}
               className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-primary/90 transition-all"
             >
               <PhoneCall className="size-4" />
-              <span>Call +91 99689 84030</span>
+              <span>Call {COMPANY_DETAILS.contact.phoneFormatted}</span>
             </a>
             <a
-              href="https://wa.me/919968984030?text=Hello%20Eparv%20Team%2C%20I%20am%20interested%20in%20becoming%20an%20authorized%20dealer."
+              href={`https://wa.me/91${COMPANY_DETAILS.contact.phone}?text=${encodeURIComponent(
+                'Hello Eparv Team, I am interested in becoming an authorized dealer.',
+              )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-11 items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-5 text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white transition-all"
@@ -220,6 +244,8 @@ export const DealerOnboarding: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <JsonLd data={faqSchema} />
     </section>
   )
 }

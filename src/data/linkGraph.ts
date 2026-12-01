@@ -15,13 +15,7 @@ export const MODEL_LINK_GRAPH: Record<string, ModelLinkMapping> = {
   visalka: {
     siblings: ['satya', 'lahari'],
     intentHubs: ['under-25000', 'for-students'],
-    topCities: ['delhi', 'gurugram'],
-    guides: ['electric-cycle-real-range-pas-vs-throttle', 'electric-cycle-license-rto-rules-india'],
-  },
-  visakka: {
-    siblings: ['satya', 'lahari'],
-    intentHubs: ['under-25000', 'for-students'],
-    topCities: ['delhi', 'gurugram'],
+    topCities: ['delhi', 'noida'],
     guides: ['electric-cycle-real-range-pas-vs-throttle', 'electric-cycle-license-rto-rules-india'],
   },
   lahari: {

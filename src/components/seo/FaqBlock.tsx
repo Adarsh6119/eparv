@@ -72,6 +72,7 @@ export const FaqBlock: React.FC<FaqBlockProps> = ({
                 type="button"
                 onClick={() => toggle(idx)}
                 aria-expanded={isOpen}
+                aria-controls={`${id}-answer-${idx}`}
                 className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-semibold text-sm sm:text-base text-foreground hover:text-primary transition-colors cursor-pointer"
               >
                 <span>{faq.question}</span>
@@ -81,11 +82,14 @@ export const FaqBlock: React.FC<FaqBlockProps> = ({
                   }`}
                 />
               </button>
-              {isOpen && (
-                <div className="px-4 pb-5 sm:px-5 sm:pb-6 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/40 pt-3">
-                  {faq.answer}
-                </div>
-              )}
+              <div
+                id={`${id}-answer-${idx}`}
+                className={`px-4 pb-5 sm:px-5 sm:pb-6 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/40 pt-3 ${
+                  isOpen ? 'block' : 'hidden'
+                }`}
+              >
+                {faq.answer}
+              </div>
             </div>
           )
         })}

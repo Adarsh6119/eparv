@@ -13,6 +13,7 @@ import {
   Zap,
 } from 'lucide-react'
 
+import { allStatePages, getIndexableCitiesForStatePage, isCityOrStateIndexable } from '@/cities'
 import { COMPANY_DETAILS } from '@/data/company'
 import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
 import { CMSLink } from '@/components/Link'
@@ -192,38 +193,21 @@ export async function Footer() {
                   All India Location Hub
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/electric-cycle-in-delhi-ncr"
-                  className="hover:text-primary transition-colors text-slate-400 hover:text-white"
-                >
-                  Delhi NCR (6 Cities)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/electric-cycle-in-uttar-pradesh"
-                  className="hover:text-primary transition-colors text-slate-400 hover:text-white"
-                >
-                  Uttar Pradesh (9 Cities)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/electric-cycle-in-bihar"
-                  className="hover:text-primary transition-colors text-slate-400 hover:text-white"
-                >
-                  Bihar (5 Cities)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/electric-cycle-in-madhya-pradesh"
-                  className="hover:text-primary transition-colors text-slate-400 hover:text-white"
-                >
-                  Madhya Pradesh (5 Cities)
-                </Link>
-              </li>
+              {allStatePages()
+                .filter((hub) => isCityOrStateIndexable(hub.slug))
+                .map((hub) => {
+                  const liveCount = getIndexableCitiesForStatePage(hub).length
+                  return (
+                    <li key={hub.slug}>
+                      <Link
+                        href={`/${hub.slug}`}
+                        className="hover:text-primary transition-colors text-slate-400 hover:text-white"
+                      >
+                        {hub.state} ({liveCount} {liveCount === 1 ? 'City' : 'Cities'})
+                      </Link>
+                    </li>
+                  )
+                })}
               <li>
                 <Link
                   href="/dealers"
