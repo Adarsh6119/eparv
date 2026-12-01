@@ -229,6 +229,14 @@ export async function Footer() {
             <ul className="space-y-2 text-xs">
               <li>
                 <Link
+                  href="/posts/best-electric-cycle-in-india"
+                  className="hover:text-primary transition-colors text-slate-300 font-medium hover:text-white"
+                >
+                  Best Electric Cycle in India 2026
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/posts/electric-cycles-explained"
                   className="hover:text-primary transition-colors text-slate-400 hover:text-white"
                 >

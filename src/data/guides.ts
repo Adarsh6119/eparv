@@ -66,7 +66,7 @@ export const GUIDES: Record<string, GuidePost> = {
       { anchor: 'Eparv electric cycles', url: '/electric-cycles' },
       { anchor: 'book a free test ride', url: '/book-test-ride' },
     ],
-    siblingPostSlugs: ['electric-cycle-license-rto-rules-india', 'electric-cycle-real-range-pas-vs-throttle'],
+    siblingPostSlugs: ['best-electric-cycle-in-india', 'electric-cycle-license-rto-rules-india', 'electric-cycle-real-range-pas-vs-throttle'],
     sections: [
       {
         heading: 'Anatomy of an Electric Cycle',
@@ -252,7 +252,7 @@ export const GUIDES: Record<string, GuidePost> = {
       { anchor: 'Eparv Lahari 110 km range', url: '/electric-cycles/eparv-lahari' },
       { anchor: 'Eparv Visalka trail cycle', url: '/electric-cycles/eparv-visalka' },
     ],
-    siblingPostSlugs: ['electric-cycles-explained', 'e-cycle-battery-care-basics'],
+    siblingPostSlugs: ['best-electric-cycle-in-india', 'electric-cycles-explained', 'e-cycle-battery-care-basics'],
     sections: [
       {
         heading: 'Understanding Watt-Hours (Wh) Calculation',
@@ -293,7 +293,7 @@ export const GUIDES: Record<string, GuidePost> = {
       { anchor: 'electric cycle under 20000', url: '/electric-cycle-under-20000' },
       { anchor: 'Eparv Panther commuter', url: '/electric-cycles/eparv-panther' },
     ],
-    siblingPostSlugs: ['electric-cycle-vs-petrol-scooter-cost', 'electric-cycles-explained'],
+    siblingPostSlugs: ['best-electric-cycle-in-india', 'electric-cycle-vs-petrol-scooter-cost', 'electric-cycles-explained'],
     sections: [
       {
         heading: 'The Transparent Cost Formula',
@@ -404,7 +404,7 @@ export const GUIDES: Record<string, GuidePost> = {
       { anchor: 'Eparv delivery electric cycles', url: '/electric-cycle-for-delivery' },
       { anchor: 'bulk fleet proposals', url: '/bulk-orders' },
     ],
-    siblingPostSlugs: ['electric-cycle-vs-petrol-scooter-cost', 'electric-cycles-explained'],
+    siblingPostSlugs: ['best-electric-cycle-in-india', 'electric-cycle-vs-petrol-scooter-cost', 'electric-cycles-explained'],
     sections: [
       {
         heading: 'The Commercial Delivery Math',

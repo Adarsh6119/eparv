@@ -32,8 +32,11 @@ export const revalidate = 600
 
 export default async function BlogIndexPage() {
   const guideList = Object.values(GUIDES)
-  const pillarGuide = guideList.find((g) => g.isPillar) || guideList[0]
-  const clusterGuides = guideList.filter((g) => g.slug !== pillarGuide.slug)
+  const pillarGuides = guideList
+    .filter((g) => g.isPillar)
+    .sort((a, b) => (b.lastReviewedDate || '').localeCompare(a.lastReviewedDate || ''))
+  const pillarSlugs = new Set(pillarGuides.map((g) => g.slug))
+  const clusterGuides = guideList.filter((g) => !pillarSlugs.has(g.slug))
 
   // Fetch CMS posts as supplementary articles if present
   let cmsPosts: any[] = []
@@ -128,51 +131,57 @@ export default async function BlogIndexPage() {
           </p>
         </header>
 
-        {/* Featured Pillar Guide Card */}
-        {pillarGuide && (
-          <section className="mb-14">
-            <div className="rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 via-card to-background p-6 sm:p-10 shadow-lg relative overflow-hidden">
-              <div className="flex flex-wrap items-center gap-2 mb-4">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground shadow-sm">
-                  <Sparkles className="size-3.5" /> Pillar Knowledge Guide
-                </span>
-                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground font-medium">
-                  <Clock className="size-3.5" /> {pillarGuide.readTimeMinutes} min read
-                </span>
-                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                  <Calendar className="size-3.5" /> Updated {pillarGuide.lastReviewedDate}
-                </span>
-              </div>
+        {/* Featured Pillar Guides */}
+        {pillarGuides.length > 0 && (
+          <section className="mb-14 grid lg:grid-cols-2 gap-6">
+            {pillarGuides.map((pillarGuide) => (
+              <div
+                key={pillarGuide.slug}
+                className="rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 via-card to-background p-6 sm:p-8 shadow-lg relative overflow-hidden flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-4">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground shadow-sm">
+                      <Sparkles className="size-3.5" /> Pillar Knowledge Guide
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground font-medium">
+                      <Clock className="size-3.5" /> {pillarGuide.readTimeMinutes} min read
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                      <Calendar className="size-3.5" /> Updated {pillarGuide.lastReviewedDate}
+                    </span>
+                  </div>
 
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight max-w-4xl">
-                <Link
-                  href={`/posts/${pillarGuide.slug}`}
-                  className="hover:text-primary transition-colors"
-                >
-                  {pillarGuide.title}
-                </Link>
-              </h2>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">
+                    <Link
+                      href={`/posts/${pillarGuide.slug}`}
+                      className="hover:text-primary transition-colors"
+                    >
+                      {pillarGuide.title}
+                    </Link>
+                  </h2>
 
-              <p className="mt-4 text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
-                {pillarGuide.directAnswer}
-              </p>
-
-              <div className="mt-6 pt-6 border-t border-border flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <User className="size-3.5 text-primary" />
-                  <span className="font-semibold text-foreground">{pillarGuide.author}</span>
-                  <span>• {pillarGuide.authorRole}</span>
+                  <p className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {pillarGuide.directAnswer}
+                  </p>
                 </div>
 
-                <Link
-                  href={`/posts/${pillarGuide.slug}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
-                >
-                  <span>Read Full Pillar Guide</span>
-                  <ArrowRight className="size-4" />
-                </Link>
+                <div className="mt-6 pt-5 border-t border-border flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <User className="size-3.5 text-primary" />
+                    <span className="font-semibold text-foreground">{pillarGuide.author}</span>
+                  </div>
+
+                  <Link
+                    href={`/posts/${pillarGuide.slug}`}
+                    className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
+                  >
+                    <span>Read Full Pillar Guide</span>
+                    <ArrowRight className="size-4" />
+                  </Link>
+                </div>
               </div>
-            </div>
+            ))}
           </section>
         )}
 

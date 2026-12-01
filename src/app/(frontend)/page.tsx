@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { JsonLd } from '@/components/JsonLd'
 import { COMPANY_DETAILS } from '@/data/company'
+import { GUIDES } from '@/data/guides'
 import { getServerSideURL } from '@/utilities/getURL'
 
 import { HeroShowcase } from '@/components/home/HeroShowcase'
@@ -229,32 +230,56 @@ export default async function HomePage() {
       </section>
 
       {/* 12. BLOG & EV GUIDES HIGHLIGHTS */}
-      {posts.length > 0 && (
-        <section className="container py-20 border-t border-border" aria-labelledby="blog-heading">
-          <div className="mb-10 flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <span className="mb-2 inline-block text-xs font-bold uppercase tracking-widest text-primary">
-                Guides & News
-              </span>
-              <h2 id="blog-heading" className="text-3xl font-bold tracking-tight md:text-4xl text-foreground">
-                Electric Mobility Insights
-              </h2>
-            </div>
-            <Link
-              href="/blog"
-              className="group inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline"
-            >
-              <span>View all articles</span>
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-            </Link>
+      <section className="container py-20 border-t border-border" aria-labelledby="blog-heading">
+        <div className="mb-10 flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <span className="mb-2 inline-block text-xs font-bold uppercase tracking-widest text-primary">
+              Guides &amp; News
+            </span>
+            <h2 id="blog-heading" className="text-3xl font-bold tracking-tight md:text-4xl text-foreground">
+              Electric Mobility Insights
+            </h2>
           </div>
+          <Link
+            href="/blog"
+            className="group inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline"
+          >
+            <span>View all articles</span>
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          </Link>
+        </div>
+
+        {/* Featured Buyer Comparison Guide */}
+        <Link
+          href={GUIDES['best-electric-cycle-in-india'].url}
+          className="mb-6 group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/10 via-card to-energy/5 p-6 hover:border-primary/60 hover:shadow-md transition-all"
+        >
+          <div className="space-y-1.5 max-w-3xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary">
+              <Sparkles className="size-3 text-energy" />
+              <span>Featured Buyer Guide • 2026</span>
+            </span>
+            <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+              {GUIDES['best-electric-cycle-in-india'].title}
+            </h3>
+            <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2">
+              {GUIDES['best-electric-cycle-in-india'].metaDescription}
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white group-hover:bg-primary/90 transition-colors">
+            <span>Read Comparison</span>
+            <ArrowRight className="size-3.5" aria-hidden="true" />
+          </span>
+        </Link>
+
+        {posts.length > 0 && (
           <div className="grid gap-6 md:grid-cols-3">
             {posts.map((post) => (
               <Card key={post.id} doc={post} relationTo="posts" />
             ))}
           </div>
-        </section>
-      )}
+        )}
+      </section>
 
       {/* 13. FINAL CONTACT CTA */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary/15 via-card to-energy/15 py-24 border-t border-border">
