@@ -12,14 +12,9 @@ import {
 
 import { Media } from '@/components/Media'
 import { cn } from '@/utilities/ui'
+import { formatInrPrice, resolveCmsProductPrice } from '@/utilities/productPricing'
 import type { Product } from '@/payload-types'
 import { CYCLE_MODELS } from '@/components/home/CycleLineup'
-
-const inr = new Intl.NumberFormat('en-IN', {
-  style: 'currency',
-  currency: 'INR',
-  maximumFractionDigits: 0,
-})
 
 const CATEGORY_LABELS: Record<string, string> = {
   'city-commuter': 'City Commuter',
@@ -48,7 +43,7 @@ export const ProductCard: React.FC<{
     return null
   }
 
-  const { slug, name, category, tagline, price, promotionalPrice, availability, isDemoData, featuredImage, imageUrl } = product
+  const { slug, name, category, tagline, availability, isDemoData, featuredImage, imageUrl } = product
   const image = featuredImage && typeof featuredImage === 'object' ? featuredImage : null
 
   // Match against canonical CYCLE_MODELS by slug for rich specs, badges, and clean PNGs
@@ -78,17 +73,11 @@ export const ProductCard: React.FC<{
   const resolvedMotor = canonical?.motor || '250W BLDC'
   const resolvedHighlights = canonical?.highlights || ['250W BLDC Hub Motor', 'Detachable Lithium Pack', 'Dual Disc Brakes']
 
+  const cmsSellingPrice = resolveCmsProductPrice(product)
   const displayPrice =
-    typeof promotionalPrice === 'number' && promotionalPrice > 0
-      ? inr.format(promotionalPrice)
-      : typeof price === 'number'
-      ? inr.format(price)
-      : canonical?.price || '₹19,999'
+    cmsSellingPrice !== null ? formatInrPrice(cmsSellingPrice) : canonical?.price || '₹19,999'
 
-  const displayOriginalPrice =
-    typeof promotionalPrice === 'number' && promotionalPrice > 0 && typeof price === 'number'
-      ? inr.format(price)
-      : canonical?.originalPrice
+  const displayOriginalPrice = cmsSellingPrice === null ? canonical?.originalPrice : undefined
 
   return (
     <article

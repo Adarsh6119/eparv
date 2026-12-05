@@ -10,14 +10,9 @@ import { PayloadRedirects } from '@/components/PayloadRedirects'
 import type { Product } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
+import { formatInrPrice, resolveCmsProductPrice } from '@/utilities/productPricing'
 
 export const dynamic = 'force-dynamic'
-
-const inr = new Intl.NumberFormat('en-IN', {
-  style: 'currency',
-  currency: 'INR',
-  maximumFractionDigits: 0,
-})
 
 type Args = {
   params: Promise<{
@@ -105,10 +100,10 @@ export default async function ComparePage({ params, searchParams }: Args) {
   const specRows: { label: string; get: (product: Product) => string }[] = [
     {
       label: 'Price',
-      get: (p) =>
-        typeof p.price === 'number'
-          ? inr.format(typeof p.promotionalPrice === 'number' && p.promotionalPrice > 0 ? p.promotionalPrice : p.price)
-          : '—',
+      get: (p) => {
+        const resolved = resolveCmsProductPrice(p)
+        return resolved !== null ? formatInrPrice(resolved) : '—'
+      },
     },
     { label: 'Category', get: (p) => p.category ?? '—' },
     { label: 'Battery capacity', get: (p) => p.batteryCapacity ?? '—' },

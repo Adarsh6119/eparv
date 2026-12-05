@@ -2,6 +2,7 @@ import configPromise from '@payload-config'
 import { getPayload, type Payload } from 'payload'
 
 import type { Product } from '@/payload-types'
+import { resolveCmsProductPrice } from '@/utilities/productPricing'
 import { EPARV_MODELS, MODEL_LIST, type EparvModel } from './models'
 
 const isSpecSheetPath = (value: string): boolean => /spec[-_]?sheet/i.test(value)
@@ -59,33 +60,9 @@ function resolvePricing(
   doc: Partial<Product>,
   fallback?: EparvModel,
 ): { priceSelling: number | null; priceMrp: number | null } {
-  const cmsPrice = typeof doc.price === 'number' && doc.price > 0 ? doc.price : null
-  const cmsPromo =
-    typeof doc.promotionalPrice === 'number' && doc.promotionalPrice > 0
-      ? doc.promotionalPrice
-      : null
-
-  if (cmsPrice !== null && cmsPromo !== null && cmsPromo < cmsPrice) {
-    return { priceSelling: cmsPromo, priceMrp: cmsPrice }
-  }
-
-  if (cmsPromo !== null && cmsPrice === null) {
-    return {
-      priceSelling: cmsPromo,
-      priceMrp: fallback?.priceMrp && fallback.priceMrp > cmsPromo ? fallback.priceMrp : null,
-    }
-  }
-
-  if (cmsPrice !== null) {
-    // Keep static MRP only when CMS price matches the static selling price and MRP is higher,
-    // or if static MRP is already higher than the CMS selling price.
-    const keepStaticMrp =
-      fallback?.priceMrp &&
-      fallback.priceMrp > cmsPrice &&
-      fallback.priceSelling === cmsPrice
-        ? fallback.priceMrp
-        : null
-    return { priceSelling: cmsPrice, priceMrp: keepStaticMrp }
+  const cmsSelling = resolveCmsProductPrice(doc)
+  if (cmsSelling !== null) {
+    return { priceSelling: cmsSelling, priceMrp: null }
   }
 
   return {

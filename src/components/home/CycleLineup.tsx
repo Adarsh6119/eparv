@@ -19,6 +19,8 @@ import {
   Zap,
 } from 'lucide-react'
 
+import { formatInrPrice, resolveCmsProductPrice } from '@/utilities/productPricing'
+
 export interface CycleModel {
   id: string
   name: string
@@ -242,36 +244,18 @@ export function mapCmsProductToCycle(product: any): CycleModel {
     canonical?.image ||
     '/cycles/panther.png'
 
-  // Pricing formatting
-  const inr = new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0,
-  })
-
-  const rawPrice = Number(product.price)
-  const rawPromo = Number(product.promotionalPrice)
-
-  const hasPromo = !isNaN(rawPromo) && rawPromo > 0
-  const hasRegular = !isNaN(rawPrice) && rawPrice > 0
+  // Pricing formatting (CMS Price column is authoritative)
+  const cmsSellingPrice = resolveCmsProductPrice(product)
   const canonicalSellingNum = canonical
     ? parseInt(canonical.price.replace(/[^\d]/g, ''), 10)
     : null
 
-  const sellingPrice =
-    hasPromo && (!hasRegular || rawPromo < rawPrice)
-      ? rawPromo
-      : hasRegular
-      ? rawPrice
-      : canonicalSellingNum ?? 19999
-  const regularPrice = hasPromo && hasRegular && rawPromo < rawPrice ? rawPrice : null
-
-  const price = inr.format(sellingPrice)
-  const originalPrice = regularPrice
-    ? inr.format(regularPrice)
-    : !hasRegular || (canonicalSellingNum !== null && sellingPrice === canonicalSellingNum)
-    ? canonical?.originalPrice
-    : undefined
+  const sellingPrice = cmsSellingPrice ?? canonicalSellingNum ?? 19999
+  const price = formatInrPrice(sellingPrice)
+  const originalPrice =
+    cmsSellingPrice === null && canonicalSellingNum !== null && sellingPrice === canonicalSellingNum
+      ? canonical?.originalPrice
+      : undefined
 
   // Category mapping
   const categoryLabelMap: Record<string, string> = {

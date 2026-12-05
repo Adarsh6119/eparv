@@ -6,6 +6,7 @@ import { mapCmsProductToCycle } from '@/components/home/CycleLineup'
 import { getLiveModelBySlug, getLiveModels, mergeCmsProductWithModel } from '@/data/cmsModels'
 import type { Product } from '@/payload-types'
 import { restoreSavitriProduct } from '@/services/restoreSavitri'
+import { formatInrPrice, resolveCmsProductPrice } from '@/utilities/productPricing'
 
 describe('CMS product & price synchronization', () => {
   it('merges updated CMS price without showing a stale lower MRP strikethrough', () => {
@@ -32,25 +33,79 @@ describe('CMS product & price synchronization', () => {
     expect(cardCycle.originalPrice).toBeUndefined()
   })
 
-  it('uses promotionalPrice as selling price and price as MRP when both are set', () => {
-    const mockCmsProduct: Partial<Product> = {
-      id: 7,
-      name: 'Eparv Visalka',
-      slug: 'eparv-visakka',
-      category: 'off-road',
-      price: 27000,
-      promotionalPrice: 23999,
+  it('uses CMS price column over stale promotionalPrice when price is positive', () => {
+    const mockCmsProducts: Partial<Product>[] = [
+      {
+        id: 7,
+        name: 'Visalka',
+        slug: 'eparv-visakka',
+        category: 'off-road',
+        price: 26999,
+        promotionalPrice: 24999,
+        _status: 'published',
+      },
+      {
+        id: 8,
+        name: 'Lahari',
+        slug: 'eparv-lahari',
+        category: 'city-commuter',
+        price: 26999,
+        promotionalPrice: 25999,
+        _status: 'published',
+      },
+      {
+        id: 9,
+        name: 'Savitri',
+        slug: 'savitri',
+        category: 'city-commuter',
+        price: 25000,
+        promotionalPrice: 18999,
+        _status: 'published',
+      },
+    ]
+
+    const [visalka, lahari, savitri] = mockCmsProducts
+
+    expect(resolveCmsProductPrice(visalka)).toBe(26999)
+    expect(formatInrPrice(26999)).toBe('₹26,999')
+
+    const mergedVisalka = mergeCmsProductWithModel(visalka)
+    expect(mergedVisalka.cleanSlug).toBe('eparv-visalka')
+    expect(mergedVisalka.priceSelling).toBe(26999)
+    expect(mergedVisalka.priceMrp).toBeNull()
+
+    const cardVisalka = mapCmsProductToCycle(visalka)
+    expect(cardVisalka.price).toBe('₹26,999')
+    expect(cardVisalka.originalPrice).toBeUndefined()
+
+    const cardLahari = mapCmsProductToCycle(lahari)
+    expect(cardLahari.price).toBe('₹26,999')
+    expect(cardLahari.originalPrice).toBeUndefined()
+
+    const cardSavitri = mapCmsProductToCycle(savitri)
+    expect(cardSavitri.price).toBe('₹25,000')
+    expect(cardSavitri.originalPrice).toBeUndefined()
+  })
+
+  it('falls back to promotionalPrice only when CMS price is unset or zero', () => {
+    const unpricedWithPromo: Partial<Product> = {
+      id: 12,
+      name: 'Eparv Panther',
+      slug: 'eparv-panther',
+      category: 'city-commuter',
+      price: 0,
+      promotionalPrice: 19999,
       _status: 'published',
     }
 
-    const merged = mergeCmsProductWithModel(mockCmsProduct)
-    expect(merged.cleanSlug).toBe('eparv-visalka')
-    expect(merged.priceSelling).toBe(23999)
-    expect(merged.priceMrp).toBe(27000)
+    expect(resolveCmsProductPrice(unpricedWithPromo)).toBe(19999)
+    const merged = mergeCmsProductWithModel(unpricedWithPromo)
+    expect(merged.priceSelling).toBe(19999)
+    expect(merged.priceMrp).toBeNull()
 
-    const cardCycle = mapCmsProductToCycle(mockCmsProduct)
-    expect(cardCycle.price).toBe('₹23,999')
-    expect(cardCycle.originalPrice).toBe('₹27,000')
+    const card = mapCmsProductToCycle(unpricedWithPromo)
+    expect(card.price).toBe('₹19,999')
+    expect(card.originalPrice).toBeUndefined()
   })
 
   it('ignores spec-sheet featuredImage and falls back to cycle cutout image', () => {

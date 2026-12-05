@@ -10,6 +10,7 @@ import { ProductCard } from '@/components/ProductCard'
 import { SeoFaqSection } from '@/components/SeoFaq'
 import { getStatePageBySlug, nearbyCities } from '@/cities'
 import type { CityPageData } from '@/cities/types'
+import { formatInrPrice, resolveCmsProductPrice } from '@/utilities/productPricing'
 
 type CardProductData = NonNullable<React.ComponentProps<typeof ProductCard>['product']>
 
@@ -23,12 +24,6 @@ type SpecProduct = CardProductData & {
   weightKg?: number | null
   warrantyMonths?: number | null
 }
-
-const inr = new Intl.NumberFormat('en-IN', {
-  style: 'currency',
-  currency: 'INR',
-  maximumFractionDigits: 0,
-})
 
 const productSelect = {
   slug: true,
@@ -51,12 +46,10 @@ const productSelect = {
 } as const
 
 const fmt = {
-  price: (p: SpecProduct) =>
-    typeof p.promotionalPrice === 'number' && p.promotionalPrice > 0
-      ? inr.format(p.promotionalPrice)
-      : typeof p.price === 'number'
-        ? inr.format(p.price)
-        : '—',
+  price: (p: SpecProduct) => {
+    const resolved = resolveCmsProductPrice(p)
+    return resolved !== null ? formatInrPrice(resolved) : '—'
+  },
   battery: (p: SpecProduct) => p.batteryCapacity || '—',
   range: (p: SpecProduct) => (p.claimedRangeKm ? `${p.claimedRangeKm} km` : '—'),
   charge: (p: SpecProduct) => (p.chargingTimeHours ? `${p.chargingTimeHours} h` : '—'),
