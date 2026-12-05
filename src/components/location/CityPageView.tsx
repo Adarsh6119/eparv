@@ -23,15 +23,16 @@ import { CustomerCityDealershipBanner } from '@/components/dealership/CustomerCi
 import { DirectAnswer, FaqBlock, RelatedLinks } from '@/components/seo'
 import { JsonLd } from '@/components/JsonLd'
 import { getServerSideURL } from '@/utilities/getURL'
-import { MODEL_LIST } from '@/data/models'
+import { MODEL_LIST, type EparvModel } from '@/data/models'
 import { STATE_HUBS, type CityData } from '@/data/cities'
 import { getCityKeywords } from '@/data/keywords'
 
 interface CityPageViewProps {
   city: CityData
+  models?: EparvModel[]
 }
 
-export const CityPageView: React.FC<CityPageViewProps> = ({ city }) => {
+export const CityPageView: React.FC<CityPageViewProps> = ({ city, models = MODEL_LIST }) => {
   const stateHub = STATE_HUBS[city.stateHub]
   const keywords = getCityKeywords(city.slug, city.displayName, city.displayNameHi)
 
@@ -303,7 +304,7 @@ export const CityPageView: React.FC<CityPageViewProps> = ({ city }) => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {MODEL_LIST.map((model) => (
+            {models.map((model) => (
               <div
                 key={model.id}
                 className="group rounded-2xl border border-border bg-card overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col justify-between"

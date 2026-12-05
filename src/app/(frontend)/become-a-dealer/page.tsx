@@ -18,12 +18,16 @@ import {
 } from '@/components/dealers/DealerSupportAndMatrix'
 import { DealerTiers } from '@/components/dealers/DealerTiers'
 import { getVerifiedDealersByCity } from '@/data/dealers'
+import { getLiveModels } from '@/data/cmsModels'
 import { getDealershipCitiesByState } from '@/data/dealershipCities'
 import { DEALERSHIP_STATES } from '@/data/dealershipConfig'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
-export default function BecomeADealerPage() {
+export const dynamic = 'force-dynamic'
+
+export default async function BecomeADealerPage() {
+  const models = await getLiveModels()
   const baseUrl = getServerSideURL()
   const breadcrumbsSchema = {
     '@context': 'https://schema.org',
@@ -68,8 +72,8 @@ export default function BecomeADealerPage() {
       {/* Territory & Online Enquiry Coordination */}
       <DealerTerritoryCoordinationNote />
 
-      {/* 5-Model Product Lineup Dealers Will Sell */}
-      <DealerProductLineup />
+      {/* Product Lineup Dealers Will Sell */}
+      <DealerProductLineup models={models} />
 
       {/* Partner Launch Kit, Serviceability, Lead Routing & B2B Ecosystem */}
       <DealerLaunchEcosystem />

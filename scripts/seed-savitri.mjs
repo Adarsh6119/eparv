@@ -73,7 +73,9 @@ async function main() {
 
   // Upload images (skip the spec sheet image, only upload product photos)
   console.log('Uploading product images…')
-  const imagesDir = path.join(__dirname, '..', 'savitri-images')
+  const primaryDir = path.join(__dirname, '..', 'savitri-images')
+  const fallbackDir = path.join(__dirname, '..', 'public', 'savitri-images')
+  const imagesDir = fs.existsSync(primaryDir) ? primaryDir : fallbackDir
 
   let featuredImageId = null
   const galleryItems = []
@@ -116,7 +118,7 @@ async function main() {
       'V-brakes, carrier, mudguard, and double stand.',
     featuredImage: featuredImageId,
     ...(galleryItems.length > 0 ? { gallery: galleryItems } : {}),
-    price: 0,
+    price: 18999,
     availability: 'in-stock',
     isFeatured: true,
     isDemoData: false,

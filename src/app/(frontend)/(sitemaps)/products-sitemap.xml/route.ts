@@ -25,12 +25,27 @@ const getProductsSitemap = unstable_cache(
       },
       select: {
         slug: true,
+        isDemoData: true,
         updatedAt: true,
       },
     })
 
     const dateFallback = new Date().toISOString()
-    const officialSlugs = [
+
+    const dbItems = (results.docs ?? [])
+      .filter(
+        (product) =>
+          Boolean(product?.slug) &&
+          !product.slug.endsWith('-electric-bike') &&
+          product.slug !== 'smoke-test-cycle' &&
+          product.isDemoData !== true,
+      )
+      .map((product) => ({
+        slug: product.slug === 'eparv-visakka' ? 'eparv-visalka' : product.slug,
+        updatedAt: product.updatedAt || dateFallback,
+      }))
+
+    const fallbackSlugs = [
       'eparv-panther',
       'eparv-visalka',
       'eparv-lahari',
@@ -38,36 +53,17 @@ const getProductsSitemap = unstable_cache(
       'eparv-satya',
     ]
 
-    const dbItems = results.docs
-      ? results.docs
-          .filter(
-            (product) =>
-              Boolean(product?.slug) &&
-              !product.slug.endsWith('-electric-bike') &&
-              product.slug !== 'eparv-visakka' &&
-              product.slug !== 'smoke-test-cycle',
-          )
-          .map((product) => ({
-            slug: product.slug,
-            updatedAt: product.updatedAt || dateFallback,
-          }))
-      : []
+    const items =
+      dbItems.length > 0
+        ? dbItems
+        : fallbackSlugs.map((slug) => ({ slug, updatedAt: dateFallback }))
 
-    const map = new Map<string, { slug: string; updatedAt: string }>()
-    for (const slug of officialSlugs) {
-      map.set(slug, { slug, updatedAt: dateFallback })
-    }
-    for (const item of dbItems) {
-      map.set(item.slug, item)
-    }
-    const combined = Array.from(map.values())
+    const deduped = Array.from(new Map(items.map((item) => [item.slug, item])).values())
 
-    const sitemap = combined.map((item) => ({
+    return deduped.map((item) => ({
       loc: `${SITE_URL}/electric-cycles/${item.slug}`,
       lastmod: item.updatedAt,
     }))
-
-    return sitemap
   },
   ['products-sitemap'],
   {

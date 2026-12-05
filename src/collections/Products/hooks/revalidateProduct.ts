@@ -4,12 +4,48 @@ import { revalidatePath, revalidateTag } from 'next/cache'
 
 import type { Product } from '../../../payload-types'
 
-const productPathsToRevalidate = (slug: string) => [
-  `/electric-cycles/${slug}`,
-  `/electric-cycles`,
-  `/compare/${slug}`,
-  `/`, // featured products appear on the homepage
-]
+const productPathsToRevalidate = (slug: string): string[] => {
+  const paths = new Set<string>([
+    '/',
+    '/electric-cycles',
+    '/electric-cycle-under-20000',
+    '/electric-cycle-under-25000',
+    '/electric-cycle-for-delivery',
+    '/electric-cycle-for-students',
+    '/electric-cycle-for-senior-citizens',
+    '/become-a-dealer',
+    '/book-test-ride',
+  ])
+
+  if (slug) {
+    const clean = slug.replace(/-electric-bike$/, '')
+    paths.add(`/electric-cycles/${slug}`)
+    paths.add(`/electric-cycles/${clean}`)
+    paths.add(`/compare/${slug}`)
+    paths.add(`/compare/${clean}`)
+
+    if (clean === 'eparv-visakka' || clean === 'eparv-visalka') {
+      paths.add('/electric-cycles/eparv-visalka')
+      paths.add('/electric-cycles/eparv-visakka')
+      paths.add('/compare/eparv-visalka')
+      paths.add('/compare/eparv-visakka')
+    }
+  }
+
+  return Array.from(paths)
+}
+
+const safeRevalidate = (slug: string, logger?: { info: (msg: string) => void }) => {
+  try {
+    for (const path of productPathsToRevalidate(slug)) {
+      logger?.info(`Revalidating product at path: ${path}`)
+      revalidatePath(path)
+    }
+    revalidateTag('products-sitemap', 'max')
+  } catch {
+    // Outside Next.js request/static generation context (e.g. CLI seed scripts or Vitest)
+  }
+}
 
 export const revalidateProduct: CollectionAfterChangeHook<Product> = ({
   doc,
@@ -18,18 +54,11 @@ export const revalidateProduct: CollectionAfterChangeHook<Product> = ({
 }) => {
   if (!context.disableRevalidate) {
     if (doc._status === 'published') {
-      for (const path of productPathsToRevalidate(doc.slug)) {
-        payload.logger.info(`Revalidating product at path: ${path}`)
-        revalidatePath(path)
-      }
-      revalidateTag('products-sitemap', 'max')
+      safeRevalidate(doc.slug, payload.logger)
     }
 
     if (previousDoc?._status === 'published' && doc._status !== 'published') {
-      for (const path of productPathsToRevalidate(previousDoc.slug)) {
-        revalidatePath(path)
-      }
-      revalidateTag('products-sitemap', 'max')
+      safeRevalidate(previousDoc.slug)
     }
   }
 
@@ -41,10 +70,7 @@ export const revalidateDelete: CollectionAfterDeleteHook<Product> = ({
   req: { context },
 }) => {
   if (!context.disableRevalidate) {
-    for (const path of productPathsToRevalidate(doc?.slug ?? '')) {
-      revalidatePath(path)
-    }
-    revalidateTag('products-sitemap', 'max')
+    safeRevalidate(doc?.slug ?? '')
   }
 
   return doc

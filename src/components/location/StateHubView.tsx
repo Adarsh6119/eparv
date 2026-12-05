@@ -19,14 +19,15 @@ import {
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { DirectAnswer, FaqBlock, RelatedLinks } from '@/components/seo'
 import { getServerSideURL } from '@/utilities/getURL'
-import { MODEL_LIST } from '@/data/models'
+import { MODEL_LIST, type EparvModel } from '@/data/models'
 import { CITIES, STATE_HUBS, type StateHub, type City } from '@/data/cities'
 
 interface StateHubViewProps {
   hub: StateHub
+  models?: EparvModel[]
 }
 
-export const StateHubView: React.FC<StateHubViewProps> = ({ hub }) => {
+export const StateHubView: React.FC<StateHubViewProps> = ({ hub, models = MODEL_LIST }) => {
   const hubCities = hub.cities.map((citySlug: string) => CITIES[citySlug]).filter(Boolean)
   const otherHubs = Object.values(STATE_HUBS).filter((h) => h.slug !== hub.slug)
 
@@ -190,7 +191,7 @@ export const StateHubView: React.FC<StateHubViewProps> = ({ hub }) => {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {MODEL_LIST.map((model) => (
+            {models.map((model) => (
               <div
                 key={model.slug}
                 className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5"

@@ -27,6 +27,7 @@ import {
   type DealershipStateMeta,
 } from '@/data/dealershipConfig'
 import { type DealershipCityRecord } from '@/data/dealershipCities'
+import { type EparvModel } from '@/data/models'
 import { getServerSideURL } from '@/utilities/getURL'
 
 export interface DealershipStateViewProps {
@@ -34,6 +35,7 @@ export interface DealershipStateViewProps {
   cities: DealershipCityRecord[]
   stateIntro?: string | null
   stateFaqs?: DealershipFaqItem[]
+  models?: EparvModel[]
 }
 
 export const DealershipStateView: React.FC<DealershipStateViewProps> = ({
@@ -41,6 +43,7 @@ export const DealershipStateView: React.FC<DealershipStateViewProps> = ({
   cities,
   stateIntro,
   stateFaqs = [],
+  models,
 }) => {
   const baseUrl = getServerSideURL()
   const pageUrl = `${baseUrl}/electric-cycle-dealership/${stateMeta.stateSlug}`
@@ -260,7 +263,7 @@ export const DealershipStateView: React.FC<DealershipStateViewProps> = ({
         )}
 
         {/* 5-Model Product Lineup */}
-        <DealerProductLineup locationLabel={stateMeta.state} compact />
+        <DealerProductLineup locationLabel={stateMeta.state} compact models={models} />
 
         {/* Partner Launch Kit & Support */}
         <DealerLaunchEcosystem compact />

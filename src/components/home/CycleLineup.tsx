@@ -204,25 +204,35 @@ export function mapCmsProductToCycle(product: any): CycleModel {
       ? '/cycles/satya.png'
       : null
 
-  // If featuredImage is uploaded in Payload media
+  const isSpecSheetUrl = (url: unknown): boolean =>
+    typeof url === 'string' && /spec[-_]?sheet/i.test(url)
+
+  // If featuredImage is uploaded in Payload media (skip spec sheets as card thumbnails)
   const uploadedImage =
-    typeof product.featuredImage === 'object' && product.featuredImage?.url
+    typeof product.featuredImage === 'object' &&
+    product.featuredImage?.url &&
+    !isSpecSheetUrl(product.featuredImage.url) &&
+    !isSpecSheetUrl(product.featuredImage.filename)
       ? product.featuredImage.url
       : null
 
-  const galleryImage =
-    Array.isArray(product.gallery) &&
-    product.gallery[0]?.image &&
-    typeof product.gallery[0].image === 'object' &&
-    product.gallery[0].image.url
-      ? product.gallery[0].image.url
-      : null
+  const validGalleryItem = Array.isArray(product.gallery)
+    ? product.gallery.find(
+        (g: any) =>
+          g?.image &&
+          typeof g.image === 'object' &&
+          g.image.url &&
+          !isSpecSheetUrl(g.image.url) &&
+          !isSpecSheetUrl(g.image.filename),
+      )
+    : null
+  const galleryImage = validGalleryItem ? validGalleryItem.image.url : null
 
   // Priority: Uploaded media / gallery > Clean Cutout PNG > imageUrl (if not spec sheet) > Canonical > Default
   const hasValidCustomImageUrl =
     product.imageUrl &&
     typeof product.imageUrl === 'string' &&
-    !product.imageUrl.includes('spec-sheet')
+    !isSpecSheetUrl(product.imageUrl)
 
   const resolvedImage =
     uploadedImage ||
@@ -244,18 +254,24 @@ export function mapCmsProductToCycle(product: any): CycleModel {
 
   const hasPromo = !isNaN(rawPromo) && rawPromo > 0
   const hasRegular = !isNaN(rawPrice) && rawPrice > 0
-
-  const sellingPrice = hasPromo
-    ? rawPromo
-    : hasRegular
-    ? rawPrice
-    : canonical
+  const canonicalSellingNum = canonical
     ? parseInt(canonical.price.replace(/[^\d]/g, ''), 10)
-    : 19999
-  const regularPrice = hasPromo && hasRegular ? rawPrice : null
+    : null
+
+  const sellingPrice =
+    hasPromo && (!hasRegular || rawPromo < rawPrice)
+      ? rawPromo
+      : hasRegular
+      ? rawPrice
+      : canonicalSellingNum ?? 19999
+  const regularPrice = hasPromo && hasRegular && rawPromo < rawPrice ? rawPrice : null
 
   const price = inr.format(sellingPrice)
-  const originalPrice = regularPrice ? inr.format(regularPrice) : canonical?.originalPrice
+  const originalPrice = regularPrice
+    ? inr.format(regularPrice)
+    : !hasRegular || (canonicalSellingNum !== null && sellingPrice === canonicalSellingNum)
+    ? canonical?.originalPrice
+    : undefined
 
   // Category mapping
   const categoryLabelMap: Record<string, string> = {
@@ -279,7 +295,7 @@ export function mapCmsProductToCycle(product: any): CycleModel {
     : canonical?.categorySlug || 'city-commute'
 
   const displayName =
-    canonical?.name || (pName.toLowerCase().startsWith('eparv') ? pName : `Eparv ${pName}`)
+    pName || canonical?.name || 'Eparv Electric Cycle'
 
   return {
     id: String(product.id || pSlug || canonical?.id || 'cycle'),

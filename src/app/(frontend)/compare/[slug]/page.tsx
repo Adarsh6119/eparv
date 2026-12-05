@@ -11,6 +11,8 @@ import type { Product } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
+export const dynamic = 'force-dynamic'
+
 const inr = new Intl.NumberFormat('en-IN', {
   style: 'currency',
   currency: 'INR',
@@ -26,10 +28,14 @@ type Args = {
   }>
 }
 
+const normalizeSlugAlias = (slug: string): string =>
+  slug === 'eparv-visalka' ? 'eparv-visakka' : slug === 'eparv-visakka' ? 'eparv-visalka' : slug
+
 const fetchProducts = cache(async (slugs: string[]) => {
   if (slugs.length === 0) {
     return []
   }
+  const expandedSlugs = Array.from(new Set(slugs.flatMap((s) => [s, normalizeSlugAlias(s)])))
   const payload = await getPayload({ config: configPromise })
   const result = await payload.find({
     collection: 'products',
@@ -39,12 +45,14 @@ const fetchProducts = cache(async (slugs: string[]) => {
     draft: false,
     pagination: false,
     where: {
-      and: [{ _status: { equals: 'published' } }, { slug: { in: slugs } }],
+      and: [{ _status: { equals: 'published' } }, { slug: { in: expandedSlugs } }],
     },
   })
-  // Preserve the requested order.
+  // Preserve the requested order, matching exact or Visalka/Visakka alias.
   return slugs
-    .map((slug) => result.docs.find((doc) => doc.slug === slug))
+    .map((slug) =>
+      result.docs.find((doc) => doc.slug === slug || doc.slug === normalizeSlugAlias(slug)),
+    )
     .filter((doc): doc is Product => Boolean(doc))
 })
 
@@ -83,7 +91,10 @@ export default async function ComparePage({ params, searchParams }: Args) {
 
   const products = await fetchProducts([decodedSlug, ...compareSlugs])
 
-  if (products.length === 0 || products[0].slug !== decodedSlug) {
+  if (
+    products.length === 0 ||
+    (products[0].slug !== decodedSlug && products[0].slug !== normalizeSlugAlias(decodedSlug))
+  ) {
     return <PayloadRedirects url={`/compare/${decodedSlug}`} />
   }
 

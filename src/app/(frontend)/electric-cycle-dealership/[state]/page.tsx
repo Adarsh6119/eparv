@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { DealershipStateView } from '@/components/dealership/DealershipStateView'
+import { getLiveModels } from '@/data/cmsModels'
 import { getVerifiedDealersByState } from '@/data/dealers'
 import { getDealershipCitiesByState } from '@/data/dealershipCities'
 import {
@@ -11,6 +12,8 @@ import {
 } from '@/data/dealershipConfig'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
+
+export const dynamic = 'force-dynamic'
 
 type Args = {
   params: Promise<{
@@ -63,6 +66,7 @@ export default async function DealershipStatePage({ params: paramsPromise }: Arg
   }
 
   const cities = getDealershipCitiesByState(stateMeta.stateSlug, { includeNonIndexable: true })
+  const models = await getLiveModels()
 
-  return <DealershipStateView stateMeta={stateMeta} cities={cities} />
+  return <DealershipStateView stateMeta={stateMeta} cities={cities} models={models} />
 }

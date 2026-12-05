@@ -38,13 +38,14 @@ import type { Product } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import {
-  EPARV_MODELS,
-  MODEL_LIST,
   getModelBySlug,
   type EparvModel,
 } from '@/data/models'
+import { getLiveModelBySlug, getLiveModels } from '@/data/cmsModels'
 import { MODEL_LINK_GRAPH, getRelatedLinksForModel } from '@/data/linkGraph'
 import { COMPANY_DETAILS } from '@/data/company'
+
+export const dynamic = 'force-dynamic'
 
 const inr = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -98,7 +99,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { slug = '' } = await paramsPromise
   const decodedSlug = decodeURIComponent(slug)
-  const typedModel = getModelBySlug(decodedSlug)
+  const liveMatch = await getLiveModelBySlug(decodedSlug)
+  const typedModel = liveMatch?.model ?? (!liveMatch ? getModelBySlug(decodedSlug) : undefined)
   const base = getServerSideURL()
 
   if (typedModel) {
@@ -151,12 +153,18 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
 export default async function ProductPage({ params: paramsPromise }: Args) {
   const { slug = '' } = await paramsPromise
   const decodedSlug = decodeURIComponent(slug)
-  const typedModel = getModelBySlug(decodedSlug)
+  const payload = await getPayload({ config: configPromise })
+  const liveMatch = await getLiveModelBySlug(decodedSlug, payload)
+  const typedModel = liveMatch?.model
   const url = `/electric-cycles/${decodedSlug}`
 
-  // If matched to official typed model, render the authoritative 10-section layout
+  // If matched to official/CMS model, render the authoritative 10-section layout with live CMS values
   if (typedModel) {
-    const directAnswer = `${typedModel.name} Electric Cycle is priced at ₹${typedModel.priceSelling?.toLocaleString('en-IN')} (MRP ₹${typedModel.priceMrp?.toLocaleString('en-IN')}), featuring a ${typedModel.motorPowerW}W BLDC hub motor and a ${typedModel.batteryVoltageV}V ${typedModel.batteryCapacityAh}Ah (${typedModel.batteryCapacityWh} Wh) detachable lithium battery. It delivers up to ${typedModel.rangePasKm} km in pedal assist and ${typedModel.rangeThrottleKm} km on throttle, engineered for ${typedModel.tagline.toLowerCase()}.`
+    const directAnswer = `${typedModel.name} Electric Cycle is priced at ₹${typedModel.priceSelling?.toLocaleString('en-IN')}${
+      typedModel.priceMrp ? ` (MRP ₹${typedModel.priceMrp.toLocaleString('en-IN')})` : ''
+    }, featuring a ${typedModel.motorPowerW}W BLDC hub motor and a ${typedModel.batteryVoltageV}V ${typedModel.batteryCapacityAh ?? ''}Ah${
+      typedModel.batteryCapacityWh ? ` (${typedModel.batteryCapacityWh} Wh)` : ''
+    } detachable lithium battery. It delivers up to ${typedModel.rangePasKm} km in pedal assist and ${typedModel.rangeThrottleKm ?? typedModel.rangePasKm} km on throttle, engineered for ${typedModel.tagline.toLowerCase()}.`
 
     // Running cost calculations
     // Battery Wh to kWh
@@ -171,9 +179,12 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
     const monthlyCostPetrol = ((106.5 / 45) * dailyCommuteKm * 30).toFixed(0)
     const monthlySavings = (Number(monthlyCostPetrol) - Number(monthlyCostEparv)).toLocaleString('en-IN')
 
-    // Sibling models for comparison
+    // Sibling models for comparison (using live CMS prices)
+    const liveModels = await getLiveModels(payload)
     const siblingSlugs = MODEL_LINK_GRAPH[typedModel.id]?.siblings ?? []
-    const siblingModels = siblingSlugs.map((s) => EPARV_MODELS[s]).filter(Boolean)
+    const siblingModels = siblingSlugs
+      .map((s) => liveModels.find((m) => m.id === s))
+      .filter((m): m is EparvModel => Boolean(m))
 
     // FAQs for model
     const faqs = [
@@ -358,14 +369,18 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
                   <span className="text-3xl font-extrabold text-foreground">
                     ₹{typedModel.priceSelling?.toLocaleString('en-IN')}
                   </span>
-                  {typedModel.priceMrp && (
-                    <span className="text-lg text-muted-foreground line-through">
-                      ₹{typedModel.priceMrp.toLocaleString('en-IN')}
-                    </span>
-                  )}
-                  <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                    Save ₹{((typedModel.priceMrp ?? 0) - (typedModel.priceSelling ?? 0)).toLocaleString('en-IN')}
-                  </span>
+                  {typedModel.priceMrp &&
+                    typedModel.priceSelling !== null &&
+                    typedModel.priceMrp > typedModel.priceSelling && (
+                      <>
+                        <span className="text-lg text-muted-foreground line-through">
+                          ₹{typedModel.priceMrp.toLocaleString('en-IN')}
+                        </span>
+                        <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                          Save ₹{(typedModel.priceMrp - typedModel.priceSelling).toLocaleString('en-IN')}
+                        </span>
+                      </>
+                    )}
                 </div>
 
                 <p className="mt-3 text-xs text-muted-foreground leading-relaxed">

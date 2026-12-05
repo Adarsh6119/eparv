@@ -59,12 +59,14 @@ describe('Dealership pages & sitemap', () => {
     }
   })
 
-  it('renders rich product, comparison, support, and city links on /become-a-dealer without TODO text', () => {
-    const html = renderToStaticMarkup(React.createElement(BecomeADealerPage))
+  it('renders rich product, comparison, support, and city links on /become-a-dealer without TODO text', async () => {
+    const element = await BecomeADealerPage()
+    const html = renderToStaticMarkup(element)
     expect(html).not.toContain('TODO (Channel Conflict Policy)')
     expect(html).toContain('Compare All 3 Dealership Models')
     expect(html).toContain('5-Model Electric Cycle Portfolio You Will Sell')
-    expect(html).toContain('Eparv Visalka')
+    expect(html).toMatch(/Eparv Vis(?:al|ak)ka/)
+    expect(html).toContain('Eparv Panther')
     expect(html).toContain('Eparv Savitri')
     expect(html).toContain('What You Receive as an Authorized Partner')
     expect(html).toContain('Keep These Details Ready Before Applying')

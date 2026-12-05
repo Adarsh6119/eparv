@@ -30,6 +30,7 @@ import {
   getDealershipCity,
   type DealershipCityRecord,
 } from '@/data/dealershipCities'
+import { type EparvModel } from '@/data/models'
 import { getServerSideURL } from '@/utilities/getURL'
 
 export interface SampleEconomicsAssumptions {
@@ -43,6 +44,7 @@ export interface DealershipCityViewProps {
   tierFitReason?: string | null
   cityFaqs?: DealershipFaqItem[]
   sampleEconomics?: SampleEconomicsAssumptions | null
+  models?: EparvModel[]
 }
 
 export const DealershipCityView: React.FC<DealershipCityViewProps> = ({
@@ -50,6 +52,7 @@ export const DealershipCityView: React.FC<DealershipCityViewProps> = ({
   tierFitReason,
   cityFaqs = [],
   sampleEconomics = null,
+  models,
 }) => {
   const baseUrl = getServerSideURL()
   const statePath = `/electric-cycle-dealership/${cityData.state_slug}`
@@ -490,7 +493,7 @@ export const DealershipCityView: React.FC<DealershipCityViewProps> = ({
         </section>
 
         {/* (f2) 5-Model Product Portfolio */}
-        <DealerProductLineup locationLabel={cityData.city} compact />
+        <DealerProductLineup locationLabel={cityData.city} compact models={models} />
 
         {/* (f3) Partner Launch Kit & Support */}
         <DealerLaunchEcosystem compact />

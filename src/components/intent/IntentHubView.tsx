@@ -24,37 +24,38 @@ import type { IntentHubData } from '@/data/intents'
 
 interface IntentHubViewProps {
   intent: IntentHubData
+  models?: EparvModel[]
 }
 
-export const IntentHubView: React.FC<IntentHubViewProps> = ({ intent }) => {
+export const IntentHubView: React.FC<IntentHubViewProps> = ({ intent, models = MODEL_LIST }) => {
   // Dynamically filter or prioritize models based on intent slug
   let filteredModels: EparvModel[] = []
 
   if (intent.slug === 'electric-cycle-under-20000') {
-    filteredModels = MODEL_LIST.filter((m) => m.priceSelling !== null && m.priceSelling <= 20000)
+    filteredModels = models.filter((m) => m.priceSelling !== null && m.priceSelling <= 20000)
   } else if (intent.slug === 'electric-cycle-under-25000') {
-    filteredModels = MODEL_LIST.filter((m) => m.priceSelling !== null && m.priceSelling <= 25000)
+    filteredModels = models.filter((m) => m.priceSelling !== null && m.priceSelling <= 25000)
   } else if (intent.slug === 'electric-cycle-for-delivery') {
     // Prioritize high payload, long range, or carrier models
     filteredModels = [
-      MODEL_LIST.find((m) => m.cleanSlug === 'eparv-lahari')!,
-      MODEL_LIST.find((m) => m.cleanSlug === 'eparv-savitri')!,
-      MODEL_LIST.find((m) => m.cleanSlug === 'eparv-satya')!,
+      models.find((m) => m.cleanSlug === 'eparv-lahari')!,
+      models.find((m) => m.cleanSlug === 'eparv-savitri')!,
+      models.find((m) => m.cleanSlug === 'eparv-satya')!,
     ].filter(Boolean)
   } else if (intent.slug === 'electric-cycle-for-students') {
     filteredModels = [
-      MODEL_LIST.find((m) => m.cleanSlug === 'eparv-panther')!,
-      MODEL_LIST.find((m) => m.cleanSlug === 'eparv-savitri')!,
-      MODEL_LIST.find((m) => m.cleanSlug === 'eparv-visalka' || m.cleanSlug === 'eparv-visakka')!,
+      models.find((m) => m.cleanSlug === 'eparv-panther')!,
+      models.find((m) => m.cleanSlug === 'eparv-savitri')!,
+      models.find((m) => m.cleanSlug === 'eparv-visalka' || m.cleanSlug === 'eparv-visakka')!,
     ].filter(Boolean)
   } else if (intent.slug === 'electric-cycle-for-senior-citizens') {
     filteredModels = [
-      MODEL_LIST.find((m) => m.cleanSlug === 'eparv-savitri')!,
-      MODEL_LIST.find((m) => m.cleanSlug === 'eparv-panther')!,
-      MODEL_LIST.find((m) => m.cleanSlug === 'eparv-lahari')!,
+      models.find((m) => m.cleanSlug === 'eparv-savitri')!,
+      models.find((m) => m.cleanSlug === 'eparv-panther')!,
+      models.find((m) => m.cleanSlug === 'eparv-lahari')!,
     ].filter(Boolean)
   } else {
-    filteredModels = MODEL_LIST
+    filteredModels = models
   }
 
   // Schema: BreadcrumbList & ItemList of Products

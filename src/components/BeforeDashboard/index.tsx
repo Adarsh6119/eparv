@@ -1,6 +1,7 @@
 import { Banner } from '@payloadcms/ui/elements/Banner'
 import React from 'react'
 
+import { RestoreSavitriButton } from './RestoreSavitriButton'
 import { SeedButton } from './SeedButton'
 import './index.scss'
 
@@ -48,6 +49,10 @@ const BeforeDashboard: React.FC = () => {
             Getting Started
           </a>
           {' docs.'}
+        </li>
+        <li>
+          <RestoreSavitriButton />
+          {' (safely re-adds Eparv Savitri at ₹18,999 if accidentally deleted, without wiping other data).'}
         </li>
         <li>
           Commit and push your changes to the repository to trigger a redeployment of your project.

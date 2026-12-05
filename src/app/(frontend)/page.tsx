@@ -32,6 +32,8 @@ import { OwnershipJourney } from '@/components/home/OwnershipJourney'
 import { TestimonialsSection } from '@/components/home/TestimonialsSection'
 import { TestRideBanner } from '@/components/home/TestRideBanner'
 
+export const dynamic = 'force-dynamic'
+
 const FAQS = [
   {
     question: 'How do I buy an Eparv electric cycle?',
@@ -107,7 +109,7 @@ export default async function HomePage() {
   const posts = latestPosts?.docs ?? []
   const rawProducts = productsResult?.docs ?? []
   const filteredProducts = rawProducts.filter(
-    (p: any) => p && p.slug && p.slug !== 'smoke-test-cycle',
+    (p: any) => p && p.slug && p.slug !== 'smoke-test-cycle' && p.isDemoData !== true,
   )
   const serializableProducts = JSON.parse(JSON.stringify(filteredProducts))
 

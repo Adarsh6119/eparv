@@ -7,9 +7,11 @@ import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { LeadForm } from '@/components/LeadForm'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
-import { MODEL_LIST, getModelBySlug } from '@/data/models'
+import { getLiveModels } from '@/data/cmsModels'
 import { COMPANY_DETAILS } from '@/data/company'
 import { MessageCircle } from 'lucide-react'
+
+export const dynamic = 'force-dynamic'
 
 type Args = {
   searchParams: Promise<{
@@ -24,42 +26,24 @@ export default async function BookTestRidePage({ searchParams }: Args) {
   const requestedModelSlug = model || product
 
   const payload = await getPayload({ config: configPromise })
+  const liveModels = await getLiveModels(payload)
 
-  const result = await payload
-    .find({
-      collection: 'products',
-      depth: 0,
-      limit: 100,
-      overrideAccess: false,
-      draft: false,
-      pagination: false,
-      sort: 'name',
-      where: {
-        _status: { equals: 'published' },
-      },
-      select: {
-        slug: true,
-        name: true,
-      },
-    })
-    .catch(() => null)
-
-  const dbProducts = (result?.docs ?? []).map((doc) => ({ slug: doc.slug, name: doc.name }))
-
-  // Ensure all 5 official models are available in the dropdown
-  const modelOptions = MODEL_LIST.map((m) => ({
-    slug: m.slug,
+  const combinedProducts = liveModels.map((m) => ({
+    slug: m.cleanSlug,
     name: m.name,
   }))
 
-  const combinedProducts = Array.from(
-    new Map(
-      [...modelOptions, ...dbProducts].map((p) => [p.slug.replace(/-electric-bike$/, ''), p]),
-    ).values(),
-  )
-
-  const resolvedModel = requestedModelSlug ? getModelBySlug(requestedModelSlug) : undefined
-  const defaultProductSlug = resolvedModel?.slug || requestedModelSlug
+  const cleanRequested = requestedModelSlug?.replace(/-electric-bike$/, '').toLowerCase()
+  const resolvedModel = cleanRequested
+    ? liveModels.find(
+        (m) =>
+          m.cleanSlug.toLowerCase() === cleanRequested ||
+          m.slug.toLowerCase() === cleanRequested ||
+          m.id.toLowerCase() === cleanRequested ||
+          m.legacySlugAliases.includes((requestedModelSlug || '').toLowerCase()),
+      )
+    : undefined
+  const defaultProductSlug = resolvedModel?.cleanSlug || requestedModelSlug
 
   return (
     <article className="pb-24 pt-16">

@@ -2,9 +2,12 @@ import type { Metadata } from 'next'
 import React from 'react'
 
 import { IntentHubView } from '@/components/intent/IntentHubView'
+import { getLiveModels } from '@/data/cmsModels'
 import { INTENT_HUBS } from '@/data/intents'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
+
+export const dynamic = 'force-dynamic'
 
 const intent = INTENT_HUBS['for-delivery']
 
@@ -21,6 +24,7 @@ export const metadata: Metadata = {
   }),
 }
 
-export default function ElectricCycleForDeliveryPage() {
-  return <IntentHubView intent={intent} />
+export default async function ElectricCycleForDeliveryPage() {
+  const models = await getLiveModels()
+  return <IntentHubView intent={intent} models={models} />
 }

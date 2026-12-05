@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { DealershipCityView } from '@/components/dealership/DealershipCityView'
+import { getLiveModels } from '@/data/cmsModels'
 import { getVerifiedDealersByCity } from '@/data/dealers'
 import {
   getDealershipCities,
@@ -12,6 +13,8 @@ import {
 import { getCityDealershipSeo, getCityTierFitReason } from '@/data/dealershipConfig'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
+
+export const dynamic = 'force-dynamic'
 
 type Args = {
   params: Promise<{
@@ -80,5 +83,7 @@ export default async function DealershipCityPage({ params: paramsPromise }: Args
     recommendedTier: cityData.recommended_tier,
   })
 
-  return <DealershipCityView cityData={cityData} tierFitReason={tierFitReason} />
+  const models = await getLiveModels()
+
+  return <DealershipCityView cityData={cityData} tierFitReason={tierFitReason} models={models} />
 }

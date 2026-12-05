@@ -3,24 +3,34 @@ import Link from 'next/link'
 import React from 'react'
 import { ArrowRight, BatteryCharging, Gauge, ShieldCheck, Zap } from 'lucide-react'
 
-import { MODEL_LIST } from '@/data/models'
+import { MODEL_LIST, type EparvModel } from '@/data/models'
 
 interface DealerProductLineupProps {
   locationLabel?: string
   compact?: boolean
+  models?: EparvModel[]
 }
 
 export const DealerProductLineup: React.FC<DealerProductLineupProps> = ({
   locationLabel,
   compact = false,
+  models = MODEL_LIST,
 }) => {
+  const prices = models
+    .map((m) => m.priceSelling)
+    .filter((p): p is number => typeof p === 'number' && p > 0)
+  const minPrice = prices.length > 0 ? Math.min(...prices) : 18999
+  const maxPrice = prices.length > 0 ? Math.max(...prices) : 24999
+  const priceBand = `₹${minPrice.toLocaleString('en-IN')} to ₹${maxPrice.toLocaleString('en-IN')}`
+  const priceBandCompact = `₹${minPrice.toLocaleString('en-IN')} – ₹${maxPrice.toLocaleString('en-IN')}`
+
   const heading = locationLabel
     ? `Eparv Electric Cycle Lineup for ${locationLabel} Showrooms`
-    : '5-Model Electric Cycle Portfolio You Will Sell'
+    : `${models.length}-Model Electric Cycle Portfolio You Will Sell`
 
   const subheading = locationLabel
-    ? `Stock and retail Eparv's complete 250W CMVR-compliant lineup across ₹18,999 to ₹24,999 — engineered for commuters, students, traders, and families in ${locationLabel}.`
-    : 'Every authorized partner gets access to our complete 5-model electric bicycle range priced from ₹18,999 to ₹24,999, covering urban commuters, all-terrain MTB, long-range cruisers, and utility roadsters.'
+    ? `Stock and retail Eparv's complete 250W CMVR-compliant lineup across ${priceBand} — engineered for commuters, students, traders, and families in ${locationLabel}.`
+    : `Every authorized partner gets access to our complete ${models.length}-model electric bicycle range priced from ${priceBand}, covering urban commuters, all-terrain MTB, long-range cruisers, and utility roadsters.`
 
   return (
     <section className={compact ? 'space-y-6' : 'py-20 bg-background border-t border-border/50'}>
@@ -28,7 +38,7 @@ export const DealerProductLineup: React.FC<DealerProductLineupProps> = ({
         <div className={compact ? 'space-y-2' : 'text-center max-w-3xl mx-auto space-y-3'}>
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
             <Zap className="size-3.5 text-energy" />
-            <span>Complete Retail Lineup · ₹18,999 – ₹24,999</span>
+            <span>Complete Retail Lineup · {priceBandCompact}</span>
           </div>
           <h2
             className={
@@ -43,7 +53,7 @@ export const DealerProductLineup: React.FC<DealerProductLineupProps> = ({
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {MODEL_LIST.map((model) => (
+          {models.map((model) => (
             <div
               key={model.id}
               className="rounded-2xl border border-border bg-card p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-primary/40 transition-colors"

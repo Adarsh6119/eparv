@@ -18,8 +18,11 @@ import {
   type StateHubSlug,
 } from '@/data/cities'
 import { getCityKeywords, getKeywordData } from '@/data/keywords'
+import { getLiveModels } from '@/data/cmsModels'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
+
+export const dynamic = 'force-dynamic'
 
 type Args = {
   params: Promise<{
@@ -179,7 +182,8 @@ export default async function LocationSlugPage({ params: paramsPromise }: Args) 
 
   if (slug in STATE_HUBS) {
     const hub = STATE_HUBS[slug as StateHubSlug]
-    return <StateHubView hub={hub} />
+    const models = await getLiveModels()
+    return <StateHubView hub={hub} models={models} />
   }
 
   // Custom Delhi page with dedicated content
@@ -204,7 +208,8 @@ export default async function LocationSlugPage({ params: paramsPromise }: Args) 
 
   if (slug in CITIES) {
     const city = CITIES[slug]
-    return <CityPageView city={city} />
+    const models = await getLiveModels()
+    return <CityPageView city={city} models={models} />
   }
 
   notFound()

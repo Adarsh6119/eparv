@@ -25,9 +25,11 @@ import { FaqBlock, RelatedLinks } from '@/components/seo'
 import { JsonLd } from '@/components/JsonLd'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
-import { EPARV_MODELS, MODEL_LIST } from '@/data/models'
+import { fetchPublishedCmsProducts, getLiveModels } from '@/data/cmsModels'
 import { allStatePages, getIndexableCitiesForStatePage, isCityOrStateIndexable } from '@/cities'
 import { INTENT_HUBS } from '@/data/intents'
+
+export const dynamic = 'force-dynamic'
 
 type Args = {
   searchParams: Promise<{
@@ -40,26 +42,11 @@ export default async function CataloguePage({ searchParams }: Args) {
   const { category } = await searchParams
 
   const payload = await getPayload({ config: configPromise })
-  const productsResult = await payload
-    .find({
-      collection: 'products',
-      depth: 2,
-      limit: 50,
-      overrideAccess: false,
-      draft: false,
-      pagination: false,
-      where: {
-        _status: { equals: 'published' },
-      },
-      sort: 'createdAt',
-    })
-    .catch(() => null)
-
-  const rawProducts = productsResult?.docs ?? []
-  const filteredProducts = rawProducts.filter(
-    (p: any) => p && p.slug && p.slug !== 'smoke-test-cycle',
-  )
-  const serializableProducts = JSON.parse(JSON.stringify(filteredProducts))
+  const [rawProducts, models] = await Promise.all([
+    fetchPublishedCmsProducts(payload),
+    getLiveModels(payload),
+  ])
+  const serializableProducts = JSON.parse(JSON.stringify(rawProducts))
 
   const mappedCategory =
     category === 'off-road'
@@ -70,15 +57,19 @@ export default async function CataloguePage({ searchParams }: Args) {
       ? 'city-commute'
       : 'all'
 
-  const models = MODEL_LIST
   const stateHubsList = allStatePages().filter((hub) => isCityOrStateIndexable(hub.slug))
   const intentHubsList = Object.values(INTENT_HUBS)
+
+  const pricedModels = models
+    .map((m) => m.priceSelling)
+    .filter((p): p is number => typeof p === 'number' && p > 0)
+  const minPrice = pricedModels.length > 0 ? Math.min(...pricedModels) : 18999
+  const maxPrice = pricedModels.length > 0 ? Math.max(...pricedModels) : 24999
 
   const faqs = [
     {
       question: 'What is the price range of Eparv electric cycles in India?',
-      answer:
-        'Eparv electric cycles start at ₹18,999 for the Eparv Savitri commuter and range up to ₹24,999 for the Eparv Visalka trail MTB. All models include GST, battery charger, factory warranty, and complimentary home delivery.',
+      answer: `Eparv electric cycles start at ₹${minPrice.toLocaleString('en-IN')} and range up to ₹${maxPrice.toLocaleString('en-IN')}. All models include GST, battery charger, factory warranty, and complimentary home delivery.`,
     },
     {
       question: 'Do I need a driving license or RTO registration to ride an Eparv electric cycle?',
