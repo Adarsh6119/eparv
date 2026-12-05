@@ -51,6 +51,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Footer />
           <MobileStickyBar />
         </Providers>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TGRQXC9T"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-gtm-tgrqxc9t" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
         {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
           <>
             <Script
