@@ -11,12 +11,16 @@ import {
 } from 'lucide-react'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { DealerProductLineup } from '@/components/dealers/DealerProductLineup'
+import { DealerLaunchEcosystem } from '@/components/dealers/DealerSupportAndMatrix'
 import { JsonLd } from '@/components/JsonLd'
 import { LeadForm } from '@/components/LeadForm'
 import { COMPANY_DETAILS } from '@/data/company'
 import { getVerifiedDealerBySlug, getVerifiedDealersByCity } from '@/data/dealers'
 import {
+  DEALER_APPLICATION_CHECKLIST,
   DEALERSHIP_WHO_CAN_APPLY,
+  getCityBuyerSegments,
   getCitySpecificFaqs,
   getDealershipOnboardingSteps,
   getDealershipTiers,
@@ -75,6 +79,15 @@ export const DealershipCityView: React.FC<DealershipCityViewProps> = ({
   const validNotes = (cityData.local_market_notes ?? []).filter(
     (n) => Boolean(n?.text?.trim()) && Boolean(n?.source?.trim()),
   )
+  const buyerSegments = getCityBuyerSegments(cityData.city, cityData.state)
+  const populationLabel =
+    cityData.population_tier === 'metro'
+      ? 'Metro Market'
+      : cityData.population_tier === 'tier-2'
+      ? 'Tier-2 Growth Hub'
+      : cityData.population_tier === 'tier-3'
+      ? 'Tier-3 Market'
+      : null
 
   const combinedFaqs =
     cityFaqs.length > 0
@@ -183,6 +196,11 @@ export const DealershipCityView: React.FC<DealershipCityViewProps> = ({
             <span className="inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
               {territoryStatusLabel}
             </span>
+            {populationLabel && (
+              <span className="inline-flex items-center rounded-full border border-border bg-muted/40 px-3 py-1 text-xs font-semibold text-muted-foreground">
+                {populationLabel}
+              </span>
+            )}
           </div>
 
           <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
@@ -447,7 +465,37 @@ export const DealershipCityView: React.FC<DealershipCityViewProps> = ({
           </section>
         )}
 
-        {/* (f) Who Should Apply */}
+        {/* (f) Local Customer & Fleet Demand Segments */}
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-2xl font-bold text-foreground">
+              Key Customer &amp; Fleet Segments in {cityData.city}
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              Primary retail and commercial buyer groups served by an Eparv showroom in{' '}
+              {cityData.city}.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {buyerSegments.map((seg) => (
+              <div key={seg.segment} className="rounded-2xl border border-border bg-card p-5 space-y-2">
+                <h3 className="font-bold text-sm sm:text-base text-foreground">{seg.segment}</h3>
+                <span className="text-[11px] font-semibold text-primary block">
+                  Top Models: {seg.recommendedModels}
+                </span>
+                <p className="text-xs text-muted-foreground leading-relaxed">{seg.demandDriver}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* (f2) 5-Model Product Portfolio */}
+        <DealerProductLineup locationLabel={cityData.city} compact />
+
+        {/* (f3) Partner Launch Kit & Support */}
+        <DealerLaunchEcosystem compact />
+
+        {/* (g) Who Should Apply */}
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-foreground">Who Should Apply</h2>
           <div className="grid sm:grid-cols-2 gap-4">
@@ -455,6 +503,21 @@ export const DealershipCityView: React.FC<DealershipCityViewProps> = ({
               <div key={item.title} className="rounded-2xl border border-border bg-card p-5 space-y-1">
                 <h3 className="font-bold text-sm text-foreground">{item.title}</h3>
                 <p className="text-xs text-muted-foreground">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* (g2) Pre-Application Checklist */}
+        <section className="rounded-2xl border border-border bg-muted/20 p-6 space-y-4">
+          <h2 className="text-xl font-bold text-foreground">
+            What to Keep Ready for Your {cityData.city} Application
+          </h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {DEALER_APPLICATION_CHECKLIST.map((item) => (
+              <div key={item.label} className="rounded-xl border border-border bg-card p-3.5 text-xs">
+                <strong className="text-foreground block mb-0.5">{item.label}</strong>
+                <span className="text-muted-foreground">{item.detail}</span>
               </div>
             ))}
           </div>

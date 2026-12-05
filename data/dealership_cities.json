@@ -6,20 +6,40 @@
     "state_slug": "delhi-ncr",
     "region_group": "delhi-ncr",
     "customer_city_page_url": "/electric-cycle-in-delhi",
-    "population_tier": null,
+    "population_tier": "metro",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "experience-center",
+    "local_demand_signals": [
+      {
+        "text": "Metro feeder last-mile hops (15-minute links from Yellow and Blue Line stations in Dwarka, Rohini, Janakpuri, and Mayur Vihar) plus zero-tailpipe GRAP-resilient commuting drive strong urban demand.",
+        "source": "Eparv Curated City Registry (src/cities/delhi-ncr.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Eparv's headquarters in Sector 12, Dwarka anchors local showroom confidence for West Delhi, South Delhi, and Central Delhi retail zones.",
+        "source": "Eparv Company Operations (src/data/company.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "High commercial density across Dwarka, Janakpuri, Karol Bagh, Rohini, Saket, and Lajpat Nagar supports multi-zone micro-territory allocation rather than a single citywide outlet.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Delivery riders, tutors, clinic staff, and colony commuters seeking parking-free transport near Connaught Place and Lajpat Nagar favor compact commuter models (Panther, Visalka).",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "gurugram",
       "faridabad",
       "noida",
       "ghaziabad"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "gurugram",
@@ -28,20 +48,40 @@
     "state_slug": "delhi-ncr",
     "region_group": "delhi-ncr",
     "customer_city_page_url": null,
-    "population_tier": null,
+    "population_tier": "metro",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "experience-center",
+    "local_demand_signals": [
+      {
+        "text": "Dense corporate office belts (Udyog Vihar, Cyber City, Sohna Road, Golf Course Extension) create steady demand for short last-mile office shuttles and Rapid Metro feeder commutes.",
+        "source": "Eparv NCR Market Mapping (src/data/cities.ts & src/cities/delhi-ncr.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Gated residential townships and high-rise societies across DLF phases and New Gurugram favor removable-battery e-cycles for apartment charging and quick errands.",
+        "source": "Eparv NCR Market Mapping (src/data/cities.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "High disposable income and active cycling clubs make Gurugram suited for an Exclusive Experience Center carrying all 5 models and a test-ride demo fleet.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "B2B corporate campus commuting and quick-commerce last-mile fleets around Udyog Vihar and Manesar provide secondary institutional sales potential.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "delhi",
       "faridabad",
       "noida",
       "ghaziabad"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "faridabad",
@@ -50,64 +90,124 @@
     "state_slug": "delhi-ncr",
     "region_group": "delhi-ncr",
     "customer_city_page_url": null,
-    "population_tier": null,
+    "population_tier": "metro",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "retailer",
+    "local_demand_signals": [
+      {
+        "text": "Industrial estates along Mathura Road (NH-19) and Violet Line metro feeder corridors generate daily shift-worker and sector-to-station commuter demand.",
+        "source": "Eparv NCR Market Mapping (src/data/cities.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "NIT Faridabad, Ballabgarh, and Greater Faridabad (Neharpar) residential sectors sustain strong value-oriented cycle and two-wheeler retail footfall.",
+        "source": "Eparv NCR Market Mapping (src/data/cities.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Existing two-wheeler, bicycle, and auto-accessory shops in NIT, Old Faridabad, and Sector 15 can launch quickly under the Authorized Retailer store-in-store tier.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Value-focused buyers prioritize ₹18,999–₹21,999 models (Savitri, Panther, Lahari) for industrial shift commuting and daily family errands.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "delhi",
       "gurugram",
       "noida",
       "ghaziabad"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "noida",
     "city": "Noida",
-    "state": "Delhi NCR",
-    "state_slug": "delhi-ncr",
+    "state": "Uttar Pradesh",
+    "state_slug": "uttar-pradesh",
     "region_group": "delhi-ncr",
     "customer_city_page_url": "/electric-cycle-in-noida",
-    "population_tier": null,
+    "population_tier": "metro",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "experience-center",
+    "local_demand_signals": [
+      {
+        "text": "Noida's 3–8 km sector-grid hops (Sector 62, 63, 125, 137, 78, 18) paired with dedicated cycle tracks and Blue/Magenta/Aqua metro feeders create high e-cycle adoption.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "High-rise societies across Sectors 78, 110, and 137 adopt removable-battery e-cycles as zero-parking-hassle second household vehicles.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "IT parks in Sector 62 and Sector 125 plus Atta Market (Sector 18) support an Exclusive Experience Center with test-ride demos for office commuters.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Proximity to Eparv's NCR operations enables fast inventory replenishment and sub-sector delivery fulfillment.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "delhi",
       "gurugram",
       "faridabad",
       "ghaziabad"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "ghaziabad",
     "city": "Ghaziabad",
-    "state": "Delhi NCR",
-    "state_slug": "delhi-ncr",
+    "state": "Uttar Pradesh",
+    "state_slug": "uttar-pradesh",
     "region_group": "delhi-ncr",
     "customer_city_page_url": "/electric-cycle-in-ghaziabad",
-    "population_tier": null,
+    "population_tier": "metro",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "experience-center",
+    "local_demand_signals": [
+      {
+        "text": "Blue Line metro stations (Vaishali, Kaushambi) and the Sahibabad Namo Bharat RRTS corridor generate dense 2–4 km last-mile commuter demand across Indirapuram and Vasundhara.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "High-density townships in Raj Nagar Extension, Crossing Republik, and Indirapuram favor e-cycles for school drops, sabzi mandi trips, and station runs.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Trans-Hindon hubs (Indirapuram, Vaishali, Vasundhara) and Raj Nagar Extension represent two distinct retail catchments with room for dedicated showrooms.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Flat interior colony roads make test rides immediately persuasive for first-time adult and student riders.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "delhi",
       "gurugram",
       "faridabad",
       "noida"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "lucknow",
@@ -116,20 +216,40 @@
     "state_slug": "uttar-pradesh",
     "region_group": "uttar-pradesh",
     "customer_city_page_url": "/electric-cycle-in-lucknow",
-    "population_tier": null,
+    "population_tier": "metro",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "experience-center",
+    "local_demand_signals": [
+      {
+        "text": "Expanded 25–30 km urban corridors across Gomti Nagar (Vibhuti Khand), Shaheed Path, Indira Nagar, Aliganj, and Hazratganj fuel strong commuter and student demand.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Existing morning cycling culture around Janeshwar Mishra Park and Shaheed Path service lanes lowers adoption friction for pedal-assist cycles.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "As UP's state capital and coaching/university hub (Lucknow University, Kapoorthala, Alambagh), Lucknow supports a flagship Experience Center or District Master Distributor.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Old-city market congestion in Aminabad, Chowk, and Nakhas makes parking-free utility models attractive to local traders.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "kanpur",
       "agra",
       "varanasi",
       "prayagraj"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "kanpur",
@@ -138,20 +258,40 @@
     "state_slug": "uttar-pradesh",
     "region_group": "uttar-pradesh",
     "customer_city_page_url": "/electric-cycle-in-kanpur",
-    "population_tier": null,
+    "population_tier": "metro",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "experience-center",
+    "local_demand_signals": [
+      {
+        "text": "Kakadeo's dense coaching cluster, IIT Kanpur / Kalyanpur student corridor, and metro last-mile gaps generate high daily student and commuter footfall.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Industrial and trade hubs in Panki, Fazalganj, Jajmau, and General Ganj create consistent demand for shift commuting and short carton/goods transport.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Flat Gangetic terrain and strong two-wheeler/cycle retail familiarity across Mall Road, Govind Nagar, and Naubasta suit a multi-model Experience Center.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "High demand for both student commuter models (Panther, Satya) and heavy-duty carrier cycles (Savitri) for workshop-to-market logistics.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "lucknow",
       "agra",
       "varanasi",
       "prayagraj"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "agra",
@@ -160,20 +300,40 @@
     "state_slug": "uttar-pradesh",
     "region_group": "uttar-pradesh",
     "customer_city_page_url": "/electric-cycle-in-agra",
-    "population_tier": null,
+    "population_tier": "metro",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "experience-center",
+    "local_demand_signals": [
+      {
+        "text": "Taj Ganj and Fatehabad Road heritage-zone access restrictions on combustion vehicles boost demand for zero-emission electric cycles.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Agra's footwear, leather, and petha trades around Sadar Bazaar, Loha Mandi, and Sanjay Place rely on frequent 4–9 km godown-to-shop trips.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Showrooms along Sikandra, Kamla Nagar, or Sanjay Place can serve office commuters, Agra College students, and local commercial workshops simultaneously.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Tourism hospitality and eco-commute interest around Taj Ganj add seasonal B2B fleet potential.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "lucknow",
       "kanpur",
       "varanasi",
       "prayagraj"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "varanasi",
@@ -182,20 +342,40 @@
     "state_slug": "uttar-pradesh",
     "region_group": "uttar-pradesh",
     "customer_city_page_url": "/electric-cycle-in-varanasi",
-    "population_tier": null,
+    "population_tier": "metro",
     "territory_status": "available",
     "existing_dealer_id": "bablu-cycle-store-varanasi",
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "experience-center",
+    "local_demand_signals": [
+      {
+        "text": "Three authorized retail partners (Bablu Cycle Store, Durga Cycle, Yadav Cycle) are already active in Varanasi's verified dealer network.",
+        "source": "Eparv Verified Dealer Directory (src/data/dealers.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "BHU/Lanka student corridors, Sigra–Cantt–Sarnath 5–8 km commutes, and silk-trade short hops between looms and couriers drive continuous cycle demand.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "While existing retail partners serve initial Varanasi demand, experience-center and adjacent pin-code zones (Bhelupur, Sigra, Orderly Bazaar, Ramnagar) remain open for review.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Pilgrim-season traffic closures make charged e-cycles the most dependable personal transport outside the inner pedestrian galis.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "lucknow",
       "kanpur",
       "agra",
       "prayagraj"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "prayagraj",
@@ -204,20 +384,40 @@
     "state_slug": "uttar-pradesh",
     "region_group": "uttar-pradesh",
     "customer_city_page_url": "/electric-cycle-in-prayagraj",
-    "population_tier": null,
+    "population_tier": "tier-2",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "retailer",
+    "local_demand_signals": [
+      {
+        "text": "High Court, Allahabad University, MNNIT, and Civil Lines/Kareli/Naini 4–9 km institutional commutes make e-cycles an ideal licence-free daily vehicle.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Large coaching and hostel concentration in Katra, George Town, and Tagore Town creates strong demand for sub-₹22,000 models.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Existing cycle and two-wheeler showrooms in Civil Lines, Katra, or Naini can add Eparv immediately as an Authorized Retailer.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Mela-season crowd restrictions and cross-Yamuna Naini bridge commutes reinforce strong preference for long-range PAS models (Lahari, Savitri).",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "lucknow",
       "kanpur",
       "agra",
       "varanasi"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "meerut",
@@ -226,20 +426,40 @@
     "state_slug": "uttar-pradesh",
     "region_group": "uttar-pradesh",
     "customer_city_page_url": "/electric-cycle-in-meerut",
-    "population_tier": null,
+    "population_tier": "tier-2",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "retailer",
+    "local_demand_signals": [
+      {
+        "text": "Namo Bharat RRTS stations across Meerut drive 3–4 km feeder commutes from Shastri Nagar, Cantt, and Delhi Road neighborhoods.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Deep local sports-goods and bicycle familiarity around Begum Bridge, Sadar Bazaar, and Partapur accelerates e-cycle adoption.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Strong bicycle retail culture near Begum Bridge and Hapur Road enables rapid store-in-store onboarding with existing cycle dealers.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Partapur and Sardhana Road industrial shift workers plus Meerut College students form high-volume buyer segments.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "lucknow",
       "kanpur",
       "agra",
       "varanasi"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "gorakhpur",
@@ -248,20 +468,40 @@
     "state_slug": "uttar-pradesh",
     "region_group": "uttar-pradesh",
     "customer_city_page_url": "/electric-cycle-in-gorakhpur",
-    "population_tier": null,
+    "population_tier": "tier-2",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "retailer",
+    "local_demand_signals": [
+      {
+        "text": "Compact 3–6 km landmark commutes across Gorakhnath, DDU University, BRD Medical College, Civil Lines, and Betiahata fit e-cycle range cleanly.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Eastern UP regional catchment makes Gorakhpur a natural retail anchor for surrounding Purvanchal district buyers.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Retailers along Bank Road, Civil Lines, Mohaddipur, or Betiahata can capture student, trader, and family demand with a compact display bay.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Monsoon resilience and standard bicycle serviceability are major selling points in eastern UP markets.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "lucknow",
       "kanpur",
       "agra",
       "varanasi"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "bareilly",
@@ -270,20 +510,40 @@
     "state_slug": "uttar-pradesh",
     "region_group": "uttar-pradesh",
     "customer_city_page_url": "/electric-cycle-in-bareilly",
-    "population_tier": null,
+    "population_tier": "tier-2",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "retailer",
+    "local_demand_signals": [
+      {
+        "text": "Compact 3–8 km corridors linking Civil Lines, Bareilly College, Izzatnagar, Delapeer, and Rampur Garden create steady daily commuter demand.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Local furniture and zari-mukut workshops rely on frequent short workshop-to-shop trips suited to cargo-capable utility e-cycles.",
+        "source": "Eparv Curated City Registry (src/cities/uttar-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Established cycle and two-wheeler dealers around Civil Lines, Prem Nagar, or Pilibhit Bypass are well-positioned for the Authorized Retailer tier.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Strong household demand for an affordable second vehicle for tuition drops and daily bazaar runs.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "lucknow",
       "kanpur",
       "agra",
       "varanasi"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "patna",
@@ -292,20 +552,40 @@
     "state_slug": "bihar",
     "region_group": "bihar",
     "customer_city_page_url": "/electric-cycle-in-patna",
-    "population_tier": null,
+    "population_tier": "metro",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "experience-center",
+    "local_demand_signals": [
+      {
+        "text": "Heavy peak-hour congestion on Bailey Road, Boring Road, and Ashok Rajpath plus massive coaching hubs in Kankarbagh drive strong e-cycle interest.",
+        "source": "Eparv Curated City Registry (src/cities/bihar.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Short 4–11 km commutes across Danapur, Patna Junction, Gandhi Maidan, and Patna University reward affordable daily electric transport.",
+        "source": "Eparv Curated City Registry (src/cities/bihar.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "As Bihar's commercial and educational capital, Patna justifies an Exclusive Experience Center or Master Distributorship serving North and South Bihar.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Removable batteries (for outage/apartment charging) and strong student demand make Kankarbagh, Boring Road, and Bailey Road prime showroom zones.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "gaya",
       "muzaffarpur",
       "bhagalpur",
       "darbhanga"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "gaya",
@@ -314,20 +594,40 @@
     "state_slug": "bihar",
     "region_group": "bihar",
     "customer_city_page_url": "/electric-cycle-in-gaya",
-    "population_tier": null,
+    "population_tier": "tier-2",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "retailer",
+    "local_demand_signals": [
+      {
+        "text": "The flat 14 km Gaya Junction–Bodh Gaya corridor plus narrow old-city lanes around Chand Chaura and Vishnupad Mandir favor slim electric cycles.",
+        "source": "Eparv Curated City Registry (src/cities/bihar.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Year-round hospitality staff, students near Katari Hill Road, and bazaar traders around Kutchery Road need low-cost daily mobility.",
+        "source": "Eparv Curated City Registry (src/cities/bihar.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Authorized Retailer store-in-store partnerships along Station Road, Kutchery Road, or Bodh Gaya Road match local capital profiles well.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "High utility for long-range models (Lahari 110 km PAS) covering Gaya–Bodh Gaya daily staff and guide commutes.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "patna",
       "muzaffarpur",
       "bhagalpur",
       "darbhanga"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "muzaffarpur",
@@ -336,20 +636,40 @@
     "state_slug": "bihar",
     "region_group": "bihar",
     "customer_city_page_url": "/electric-cycle-in-muzaffarpur",
-    "population_tier": null,
+    "population_tier": "tier-2",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "retailer",
+    "local_demand_signals": [
+      {
+        "text": "North Bihar's wholesale mandi economy around Saraiyaganj and Tower Chowk plus BRA Bihar University & SKMCH commutes create dense 3–7 km trip demand.",
+        "source": "Eparv Curated City Registry (src/cities/bihar.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Removable battery charging addresses voltage fluctuations in outer wards such as Brahmpura, Sikandarpur, and Ram Dayalu Nagar.",
+        "source": "Eparv Curated City Registry (src/cities/bihar.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Cycle and two-wheeler outlets around Motijheel, Saraiyaganj, or Brahmpura can serve both student buyers and mandi traders with carrier models (Savitri).",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Serves as a strong commercial gateway to Sitamarhi, Samastipur, and Motihari catchments.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "patna",
       "gaya",
       "bhagalpur",
       "darbhanga"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "bhagalpur",
@@ -358,20 +678,40 @@
     "state_slug": "bihar",
     "region_group": "bihar",
     "customer_city_page_url": "/electric-cycle-in-bhagalpur",
-    "population_tier": null,
+    "population_tier": "tier-2",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "retailer",
+    "local_demand_signals": [
+      {
+        "text": "Silk-trade logistics across Tanti Bazar, Nathnagar, and Bhagalpur Junction plus TMBU / BCE / Sabour university student routes drive consistent short-hop demand.",
+        "source": "Eparv Curated City Registry (src/cities/bihar.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Narrow ghat lanes around Barari and Jogsar and 3–6 km corridors through Tilkamanjhi Chowk strongly favor agile electric bicycles.",
+        "source": "Eparv Curated City Registry (src/cities/bihar.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Store-in-store Authorized Retailers near Tilkamanjhi, Khalifabagh, or Ghantaghar can serve both weavers/traders and university students.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Standard bicycle mechanical components ensure zero service bottleneck across eastern Bihar.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "patna",
       "gaya",
       "muzaffarpur",
       "darbhanga"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "darbhanga",
@@ -380,20 +720,40 @@
     "state_slug": "bihar",
     "region_group": "bihar",
     "customer_city_page_url": "/electric-cycle-in-darbhanga",
-    "population_tier": null,
+    "population_tier": "tier-2",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "retailer",
+    "local_demand_signals": [
+      {
+        "text": "Twin-town daily commuting between Darbhanga Junction, Lalbagh market, DMCH, and Laheriasarai courts (3–8 km) fits flat-terrain e-cycle riding.",
+        "source": "Eparv Curated City Registry (src/cities/bihar.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Teachers, hospital attendants, court visitors, and Airport Road commuters seek low-cost alternatives to rising auto fares.",
+        "source": "Eparv Curated City Registry (src/cities/bihar.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Authorized Retailer outlets near Lalbagh, Donar, or Laheriasarai capture steady family, hospital-staff, and educator demand.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Flat Mithila terrain stretches battery range per charge, maximizing rider satisfaction on entry models.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "patna",
       "gaya",
       "muzaffarpur",
       "bhagalpur"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "indore",
@@ -402,20 +762,40 @@
     "state_slug": "madhya-pradesh",
     "region_group": "madhya-pradesh",
     "customer_city_page_url": "/electric-cycle-in-indore",
-    "population_tier": null,
+    "population_tier": "metro",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "experience-center",
+    "local_demand_signals": [
+      {
+        "text": "Super Corridor / MR-10 IT parks, Vijay Nagar–Palasia commutes, and Bhawarkua's large coaching student belt generate high-velocity e-cycle demand.",
+        "source": "Eparv Curated City Registry (src/cities/madhya-pradesh.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Rajwada and Sarafa traders plus growing Silicon City / Rau / Nipania suburbs rely on 5–9 km daily mobility.",
+        "source": "Eparv Curated City Registry (src/cities/madhya-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Indore is MP's largest commercial EV market, well-suited for an Exclusive Experience Center in Vijay Nagar, Palasia, or Bhawarkua.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "High consumer awareness of clean mobility and strong B2B last-mile delivery potential across Malwa.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "bhopal",
       "jabalpur",
       "gwalior",
       "ujjain"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "bhopal",
@@ -424,20 +804,40 @@
     "state_slug": "madhya-pradesh",
     "region_group": "madhya-pradesh",
     "customer_city_page_url": "/electric-cycle-in-bhopal",
-    "population_tier": null,
+    "population_tier": "metro",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "experience-center",
+    "local_demand_signals": [
+      {
+        "text": "MP Nagar, Secretariat/BHEL offices, MANIT & Barkatullah University campuses, and Kolar Road IT commuters create steady 4–10 km urban trip volume.",
+        "source": "Eparv Curated City Registry (src/cities/madhya-pradesh.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Lake-side causeways and mild climbs around Shamla Hills & Idgah Hills highlight the value of high-torque 250W pedal assist (Visalka).",
+        "source": "Eparv Curated City Registry (src/cities/madhya-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Showrooms in MP Nagar, Arera Colony, or Kolar Road can anchor both central government/student demand and expanding suburban colonies.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Strong potential for test-ride events around Upper Lake and campus belts.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "indore",
       "jabalpur",
       "gwalior",
       "ujjain"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "jabalpur",
@@ -446,20 +846,40 @@
     "state_slug": "madhya-pradesh",
     "region_group": "madhya-pradesh",
     "customer_city_page_url": "/electric-cycle-in-jabalpur",
-    "population_tier": null,
+    "population_tier": "tier-2",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "retailer",
+    "local_demand_signals": [
+      {
+        "text": "Defence-factory shift commutes (Ranjhi, Khamaria, Adhartal), High Court & university traffic in Napier/Wright Town, and Sadar Bazaar errands fit 5–8 km e-cycle range.",
+        "source": "Eparv Curated City Registry (src/cities/madhya-pradesh.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Flat 16 km Narmada corridor toward Bhedaghat supports weekend leisure and commuter buyers alike.",
+        "source": "Eparv Curated City Registry (src/cities/madhya-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Authorized Retailer partners in Wright Town, Napier Town, Sadar, or Madan Mahal can serve salaried factory/court staff with low setup overhead.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Mahakoshal regional reach makes Jabalpur a strategic anchor for nearby eastern MP towns.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "indore",
       "bhopal",
       "gwalior",
       "ujjain"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "gwalior",
@@ -468,20 +888,40 @@
     "state_slug": "madhya-pradesh",
     "region_group": "madhya-pradesh",
     "customer_city_page_url": "/electric-cycle-in-gwalior",
-    "population_tier": null,
+    "population_tier": "tier-2",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "retailer",
+    "local_demand_signals": [
+      {
+        "text": "Morar–City Centre (8 km) and Thatipur–Phoolbagh (5 km) corridors plus Jiwaji University & IIITM student commuters sustain strong daily demand.",
+        "source": "Eparv Curated City Registry (src/cities/madhya-pradesh.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Lashkar and Jayendraganj retail traders rely on narrow-lane mobility where cycles outperform two-wheelers on parking.",
+        "source": "Eparv Curated City Registry (src/cities/madhya-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Showrooms or cycle-store partnerships in Lashkar, Thatipur, or Morar capture student, office, and family second-vehicle buyers.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Elevated climbs around the fort road and Hazira reinforce demand for front-suspension and high-torque models (Visalka).",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "indore",
       "bhopal",
       "jabalpur",
       "ujjain"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   },
   {
     "slug": "ujjain",
@@ -490,19 +930,39 @@
     "state_slug": "madhya-pradesh",
     "region_group": "madhya-pradesh",
     "customer_city_page_url": "/electric-cycle-in-ujjain",
-    "population_tier": null,
+    "population_tier": "tier-2",
     "territory_status": "available",
     "existing_dealer_id": null,
-    "recommended_tier": null,
-    "local_demand_signals": [],
-    "local_market_notes": [],
+    "recommended_tier": "retailer",
+    "local_demand_signals": [
+      {
+        "text": "Compact 3–5 km city core linking Freeganj, Nanakheda, Dewasgate, and Vikram University makes e-cycles practical year-round.",
+        "source": "Eparv Curated City Registry (src/cities/madhya-pradesh.ts)",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Mahakal Lok temple-zone pedestrian/crowd restrictions reward traders and local residents using quiet, parking-free electric cycles.",
+        "source": "Eparv Curated City Registry (src/cities/madhya-pradesh.ts)",
+        "date": "2026-12-04"
+      }
+    ],
+    "local_market_notes": [
+      {
+        "text": "Freeganj, Nanakheda, and Agar/Indore Road retail hubs are ideal for Authorized Retailer store-in-store launches.",
+        "source": "Eparv Partnerships Territory Assessment"
+      },
+      {
+        "text": "Mandi and temple-zone shops favor carrier-equipped models (Savitri) for quick stock movement during peak pilgrim seasons.",
+        "source": "Eparv Partnerships Territory Assessment"
+      }
+    ],
     "nearby_cities": [
       "indore",
       "bhopal",
       "jabalpur",
       "gwalior"
     ],
-    "indexable": false,
-    "last_reviewed": null
+    "indexable": true,
+    "last_reviewed": "2026-12-04"
   }
 ]

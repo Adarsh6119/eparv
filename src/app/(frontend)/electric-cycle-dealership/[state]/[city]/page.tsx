@@ -9,7 +9,7 @@ import {
   getDealershipCity,
   isDealershipCityIndexable,
 } from '@/data/dealershipCities'
-import { getCityDealershipSeo } from '@/data/dealershipConfig'
+import { getCityDealershipSeo, getCityTierFitReason } from '@/data/dealershipConfig'
 import { getServerSideURL } from '@/utilities/getURL'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 
@@ -73,5 +73,12 @@ export default async function DealershipCityPage({ params: paramsPromise }: Args
     notFound()
   }
 
-  return <DealershipCityView cityData={cityData} />
+  const tierFitReason = getCityTierFitReason({
+    city: cityData.city,
+    state: cityData.state,
+    populationTier: cityData.population_tier,
+    recommendedTier: cityData.recommended_tier,
+  })
+
+  return <DealershipCityView cityData={cityData} tierFitReason={tierFitReason} />
 }

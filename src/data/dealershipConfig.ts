@@ -240,6 +240,199 @@ export function getDealershipGeneralFaqs(): DealershipFaqItem[] {
       question: 'What is the expected break-even timeline and launch schedule?',
       answer: `${roiAnswer} Onboarding timelines are finalized once your business profile and city availability are reviewed.`,
     },
+    {
+      question: 'How do spare parts and servicing work for dealers in regional cities?',
+      answer:
+        'Eparv cycles use standard bicycle mechanical hardware (brakes, tyres, tubes, chains) that any local cycle technician can service immediately, while electric components (250W BLDC motor, controller, lithium battery, and frame) are backed by manufacturer warranty and genuine spares dispatch.',
+    },
+    {
+      question: 'Do Eparv dealers get support for buyer EMI and B2B bulk orders?',
+      answer:
+        'Yes. Customers have access to eligible card and partner financing options at checkout, and authorized experience centers and master distributors can also work with our partnerships desk on local institutional, campus, and delivery-fleet enquiries.',
+    },
+    {
+      question: 'How are online website enquiries and orders handled in a dealer territory?',
+      answer:
+        'Riders submitting city enquiries or test-ride requests on eparvmotors.com are matched against active showroom territories. Exact online-order fulfillment and lead-routing rules are documented in your partner commercial agreement during onboarding.',
+    },
+  ]
+}
+
+export interface TierComparisonRow {
+  metric: string
+  retailer: string
+  experienceCenter: string
+  masterDistributor: string
+}
+
+export const TIER_COMPARISON_ROWS: TierComparisonRow[] = [
+  {
+    metric: 'Initial Capital',
+    retailer: '₹1.5 L – ₹3 Lakh',
+    experienceCenter: '₹5 L – ₹10 Lakh',
+    masterDistributor: '₹15 Lakh+',
+  },
+  {
+    metric: 'Minimum Floor Space',
+    retailer: '150 – 200 sq.ft. (Store-in-Store)',
+    experienceCenter: '350 – 600 sq.ft. (Dedicated Showroom)',
+    masterDistributor: '800+ sq.ft. (Showroom + Storage)',
+  },
+  {
+    metric: 'Opening Stock & Demo',
+    retailer: '4 – 6 Display Cycles',
+    experienceCenter: '10 – 15 Cycles + Demo Fleet',
+    masterDistributor: '25+ Cycles + Spare Parts Depot',
+  },
+  {
+    metric: 'Ideal Partner Profile',
+    retailer: 'Cycle, auto, or electronics shop owners',
+    experienceCenter: 'Dedicated EV showroom entrepreneurs',
+    masterDistributor: 'Regional distributors & fleet suppliers',
+  },
+  {
+    metric: 'Territory Scope',
+    retailer: 'Local retail catchment / pin-code',
+    experienceCenter: 'Protected city zone / cluster',
+    masterDistributor: 'District-wide master territory',
+  },
+  {
+    metric: 'Branding & Display Kit',
+    retailer: 'Floor display & wall branding kit',
+    experienceCenter: '3D LED storefront signage & podiums',
+    masterDistributor: 'Flagship branding + regional kits',
+  },
+  {
+    metric: 'Website Leads & Directory',
+    retailer: 'Authorized dealer directory listing',
+    experienceCenter: 'Priority showroom listing & local leads',
+    masterDistributor: 'District lead routing + fleet referrals',
+  },
+  {
+    metric: 'B2B & Sub-Dealer Rights',
+    retailer: 'Retail customer sales',
+    experienceCenter: 'Local B2B & campus orders',
+    masterDistributor: 'Sub-dealer onboarding + B2B fleets',
+  },
+]
+
+export interface DealerLaunchPillar {
+  title: string
+  subtitle: string
+  items: string[]
+}
+
+export const DEALER_LAUNCH_PILLARS: DealerLaunchPillar[] = [
+  {
+    title: 'Showroom Branding & Display Assets',
+    subtitle: 'Turnkey physical merchandising',
+    items: [
+      'Illuminated exterior fascia designs and branded wall backdrops',
+      'Model display stands, spec placards, and comparison sheets',
+      'Test-ride handover checklists and buyer walkthrough guides',
+    ],
+  },
+  {
+    title: 'Technical Training & Spares Architecture',
+    subtitle: 'Low-friction service operations',
+    items: [
+      'Standard bicycle mechanical parts keep routine repairs local and fast',
+      'Warranty-backed coverage on frames (60m), motors (24m), and batteries (12m)',
+      'Technician orientation manuals and fast-moving electrical spares kits',
+    ],
+  },
+  {
+    title: 'Digital Demand & Local Directory SEO',
+    subtitle: 'Built-in local buyer discovery',
+    items: [
+      'Dedicated showroom page on eparvmotors.com/dealers with phone & WhatsApp CTA',
+      'Cross-links from city and state electric cycle landing pages',
+      'Direct capture of local test-ride and quote requests in your catchment',
+    ],
+  },
+  {
+    title: 'Multiple Revenue Streams & B2B Fleet Channel',
+    subtitle: 'Beyond single-cycle margins',
+    items: [
+      '5-model lineup spanning ₹18,999 to ₹24,999 across commuter, MTB, and utility segments',
+      'Repeat revenue from helmets, locks, rear carriers, batteries, and periodic servicing',
+      'Commercial B2B opportunities for delivery riders, campuses, factories, and townships',
+    ],
+  },
+]
+
+export const DEALER_APPLICATION_CHECKLIST: Array<{ label: string; detail: string }> = [
+  {
+    label: 'Retail Space & Frontage',
+    detail: '150–200 sq.ft. (Retailer), 350–600 sq.ft. (Experience Center), or 800+ sq.ft. (Distributor)',
+  },
+  {
+    label: 'Exact City & Pin-Code',
+    detail: 'Target market area and main road / market landmark for territory feasibility review',
+  },
+  {
+    label: 'Business Registration / GST / PAN',
+    detail: 'Existing proprietorship, partnership, or company registration details for commercial billing',
+  },
+  {
+    label: 'Preferred Partnership Tier',
+    detail: 'Capital range alignment from ₹1.5 Lakh (Retailer) up to ₹15 Lakh+ (Master Distributor)',
+  },
+  {
+    label: 'Service & Demo Readiness',
+    detail: 'Basic space to store demo bikes, charge removable 36V batteries, and host customer test rides',
+  },
+]
+
+export function getCityTierFitReason(params: {
+  city: string
+  state: string
+  populationTier: string | null
+  recommendedTier: DealershipTierId | null
+}): string | null {
+  const { city, state, populationTier, recommendedTier } = params
+  if (!recommendedTier) return null
+
+  if (recommendedTier === 'master-distributor') {
+    return `${city} acts as a regional commercial hub in ${state}, making a District Master Distributorship suited for supplying sub-dealers, corporate fleets, and multi-pin-code retail demand.`
+  }
+
+  if (recommendedTier === 'experience-center') {
+    const tierNote = populationTier === 'metro' ? 'metro commuter density' : 'strong urban catchment'
+    return `${city}'s ${tierNote} and diverse buyer mix (daily commuters, students, and local traders) favor an Exclusive Experience Center carrying all 5 Eparv models with a dedicated test-ride demo fleet.`
+  }
+
+  return `${city}'s compact daily commute corridors and active local cycle/two-wheeler market make the Authorized Retailer store-in-store model a fast, capital-efficient way to launch Eparv sales from ₹1.5 Lakh.`
+}
+
+export interface CityBuyerSegment {
+  segment: string
+  recommendedModels: string
+  demandDriver: string
+}
+
+export function getCityBuyerSegments(city: string, state: string): CityBuyerSegment[] {
+  return [
+    {
+      segment: 'Daily Office & Market Commuters',
+      recommendedModels: 'Eparv Panther (₹19,999) · Eparv Satya (₹21,000)',
+      demandDriver: `Short 4–12 km daily trips across ${city} where 250W pedal assist replaces petrol two-wheeler costs without RTO registration or driving license requirements.`,
+    },
+    {
+      segment: 'Students & Coaching / Campus Riders',
+      recommendedModels: 'Eparv Panther (₹19,999) · Eparv Visalka (₹24,999)',
+      demandDriver: `College, hostel, and coaching commutes across ${city}, ${state} benefit from removable 36V indoor-chargeable batteries and zero licensing barriers.`,
+    },
+    {
+      segment: 'Shopkeepers, Traders & Delivery Riders',
+      recommendedModels: 'Eparv Savitri (₹18,999) · Eparv Lahari (₹21,999)',
+      demandDriver: `Extended 110 km PAS range and heavy-duty rear carrier support (140 kg payload on Savitri) for parcel drops, mandi runs, and gig delivery shifts.`,
+    },
+    {
+      segment: 'Families, Senior Citizens & Fitness Riders',
+      recommendedModels: 'Eparv Savitri (₹18,999) · Eparv Visalka (₹24,999)',
+      demandDriver: `Upright roadster comfort for neighborhood errands and front-suspension trail capability for broken roads, speed bumps, and weekend rides.`,
+    },
   ]
 }
 

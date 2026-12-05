@@ -6,7 +6,7 @@ import { getServerSideURL } from '@/utilities/getURL'
 
 export async function GET() {
   const SITE_URL = getServerSideURL()
-  const lastmod = '2026-12-01T00:00:00.000Z'
+  const lastmod = '2026-12-04T00:00:00.000Z'
 
   const entries: {
     loc: string

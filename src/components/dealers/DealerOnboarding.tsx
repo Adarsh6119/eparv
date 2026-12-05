@@ -9,9 +9,6 @@ import {
   MessageCircle,
   PhoneCall,
   Rocket,
-  ShieldCheck,
-  Sparkles,
-  Store,
   Users,
 } from 'lucide-react'
 
@@ -80,6 +77,26 @@ const FAQS = [
     answer:
       'Based on average dealer metrics across tier 1, 2, and 3 markets selling 8 to 18 units per month, most Eparv franchise partners recover their initial setup and stock investment within 4 to 6 months of operation.',
   },
+  {
+    question: 'Do Eparv showrooms receive support for buyer EMI and financing?',
+    answer:
+      'Yes. Eparv supports eligible credit-card and partner financing options so retail buyers can convert cash purchases into monthly instalments, helping your showroom close ₹18,999–₹24,999 sales faster.',
+  },
+  {
+    question: 'Can dealers also fulfill local B2B, campus, and delivery-fleet orders?',
+    answer:
+      'Yes. Experience Centers and District Master Distributors can bid for local institutional orders—such as food/grocery delivery riders, college campuses, industrial plants, resorts, and gated townships—with commercial support from our partnerships desk.',
+  },
+  {
+    question: 'How does stock replenishment and spare-parts dispatch work after launch?',
+    answer:
+      'Once onboarded, partners place reorders directly through our dealer supply desk. Mechanical wear parts (brakes, tyres, tubes, chains) follow standard bicycle sizing available locally, while genuine motors, controllers, and 36V lithium battery packs are dispatched from Eparv inventory.',
+  },
+  {
+    question: 'How are online website orders or enquiries inside my city coordinated?',
+    answer:
+      'Customer enquiries and test-ride requests from your assigned pin-code on eparvmotors.com are routed to your showroom contact. Exact territory coordination and online-to-offline fulfillment rules are specified in your partner agreement.',
+  },
 ]
 
 export const DealerOnboarding: React.FC = () => {
@@ -122,7 +139,7 @@ export const DealerOnboarding: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {ONBOARDING_STEPS.map((s, idx) => (
+            {ONBOARDING_STEPS.map((s) => (
               <div
                 key={s.step}
                 className="relative flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-sm hover:shadow-md transition-all group"

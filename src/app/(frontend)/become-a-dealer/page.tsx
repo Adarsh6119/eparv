@@ -1,14 +1,23 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import React from 'react'
+import { MapPin } from 'lucide-react'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { JsonLd } from '@/components/JsonLd'
-import { DealerHero } from '@/components/dealers/DealerHero'
-import { DealerBenefits } from '@/components/dealers/DealerBenefits'
-import { DealerTiers } from '@/components/dealers/DealerTiers'
-import { DealerOnboarding } from '@/components/dealers/DealerOnboarding'
 import { DealerApplicationSection } from '@/components/dealers/DealerApplicationSection'
+import { DealerBenefits } from '@/components/dealers/DealerBenefits'
+import { DealerHero } from '@/components/dealers/DealerHero'
+import { DealerOnboarding } from '@/components/dealers/DealerOnboarding'
+import { DealerProductLineup } from '@/components/dealers/DealerProductLineup'
+import {
+  DealerEligibilityAndCredentials,
+  DealerLaunchEcosystem,
+  DealerTerritoryCoordinationNote,
+  DealerTierComparison,
+} from '@/components/dealers/DealerSupportAndMatrix'
+import { DealerTiers } from '@/components/dealers/DealerTiers'
+import { getVerifiedDealersByCity } from '@/data/dealers'
 import { getDealershipCitiesByState } from '@/data/dealershipCities'
 import { DEALERSHIP_STATES } from '@/data/dealershipConfig'
 import { getServerSideURL } from '@/utilities/getURL'
@@ -53,31 +62,40 @@ export default function BecomeADealerPage() {
       {/* Dealership Investment Tiers */}
       <DealerTiers />
 
-      {/* TODO: Channel conflict policy pending confirmation — online-order-in-dealer-territory rule */}
-      <section className="container max-w-4xl py-4" aria-label="Channel policy note">
-        <div className="rounded-xl border border-dashed border-amber-500/40 bg-amber-500/5 px-5 py-3 text-xs text-muted-foreground">
-          <strong className="text-foreground">TODO (Channel Conflict Policy):</strong> Final policy
-          wording for online customer orders placed inside an authorized dealer&apos;s protected
-          territory is pending confirmation.
-        </div>
-      </section>
+      {/* Side-by-Side Comparison Matrix */}
+      <DealerTierComparison />
+
+      {/* Territory & Online Enquiry Coordination */}
+      <DealerTerritoryCoordinationNote />
+
+      {/* 5-Model Product Lineup Dealers Will Sell */}
+      <DealerProductLineup />
+
+      {/* Partner Launch Kit, Serviceability, Lead Routing & B2B Ecosystem */}
+      <DealerLaunchEcosystem />
 
       {/* 4-Step Launch Timeline, Server-Rendered FAQs + FAQPage JSON-LD, Expansion Desk */}
       <DealerOnboarding />
 
-      {/* Dealership by State Internal Links */}
-      <section className="container max-w-5xl py-10 space-y-5">
+      {/* Pre-Application Checklist & Company Credentials */}
+      <DealerEligibilityAndCredentials />
+
+      {/* Dealership by State & City Internal Links */}
+      <section className="container max-w-6xl py-12 space-y-8 border-t border-border/50">
         <div className="space-y-1">
-          <h2 className="text-2xl font-bold text-foreground">Dealership by State</h2>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
+            Dealership Territories by State &amp; City
+          </h2>
           <p className="text-xs sm:text-sm text-muted-foreground">
             Explore state-wise territory availability and priority launch cities across India.
           </p>
         </div>
+
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {DEALERSHIP_STATES.map((st) => {
-            const count = getDealershipCitiesByState(st.stateSlug, {
+            const stateCities = getDealershipCitiesByState(st.stateSlug, {
               includeNonIndexable: true,
-            }).length
+            })
             return (
               <Link
                 key={st.stateSlug}
@@ -87,7 +105,8 @@ export default function BecomeADealerPage() {
                 <div>
                   <h3 className="font-bold text-base text-foreground">{st.state}</h3>
                   <p className="text-xs text-muted-foreground mt-1">
-                    {count} priority launch {count === 1 ? 'city' : 'cities'}
+                    {stateCities.length} priority launch{' '}
+                    {stateCities.length === 1 ? 'city' : 'cities'}
                   </p>
                 </div>
                 <span className="text-xs font-semibold text-primary">
@@ -96,6 +115,57 @@ export default function BecomeADealerPage() {
               </Link>
             )
           })}
+        </div>
+
+        <div className="rounded-2xl border border-border bg-muted/20 p-6 space-y-5">
+          <div>
+            <h3 className="text-lg font-bold text-foreground">
+              Priority City Dealership Pages
+            </h3>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              Select a city to view territory status, local market demand signals, recommended
+              investment tier, and city-specific onboarding details.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {DEALERSHIP_STATES.map((st) => {
+              const stateCities = getDealershipCitiesByState(st.stateSlug, {
+                includeNonIndexable: true,
+              })
+              if (stateCities.length === 0) return null
+              return (
+                <div key={st.stateSlug} className="space-y-2.5">
+                  <Link
+                    href={`/electric-cycle-dealership/${st.stateSlug}`}
+                    className="text-xs font-bold uppercase tracking-wider text-primary hover:underline inline-block"
+                  >
+                    {st.state}
+                  </Link>
+                  <div className="flex flex-wrap gap-2">
+                    {stateCities.map((city) => {
+                      const listedCount = getVerifiedDealersByCity(city.slug).length
+                      return (
+                        <Link
+                          key={city.slug}
+                          href={`/electric-cycle-dealership/${city.state_slug}/${city.slug}`}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:border-primary/50 hover:text-primary transition-colors"
+                        >
+                          <MapPin className="size-3 text-primary shrink-0" />
+                          <span>{city.city}</span>
+                          {listedCount > 0 && (
+                            <span className="rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                              {listedCount} active
+                            </span>
+                          )}
+                        </Link>
+                      )
+                    })}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         </div>
       </section>
 

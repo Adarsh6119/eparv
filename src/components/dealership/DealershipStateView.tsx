@@ -7,9 +7,12 @@ import {
   MapPin,
   MessageCircle,
   PhoneCall,
+  Store,
 } from 'lucide-react'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { DealerProductLineup } from '@/components/dealers/DealerProductLineup'
+import { DealerLaunchEcosystem } from '@/components/dealers/DealerSupportAndMatrix'
 import { JsonLd } from '@/components/JsonLd'
 import { LeadForm } from '@/components/LeadForm'
 import { COMPANY_DETAILS } from '@/data/company'
@@ -142,6 +145,27 @@ export const DealershipStateView: React.FC<DealershipStateViewProps> = ({
               <span>{COMPANY_DETAILS.contact.phoneFormatted}</span>
             </a>
           </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div className="rounded-xl border border-border bg-card p-3.5">
+              <span className="text-[11px] text-muted-foreground block">Priority Cities</span>
+              <strong className="text-lg font-extrabold text-foreground">{cities.length}</strong>
+            </div>
+            <div className="rounded-xl border border-border bg-card p-3.5">
+              <span className="text-[11px] text-muted-foreground block">Open Territories</span>
+              <strong className="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">
+                {cities.filter((c) => c.territory_status === 'available').length}
+              </strong>
+            </div>
+            <div className="rounded-xl border border-border bg-card p-3.5">
+              <span className="text-[11px] text-muted-foreground block">Active Showrooms</span>
+              <strong className="text-lg font-extrabold text-foreground">{stateDealers.length}</strong>
+            </div>
+            <div className="rounded-xl border border-border bg-card p-3.5">
+              <span className="text-[11px] text-muted-foreground block">Starting Capital</span>
+              <strong className="text-lg font-extrabold text-primary">₹1.5 Lakh</strong>
+            </div>
+          </div>
         </header>
 
         {/* Territory Availability Table */}
@@ -160,8 +184,10 @@ export const DealershipStateView: React.FC<DealershipStateViewProps> = ({
               <thead>
                 <tr className="border-b border-border bg-muted/50">
                   <th className="py-3 px-4 font-bold">City</th>
+                  <th className="py-3 px-4 font-bold">Market Tier</th>
                   <th className="py-3 px-4 font-bold">Status</th>
                   <th className="py-3 px-4 font-bold">Recommended Tier</th>
+                  <th className="py-3 px-4 font-bold text-right">Details</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -184,11 +210,22 @@ export const DealershipStateView: React.FC<DealershipStateViewProps> = ({
                           )}
                         </Link>
                       </td>
+                      <td className="py-3 px-4 uppercase text-[11px] font-semibold text-muted-foreground">
+                        {c.population_tier ?? 'Priority'}
+                      </td>
                       <td className="py-3 px-4 capitalize text-muted-foreground">
                         {c.territory_status ?? 'Contact us'}
                       </td>
                       <td className="py-3 px-4 text-muted-foreground">
                         {tierInfo ? tierInfo.name : 'To be confirmed'}
+                      </td>
+                      <td className="py-3 px-4 text-right">
+                        <Link
+                          href={`/electric-cycle-dealership/${stateMeta.stateSlug}/${c.slug}`}
+                          className="text-xs font-semibold text-primary hover:underline"
+                        >
+                          View city →
+                        </Link>
                       </td>
                     </tr>
                   )
@@ -197,6 +234,36 @@ export const DealershipStateView: React.FC<DealershipStateViewProps> = ({
             </table>
           </div>
         </section>
+
+        {stateDealers.length > 0 && (
+          <section className="rounded-2xl border border-border bg-card p-6 space-y-4">
+            <div className="flex items-center gap-2 text-sm font-bold text-primary">
+              <Store className="size-4" />
+              <span>Active Authorized Showrooms in {stateMeta.state}</span>
+            </div>
+            <div className="grid sm:grid-cols-3 gap-3">
+              {stateDealers.map((dealer) => (
+                <Link
+                  key={dealer.id}
+                  href={`/dealers/${dealer.slug}`}
+                  className="rounded-xl border border-border bg-muted/20 p-4 hover:border-primary/50 transition-colors space-y-1"
+                >
+                  <h3 className="font-bold text-sm text-foreground">{dealer.businessName}</h3>
+                  <p className="text-xs text-muted-foreground">{dealer.city}</p>
+                  <span className="text-xs font-semibold text-primary block pt-1">
+                    {dealer.phone}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 5-Model Product Lineup */}
+        <DealerProductLineup locationLabel={stateMeta.state} compact />
+
+        {/* Partner Launch Kit & Support */}
+        <DealerLaunchEcosystem compact />
 
         {/* 3 Dealership Tiers */}
         <section className="space-y-6">
