@@ -28,3 +28,9 @@ node_modules/
 *.tsbuildinfo
 .opencode/
 
+# Gravitas ephemeral session & recovery artifacts
+.gravitas/sessions/
+.gravitas/proof.json
+SESSION_FAILURES.md
+GRAVITAS_TASK_STATUS.md
+
