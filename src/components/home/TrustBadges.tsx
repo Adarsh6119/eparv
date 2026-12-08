@@ -1,111 +1,100 @@
 'use client'
 
 import React from 'react'
-import {
-  BatteryCharging,
-  FileCheck2,
-  Gauge,
-  ShieldCheck,
-  Truck,
-  Umbrella,
-  Wrench,
-} from 'lucide-react'
+import { FileCheck2, ShieldCheck, Truck, Umbrella, Wrench } from 'lucide-react'
 
 import { isClaimVerified } from '@/data/claims'
+import { cn } from '@/utilities/ui'
 
 const STATS = [
-  { value: '250W', label: 'BLDC Hub Motor', sub: 'Instant Pickup' },
-  { value: '55–110 km', label: 'PAS Range Options', sub: 'Single Charge' },
-  { value: '2–4 Hrs', label: 'Home Quick Charge', sub: 'Standard 5A Socket' },
-  { value: '110–140 kg', label: 'Payload Capacity', sub: 'Reinforced Frame' },
+  { value: '250W', label: 'BLDC hub motor', sub: 'Instant pickup' },
+  { value: '55–110 km', label: 'Range options', sub: 'On a single charge' },
+  { value: '2–4 hrs', label: 'Home charging', sub: 'Standard 5A socket' },
+  { value: '110–140 kg', label: 'Payload capacity', sub: 'Reinforced frame' },
 ]
 
-export const TrustBadges: React.FC = () => {
+export interface TrustBadgesProps {
+  /** Pull the stats card up over the bottom of the preceding hero. Only use directly below a hero. */
+  overlap?: boolean
+}
+
+export const TrustBadges: React.FC<TrustBadgesProps> = ({ overlap = false }) => {
   const verifiedLicense = isClaimVerified('noLicenseRto')
-  const verifiedDealers = isClaimVerified('dealers150plus')
   const verifiedFrame = isClaimVerified('frame5yr')
   const verifiedIp65 = isClaimVerified('ip65')
 
   const trustItems = [
     {
       icon: ShieldCheck,
-      title: verifiedFrame ? '5-Year Frame Warranty' : 'Factory Direct Warranty',
+      title: verifiedFrame ? '5-year frame warranty' : 'Factory-direct warranty',
       description: verifiedFrame
-        ? 'Aircraft-grade tensile steel & alloy durability guarantee'
-        : 'Comprehensive manufacturer warranty on frame, motor & battery',
+        ? 'Tensile steel & alloy durability guarantee'
+        : 'Covers frame, motor and battery',
     },
     {
       icon: FileCheck2,
-      title: verifiedLicense ? 'No License or RTO Needed' : 'CMVR Low-Speed Architecture',
+      title: verifiedLicense ? 'No licence or RTO needed' : 'CMVR low-speed design',
       description: verifiedLicense
-        ? '100% compliant with 25 km/h electric cycle regulations'
-        : 'Engineered strictly within 250W motor and 25 km/h parameters',
+        ? 'Compliant with 25 km/h e-cycle rules'
+        : 'Built within 250W and 25 km/h limits',
     },
     {
       icon: Umbrella,
-      title: verifiedIp65 ? 'IP65 Water & Dust Resistant' : 'Weather-Sealed Electronics',
+      title: verifiedIp65 ? 'IP65 water & dust resistant' : 'Weather-sealed electronics',
       description: verifiedIp65
-        ? 'Certified IP65 protection for heavy Indian monsoons'
-        : 'Water-sealed wiring harnesses & isolated hub motor casing',
+        ? 'Certified for heavy monsoon riding'
+        : 'Sealed wiring and hub-motor casing',
     },
     {
       icon: Truck,
-      title: '95% Pre-Assembled Delivery',
-      description: 'Factory boxed with toolkit included for quick 10-minute setup',
+      title: '95% pre-assembled',
+      description: 'Ready to ride in about 10 minutes',
     },
     {
       icon: Wrench,
-      title: 'Authorized Dealer Network',
-      description: 'Verified showroom partners & direct factory spare parts dispatch',
+      title: 'Authorised dealer network',
+      description: 'Showroom partners & genuine spares',
     },
   ]
 
   return (
-    <div className="relative z-20 -mt-10 sm:-mt-14 mb-16 container">
-      {/* 4 Stats Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-2 sm:p-3 rounded-2xl sm:rounded-3xl border border-border bg-card/90 shadow-2xl backdrop-blur-xl mb-6">
-        {STATS.map((stat) => (
+    <section
+      aria-label="Eparv at a glance"
+      className={cn('container relative z-20 mb-6', overlap ? '-mt-12 sm:-mt-16' : 'mt-16')}
+    >
+      <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-background shadow-[0_30px_60px_-35px_rgba(10,35,55,0.35)] md:grid-cols-4">
+        {STATS.map((stat, i) => (
           <div
             key={stat.label}
-            className="flex flex-col items-center justify-center p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-muted/40 text-center transition-all duration-200 hover:bg-primary/5 hover:scale-[1.02]"
+            className={cn(
+              'flex flex-col px-5 py-6 sm:px-7 sm:py-7',
+              i % 2 === 1 && 'border-l border-border',
+              i >= 2 && 'border-t border-border md:border-t-0',
+              i === 2 && 'md:border-l',
+            )}
           >
-            <span className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-primary tracking-tight">
+            <dt className="order-2 mt-1 text-sm font-medium text-foreground">{stat.label}</dt>
+            <dd className="order-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               {stat.value}
-            </span>
-            <span className="text-xs sm:text-sm font-semibold text-foreground mt-1">
-              {stat.label}
-            </span>
-            <span className="text-[11px] text-muted-foreground mt-0.5">
-              {stat.sub}
-            </span>
+            </dd>
+            <dd className="order-3 mt-0.5 text-xs text-muted-foreground">{stat.sub}</dd>
           </div>
         ))}
-      </div>
+      </dl>
 
-      {/* Trust Guarantee Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-        {trustItems.map((item) => {
-          const Icon = item.icon
-          return (
-            <div
-              key={item.title}
-              className="flex items-start gap-3 p-4 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-md transition-all duration-200 hover:border-primary/40 hover:bg-card"
-            >
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <Icon className="size-4 text-energy" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-xs sm:text-sm font-bold text-foreground truncate">
-                  {item.title}
-                </h3>
-                <p className="text-[11px] text-muted-foreground line-clamp-2 mt-0.5 leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
+      <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
+        {trustItems.map(({ icon: Icon, title, description }) => (
+          <li key={title} className="flex items-start gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <Icon className="size-[18px]" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-foreground">{title}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{description}</p>
             </div>
-          )
-        })}
-      </div>
-    </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

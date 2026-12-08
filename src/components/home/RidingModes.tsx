@@ -1,17 +1,12 @@
 'use client'
 
-import React, { useState } from 'react'
-import {
-  Activity,
-  ArrowRight,
-  BatteryCharging,
-  Bike,
-  CheckCircle2,
-  Gauge,
-  HeartPulse,
-  Sparkles,
-  Zap,
-} from 'lucide-react'
+import React, { useId, useState } from 'react'
+import { BatteryCharging, Check, Gauge, Route } from 'lucide-react'
+
+import { isClaimVerified } from '@/data/claims'
+import { cn } from '@/utilities/ui'
+
+import { SectionHeader } from './SectionHeader'
 
 interface ModeInfo {
   id: string
@@ -24,7 +19,6 @@ interface ModeInfo {
   topSpeed: string
   maxRange: string
   batteryDrain: string
-  accentColor: string
   bestFor: string
   features: string[]
 }
@@ -32,223 +26,219 @@ interface ModeInfo {
 const MODES: ModeInfo[] = [
   {
     id: 'throttle',
-    title: 'Pure Throttle Mode',
-    shortName: 'Twist & Go',
-    subtitle: '100% Electric — Zero Pedaling Required',
+    title: 'Throttle mode',
+    shortName: 'Twist & go',
+    subtitle: '100% electric — no pedalling needed',
     description:
-      'Turn the right-hand twist throttle and zoom ahead just like a scooter. Smooth 250W instant acceleration carries you forward without breaking a single drop of sweat.',
-    effortLevel: '0% Effort (Effortless)',
+      'Turn the twist throttle and ride off like a scooter. Smooth 250W acceleration carries you forward without breaking a sweat.',
+    effortLevel: 'Effortless',
     effortPercent: 0,
     topSpeed: '25 km/h',
     maxRange: 'Up to 50 km',
     batteryDrain: 'Standard',
-    accentColor: '#13a5de',
-    bestFor: 'Daily traffic, office commutes in formal clothes, signal green lights',
+    bestFor: 'Daily traffic, office commutes in formal clothes',
     features: [
       'Instant hub torque from standstill',
-      'Smooth twist throttle with safety cut-off',
-      'No license or registration required by law',
+      'Twist throttle with safety cut-off',
+      isClaimVerified('noLicenseRto')
+        ? 'No licence or registration required by law'
+        : 'Built within CMVR 250W / 25 km/h limits',
     ],
   },
   {
     id: 'pas',
-    title: '5-Level Intelligent Pedal Assist',
-    shortName: 'Smart Assist (PAS)',
-    subtitle: 'Multiplies Your Leg Power by up to 300%',
+    title: '5-level pedal assist',
+    shortName: 'Pedal assist',
+    subtitle: 'Multiplies your leg power by up to 3×',
     description:
-      'High-precision cadence sensors detect when you turn the pedals and seamlessly deliver electric boost. Choose between 5 levels of assist to flatten every steep flyover and bridge.',
-    effortLevel: '25% Effort (Super Light)',
+      'Cadence sensors detect when you pedal and add electric boost seamlessly. Choose from five assist levels to flatten every flyover and bridge.',
+    effortLevel: 'Very light',
     effortPercent: 25,
     topSpeed: '25 km/h',
     maxRange: 'Up to 110 km',
-    batteryDrain: 'Ultra Efficient',
-    accentColor: '#10b981',
-    bestFor: 'Long distance touring, steep flyovers, headwind rides',
+    batteryDrain: 'Most efficient',
+    bestFor: 'Long distances, steep flyovers, headwinds',
     features: [
-      '5 adjustable assist intensity modes',
-      'Maximizes battery range up to 110 km',
-      'Smooth motor power ramp-up without jerking',
+      '5 adjustable assist levels',
+      'Stretches battery range up to 110 km',
+      'Smooth power ramp-up without jerks',
     ],
   },
   {
     id: 'manual',
-    title: 'Pure Fitness Pedal Mode',
-    shortName: 'Manual Cycle',
-    subtitle: 'Classic Bicycle Ride for Fitness & Cardio',
+    title: 'Pedal-only mode',
+    shortName: 'Manual',
+    subtitle: 'A classic bicycle ride for fitness',
     description:
-      'Turn the assist off and pedal like a traditional geared cycle. Experience the smooth Shimano mechanical drive train when you want your daily morning exercise.',
-    effortLevel: '100% Effort (Full Workout)',
+      'Switch the assist off and pedal like a traditional geared cycle — ideal for your morning workout.',
+    effortLevel: 'Full workout',
     effortPercent: 100,
-    topSpeed: 'Rider Powered',
+    topSpeed: 'Rider powered',
     maxRange: 'Unlimited',
-    batteryDrain: '0% Battery Used',
-    accentColor: '#faa435',
-    bestFor: 'Morning cardio workouts, weekend fitness rides with friends',
+    batteryDrain: 'None',
+    bestFor: 'Morning cardio, weekend fitness rides',
     features: [
       'Zero battery consumption',
-      'Low friction sealed bottom bracket',
-      'Ride freely even if battery runs down',
+      'Low-friction sealed bottom bracket',
+      'Keep riding even with a flat battery',
     ],
   },
   {
     id: 'walk',
-    title: '6 km/h Walk Assist Mode',
-    shortName: 'Walk Assist',
-    subtitle: 'Effortless Slope & Basement Parking Rolling',
+    title: '6 km/h walk assist',
+    shortName: 'Walk assist',
+    subtitle: 'Roll up ramps and slopes without pushing',
     description:
-      'Push and hold the button — the cycle powers itself forward at a gentle walking pace of 6 km/h. Never struggle pushing a heavy cycle up a steep mall or apartment basement ramp again.',
-    effortLevel: '5% Effort (Guiding Only)',
+      'Hold the button and the cycle moves forward at a gentle 6 km/h walking pace — no more struggling up basement or mall ramps.',
+    effortLevel: 'Guiding only',
     effortPercent: 5,
     topSpeed: '6 km/h',
-    maxRange: 'As Needed',
+    maxRange: 'As needed',
     batteryDrain: 'Minimal',
-    accentColor: '#8b5cf6',
-    bestFor: 'Steep basement ramps, flyover footpaths, crowded markets',
+    bestFor: 'Basement ramps, footbridges, crowded markets',
     features: [
-      'Gentle 6 km/h walking speed assist',
-      'Prevents cycle from rolling backwards on inclines',
-      'One-touch thumb button operation',
+      'Gentle 6 km/h walking-speed assist',
+      'Stops the cycle rolling back on inclines',
+      'One-touch thumb button',
     ],
   },
 ]
 
 export const RidingModes: React.FC = () => {
-  const [activeMode, setActiveMode] = useState<ModeInfo>(MODES[0])
+  const [activeId, setActiveId] = useState(MODES[0].id)
+  const activeMode = MODES.find((m) => m.id === activeId) ?? MODES[0]
+  const baseId = useId()
+
+  const onTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+    e.preventDefault()
+    const next = (index + (e.key === 'ArrowRight' ? 1 : -1) + MODES.length) % MODES.length
+    setActiveId(MODES[next].id)
+    document.getElementById(`${baseId}-tab-${MODES[next].id}`)?.focus()
+  }
+
+  const metrics = [
+    { icon: Gauge, label: 'Assisted speed', value: activeMode.topSpeed },
+    { icon: Route, label: 'Expected range', value: activeMode.maxRange },
+    { icon: BatteryCharging, label: 'Battery use', value: activeMode.batteryDrain },
+  ]
 
   return (
-    <section className="py-20 bg-card/60 relative overflow-hidden border-y border-border">
-      <div className="container relative z-10">
-        {/* Section Heading */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-primary mb-3">
-            <Zap className="size-4 text-energy" />
-            <span>Versatile 4-in-1 Riding Technology</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
-            One Cycle.{' '}
-            <span className="bg-gradient-to-r from-primary to-energy bg-clip-text text-transparent">
-              Four Intelligent Modes.
-            </span>
-          </h2>
-          <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
-            Whether you want a sweat-free commute, an energetic morning workout, or an assisted
-            long-distance adventure — switch riding styles at the press of a button.
-          </p>
-        </div>
+    <section aria-labelledby="modes-heading" className="bg-background py-20 sm:py-24">
+      <div className="container">
+        <SectionHeader
+          id="modes-heading"
+          eyebrow="Riding modes"
+          title={
+            <>
+              One cycle. <SectionHeader.Accent>Four ways to ride.</SectionHeader.Accent>
+            </>
+          }
+          description="A sweat-free commute, a morning workout or a long assisted ride — switch styles at the press of a button."
+          className="mb-10"
+        />
 
-        {/* Tab Selection Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 max-w-3xl mx-auto">
-          {MODES.map((mode) => {
-            const isSelected = activeMode.id === mode.id
-            return (
-              <button
-                key={mode.id}
-                type="button"
-                onClick={() => setActiveMode(mode)}
-                className={`cursor-pointer px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 border ${
-                  isSelected
-                    ? 'bg-primary text-white border-primary shadow-lg shadow-primary/25 scale-105'
-                    : 'bg-card text-foreground border-border hover:border-primary/40 hover:bg-muted'
-                }`}
-              >
-                <Zap className={`size-4 ${isSelected ? 'text-energy fill-energy' : 'text-primary'}`} />
-                <span>{mode.shortName}</span>
-              </button>
-            )
-          })}
-        </div>
-
-        {/* Active Mode Spotlight Card */}
-        <div className="max-w-4xl mx-auto rounded-3xl border border-border bg-card p-6 sm:p-8 md:p-10 shadow-xl relative overflow-hidden">
-          {/* Subtle glow accent */}
+        <div className="mb-8 flex justify-center">
           <div
-            className="absolute -right-20 -top-20 w-64 h-64 rounded-full blur-[80px] opacity-20 pointer-events-none"
-            style={{ backgroundColor: activeMode.accentColor }}
-          />
+            role="tablist"
+            aria-label="Riding modes"
+            className="flex max-w-full overflow-x-auto rounded-full border border-border bg-card p-1 [scrollbar-width:none]"
+          >
+            {MODES.map((mode, i) => {
+              const selected = mode.id === activeMode.id
+              return (
+                <button
+                  key={mode.id}
+                  id={`${baseId}-tab-${mode.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls={`${baseId}-panel`}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setActiveId(mode.id)}
+                  onKeyDown={(e) => onTabKeyDown(e, i)}
+                  className={cn(
+                    'cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:px-5',
+                    selected
+                      ? 'bg-foreground text-background shadow-sm'
+                      : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {mode.shortName}
+                </button>
+              )
+            })}
+          </div>
+        </div>
 
-          <div className="grid md:grid-cols-12 gap-8 items-center">
-            {/* Mode Description & Bullets */}
-            <div className="md:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-bold text-white bg-foreground">
-                <Bike className="size-3.5 text-energy" />
-                <span>{activeMode.title}</span>
-              </div>
+        <div
+          id={`${baseId}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${baseId}-tab-${activeMode.id}`}
+          className="mx-auto grid max-w-5xl overflow-hidden rounded-3xl border border-border bg-background lg:grid-cols-5"
+        >
+          <div className="p-6 sm:p-10 lg:col-span-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+              {activeMode.title}
+            </p>
+            <h3 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              {activeMode.subtitle}
+            </h3>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{activeMode.description}</p>
 
-              <h3 className="text-xl sm:text-2xl font-black text-foreground">
-                {activeMode.subtitle}
-              </h3>
-
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {activeMode.description}
-              </p>
-
-              {/* Best for highlight */}
-              <div className="p-3.5 rounded-xl border border-border bg-muted/50 text-xs text-foreground">
-                <span className="font-bold text-primary">Best suited for: </span>
-                {activeMode.bestFor}
-              </div>
-
-              {/* Key Features checklist */}
-              <ul className="space-y-2 pt-2">
-                {activeMode.features.map((feat) => (
-                  <li key={feat} className="flex items-center gap-2 text-xs sm:text-sm text-foreground/90">
-                    <CheckCircle2 className="size-4 text-emerald-500 shrink-0" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Performance Gauges Dashboard */}
-            <div className="md:col-span-5 rounded-2xl border border-border/80 bg-muted/30 p-5 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground block">
-                Mode Performance Profile:
-              </span>
-
-              {/* Effort Meter */}
-              <div>
-                <div className="flex justify-between text-xs mb-1.5 font-semibold">
-                  <span className="flex items-center gap-1.5">
-                    <HeartPulse className="size-3.5 text-rose-500" />
-                    Rider Leg Effort:
+            <ul className="mt-6 space-y-3">
+              {activeMode.features.map((feat) => (
+                <li key={feat} className="flex items-start gap-3 text-sm text-foreground">
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <Check className="size-3" aria-hidden="true" />
                   </span>
-                  <span className="font-bold text-foreground">{activeMode.effortLevel}</span>
-                </div>
-                <div className="h-2.5 w-full bg-muted rounded-full overflow-hidden">
-                  <div
-                    className="h-full rounded-full transition-all duration-500 bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-500"
-                    style={{ width: `${Math.max(activeMode.effortPercent, 4)}%` }}
-                  />
-                </div>
-              </div>
+                  {feat}
+                </li>
+              ))}
+            </ul>
 
-              {/* Speed Metric */}
-              <div className="flex items-center justify-between p-3 rounded-xl bg-card border border-border">
-                <div className="flex items-center gap-2">
-                  <Gauge className="size-4 text-primary" />
-                  <span className="text-xs text-muted-foreground font-medium">Assisted Speed</span>
-                </div>
-                <span className="text-sm font-black text-foreground">{activeMode.topSpeed}</span>
-              </div>
+            <p className="mt-6 border-t border-border pt-5 text-sm text-muted-foreground">
+              <span className="font-medium text-foreground">Best for: </span>
+              {activeMode.bestFor}
+            </p>
+          </div>
 
-              {/* Range Metric */}
-              <div className="flex items-center justify-between p-3 rounded-xl bg-card border border-border">
-                <div className="flex items-center gap-2">
-                  <BatteryCharging className="size-4 text-emerald-500" />
-                  <span className="text-xs text-muted-foreground font-medium">Expected Range</span>
-                </div>
-                <span className="text-sm font-black text-foreground">{activeMode.maxRange}</span>
-              </div>
+          <div className="border-t border-border bg-card/60 p-6 sm:p-10 lg:col-span-2 lg:border-l lg:border-t-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              Mode profile
+            </p>
 
-              {/* Battery Efficiency */}
-              <div className="flex items-center justify-between p-3 rounded-xl bg-card border border-border">
-                <div className="flex items-center gap-2">
-                  <Zap className="size-4 text-energy" />
-                  <span className="text-xs text-muted-foreground font-medium">Battery Efficiency</span>
-                </div>
-                <span className="text-xs font-bold text-primary">{activeMode.batteryDrain}</span>
+            <div className="mt-6">
+              <div className="flex items-baseline justify-between text-sm">
+                <span className="text-muted-foreground">Rider effort</span>
+                <span className="font-semibold text-foreground">{activeMode.effortLevel}</span>
+              </div>
+              <div
+                className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted"
+                role="meter"
+                aria-label="Rider effort"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={activeMode.effortPercent}
+              >
+                <div
+                  className="h-full rounded-full bg-primary transition-[width] duration-500"
+                  style={{ width: `${Math.max(activeMode.effortPercent, 3)}%` }}
+                />
               </div>
             </div>
+
+            <dl className="mt-6 divide-y divide-border">
+              {metrics.map(({ icon: Icon, label, value }) => (
+                <div key={label} className="flex items-center justify-between gap-4 py-3.5">
+                  <dt className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Icon className="size-4 text-primary" aria-hidden="true" />
+                    {label}
+                  </dt>
+                  <dd className="text-sm font-semibold text-foreground">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </div>

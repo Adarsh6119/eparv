@@ -1,18 +1,48 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { ArrowRight, Menu, SearchIcon, X } from 'lucide-react'
 
 import type { Header as HeaderType } from '@/payload-types'
 
 import { CMSLink } from '@/components/Link'
-import Link from 'next/link'
-import { SearchIcon, Menu, X, ArrowRight } from 'lucide-react'
+import { cn } from '@/utilities/ui'
 
-export const HeaderNav: React.FC<{ data: HeaderType; scrolled?: boolean }> = ({
-  data,
-  scrolled,
-}) => {
+type NavLink = NonNullable<HeaderType['navItems']>[number]['link']
+
+/** Mirrors CMSLink's href resolution so the nav can highlight the current page. */
+const resolveHref = (link: NavLink): string | null => {
+  if (link?.type === 'reference' && typeof link.reference?.value === 'object') {
+    const { relationTo, value } = link.reference
+    if (!value?.slug) return null
+    return `${relationTo !== 'pages' ? `/${relationTo}` : ''}/${value.slug}`
+  }
+  return link?.url ?? null
+}
+
+const isActivePath = (pathname: string, href: string | null) =>
+  !!href && href !== '/' && (pathname === href || pathname.startsWith(`${href}/`))
+
+const desktopLinkClass = (active: boolean) =>
+  cn(
+    'relative whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm',
+    'after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary after:transition-transform after:duration-200 xl:after:inset-x-3',
+    active
+      ? 'text-foreground after:scale-x-100'
+      : 'text-foreground/65 after:scale-x-0 hover:text-foreground',
+  )
+
+const mobileLinkClass = (active: boolean) =>
+  cn(
+    'block w-full rounded-xl px-4 py-3 text-base font-medium transition-colors',
+    active ? 'bg-primary/10 text-primary' : 'text-foreground/80 hover:bg-muted hover:text-foreground',
+  )
+
+export const HeaderNav: React.FC<{ data: HeaderType; scrolled?: boolean }> = ({ data }) => {
   const navItems = data?.navItems || []
+  const pathname = usePathname() || '/'
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const hasAbout = navItems.some(
@@ -22,108 +52,121 @@ export const HeaderNav: React.FC<{ data: HeaderType; scrolled?: boolean }> = ({
       n.link?.label?.toLowerCase().includes('about'),
   )
 
+  // Close the mobile menu with Escape and lock page scroll while it is open.
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMobileOpen(false)
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [mobileOpen])
+
+  const closeMenu = () => setMobileOpen(false)
+
   return (
     <>
       {/* Desktop Navigation */}
-      <nav className="hidden items-center gap-1 md:flex">
-        {navItems.map(({ link }, i) => {
-          return (
-            <div key={i} className="relative">
-              <CMSLink
-                {...link}
-                appearance="link"
-                className="rounded-lg px-2.5 lg:px-3 py-2 text-xs lg:text-sm font-medium transition-colors hover:bg-primary/10 hover:text-primary whitespace-nowrap"
-              />
-            </div>
-          )
-        })}
+      <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
+        {navItems.map(({ link }, i) => (
+          <CMSLink
+            key={i}
+            {...link}
+            appearance="inline"
+            className={desktopLinkClass(isActivePath(pathname, resolveHref(link)))}
+          />
+        ))}
 
         {!hasAbout && (
-          <Link
-            href="/about"
-            className="rounded-lg px-2.5 lg:px-3 py-2 text-xs lg:text-sm font-medium transition-colors hover:bg-primary/10 hover:text-primary whitespace-nowrap"
-          >
+          <Link href="/about" className={desktopLinkClass(isActivePath(pathname, '/about'))}>
             About Us
           </Link>
         )}
 
+        <span className="mx-2 h-5 w-px bg-border" aria-hidden="true" />
+
         <Link
           href="/search"
-          className="ml-1 flex size-9 items-center justify-center rounded-lg transition-colors hover:bg-primary/10"
+          className="flex size-9 items-center justify-center rounded-lg text-foreground/65 transition-colors hover:bg-muted hover:text-foreground"
         >
           <span className="sr-only">Search</span>
-          <SearchIcon className="size-[18px] text-muted-foreground transition-colors hover:text-primary" />
+          <SearchIcon className="size-[18px]" aria-hidden="true" />
         </Link>
         <Link
           href="/electric-cycles"
-          className="ml-2 inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 lg:px-4 text-xs lg:text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md hover:-translate-y-px whitespace-nowrap"
+          className="group ml-2 inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[0_6px_18px_-8px_rgba(19,165,222,0.8)] transition-all hover:-translate-y-px hover:bg-primary/90"
         >
           Shop Now
-          <ArrowRight className="size-3.5" aria-hidden="true" />
+          <ArrowRight
+            className="size-3.5 transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </Link>
       </nav>
 
       {/* Mobile Hamburger Button */}
       <button
-        onClick={() => setMobileOpen(!mobileOpen)}
-        className="relative z-50 flex size-10 items-center justify-center rounded-lg transition-colors hover:bg-primary/10 md:hidden"
+        type="button"
+        onClick={() => setMobileOpen((open) => !open)}
+        className="relative z-50 flex size-10 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted lg:hidden"
         aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+        aria-expanded={mobileOpen}
+        aria-controls="mobile-nav"
       >
-        {mobileOpen ? (
-          <X className="size-5" />
-        ) : (
-          <Menu className="size-5" />
-        )}
+        {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
       </button>
 
       {/* Mobile Navigation Overlay */}
       {mobileOpen && (
         <>
-          {/* Backdrop */}
           <div
-            className="fixed inset-0 z-40 bg-background/60 backdrop-blur-sm md:hidden"
-            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 z-40 bg-foreground/20 backdrop-blur-sm lg:hidden"
+            onClick={closeMenu}
+            aria-hidden="true"
           />
-          {/* Panel */}
-          <div className="fixed right-0 top-0 z-40 flex h-full w-[280px] flex-col bg-card shadow-2xl md:hidden">
-            <div className="flex h-16 items-center justify-end px-4">
-              {/* Spacer for the X button in the header */}
-            </div>
-            <nav className="flex flex-col gap-1 px-4 py-4">
+          <div
+            id="mobile-nav"
+            className="fixed right-0 top-0 z-40 flex h-full w-[300px] max-w-[85vw] flex-col border-l border-border bg-background shadow-2xl lg:hidden"
+          >
+            <div className="h-16 shrink-0 md:h-18" />
+            <nav aria-label="Mobile" className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-4">
               {navItems.map(({ link }, i) => (
-                <div key={i} onClick={() => setMobileOpen(false)}>
+                // Clicks bubble up from the CMS link, so the menu closes on navigation.
+                <div key={i} onClick={closeMenu}>
                   <CMSLink
                     {...link}
-                    appearance="link"
-                    className="block w-full rounded-lg px-4 py-3 text-base font-medium transition-colors hover:bg-primary/10 hover:text-primary"
+                    appearance="inline"
+                    className={mobileLinkClass(isActivePath(pathname, resolveHref(link)))}
                   />
                 </div>
               ))}
 
               {!hasAbout && (
-                <div onClick={() => setMobileOpen(false)}>
-                  <Link
-                    href="/about"
-                    className="block w-full rounded-lg px-4 py-3 text-base font-medium transition-colors hover:bg-primary/10 hover:text-primary"
-                  >
-                    About Us
-                  </Link>
-                </div>
+                <Link
+                  href="/about"
+                  onClick={closeMenu}
+                  className={mobileLinkClass(isActivePath(pathname, '/about'))}
+                >
+                  About Us
+                </Link>
               )}
 
-              <hr className="my-2 border-border" />
+              <hr className="my-3 border-border" />
               <Link
                 href="/search"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-3 rounded-lg px-4 py-3 text-base font-medium transition-colors hover:bg-primary/10 hover:text-primary"
+                onClick={closeMenu}
+                className="flex items-center gap-3 rounded-xl px-4 py-3 text-base font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
               >
-                <SearchIcon className="size-5 text-muted-foreground" />
+                <SearchIcon className="size-5 text-muted-foreground" aria-hidden="true" />
                 Search
               </Link>
               <Link
                 href="/electric-cycles"
-                onClick={() => setMobileOpen(false)}
-                className="mt-2 flex h-11 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90"
+                onClick={closeMenu}
+                className="mt-3 flex h-12 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90"
               >
                 Shop Now
                 <ArrowRight className="size-4" aria-hidden="true" />

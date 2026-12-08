@@ -3,24 +3,12 @@ import Link from 'next/link'
 import React from 'react'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
-import {
-  ArrowRight,
-  ChevronRight,
-  Gauge,
-  MapPin,
-  Shield,
-  Sparkles,
-  Store,
-  Zap,
-} from 'lucide-react'
+import { ArrowRight, LayoutGrid, MessageCircle, Plus, Store, Zap } from 'lucide-react'
 
 import { Card } from '@/components/Card'
-import { Button } from '@/components/ui/button'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
-import { JsonLd } from '@/components/JsonLd'
-import { COMPANY_DETAILS } from '@/data/company'
 import { GUIDES } from '@/data/guides'
-import { getServerSideURL } from '@/utilities/getURL'
+import { cn } from '@/utilities/ui'
 
 import { HeroShowcase } from '@/components/home/HeroShowcase'
 import { TrustBadges } from '@/components/home/TrustBadges'
@@ -31,6 +19,7 @@ import { TechAnatomy } from '@/components/home/TechAnatomy'
 import { OwnershipJourney } from '@/components/home/OwnershipJourney'
 import { TestimonialsSection } from '@/components/home/TestimonialsSection'
 import { TestRideBanner } from '@/components/home/TestRideBanner'
+import { SectionHeader } from '@/components/home/SectionHeader'
 
 export const dynamic = 'force-dynamic'
 
@@ -69,6 +58,36 @@ const FAQS = [
     question: 'How do I become an authorized Eparv dealer or franchise partner?',
     answer:
       'Visit our Become a Dealer page and fill out your business profile, city, and planned investment scale. Our partnerships team verifies applications within 48 hours and provides showroom branding, demo units, and technician training.',
+  },
+]
+
+const NEXT_STEPS = [
+  {
+    icon: LayoutGrid,
+    title: 'Explore all models',
+    description:
+      'Compare motor power, battery capacity, range and pricing side by side to find the right cycle for your commute.',
+    links: [{ href: '/electric-cycles', label: 'Open the catalogue' }],
+    featured: false,
+  },
+  {
+    icon: Store,
+    title: 'Find a dealer near you',
+    description:
+      'Walk-in test rides, doorstep delivery, genuine accessories and servicing through our authorised dealer network.',
+    links: [{ href: '/dealers', label: 'Browse dealers' }],
+    featured: false,
+  },
+  {
+    icon: Zap,
+    title: 'Partner with Eparv',
+    description:
+      'Add a fast-growing EV brand to your showroom, or equip your delivery fleet with electric cycles.',
+    links: [
+      { href: '/become-a-dealer', label: 'Become a dealer' },
+      { href: '/bulk-orders', label: 'Bulk fleet orders' },
+    ],
+    featured: true,
   },
 ]
 
@@ -114,12 +133,12 @@ export default async function HomePage() {
   const serializableProducts = JSON.parse(JSON.stringify(filteredProducts))
 
   return (
-    <article className="pb-0 overflow-x-hidden">
+    <article className="overflow-x-clip">
       {/* 1. HERO SHOWCASE WITH MODEL SWITCHER (100% REAL CYCLE PHOTOS) */}
       <HeroShowcase cmsProducts={serializableProducts} />
 
       {/* 2. STATS & TRUST PILLARS BAR */}
-      <TrustBadges />
+      <TrustBadges overlap />
 
       {/* 3. UNIFIED ELECTRIC CYCLE LINEUP (REAL PHOTOS + FILTERS + COMPARISON TOGGLE) */}
       <CycleLineup cmsProducts={serializableProducts} />
@@ -142,182 +161,217 @@ export default async function HomePage() {
       {/* 9. SOCIAL PROOF & CUSTOMER REVIEWS */}
       <TestimonialsSection />
 
-      {/* 10. PARTNERSHIP & NEXT STEPS CTA CARDS */}
-      <section className="container grid gap-6 py-20 lg:grid-cols-3" aria-label="Next steps">
-        <div className="group relative overflow-hidden rounded-2xl border border-border bg-card p-8 transition-all duration-300 hover:border-primary/40 hover:shadow-xl hover:-translate-y-1">
-          <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/5 transition-transform duration-500 group-hover:scale-150" aria-hidden="true" />
-          <div className="relative">
-            <div className="mb-4 inline-flex rounded-xl bg-primary/10 p-3">
-              <Gauge className="size-6 text-primary" aria-hidden="true" />
-            </div>
-            <h3 className="mb-2 text-xl font-bold text-foreground">Explore All Models</h3>
-            <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
-              Compare motor power, battery capacity, range, and pricing side-by-side to find the right cycle for your daily commute.
-            </p>
-            <Button asChild variant="outline" className="rounded-xl">
-              <Link href="/electric-cycles">Open Model Catalogue</Link>
-            </Button>
-          </div>
-        </div>
-
-        <div className="group relative overflow-hidden rounded-2xl border border-border bg-card p-8 transition-all duration-300 hover:border-primary/40 hover:shadow-xl hover:-translate-y-1">
-          <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-energy/10 transition-transform duration-500 group-hover:scale-150" aria-hidden="true" />
-          <div className="relative">
-            <div className="mb-4 inline-flex rounded-xl bg-energy/10 p-3">
-              <Store className="size-6 text-energy" aria-hidden="true" />
-            </div>
-            <h3 className="mb-2 text-xl font-bold text-foreground">Find a Dealer Near You</h3>
-            <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
-              Our authorized dealership network and direct booking offer walk-in test rides, doorstep delivery, genuine accessories, and servicing.
-            </p>
-            <Button asChild variant="outline" className="rounded-xl">
-              <Link href="/dealers">Explore Dealer Directory</Link>
-            </Button>
-          </div>
-        </div>
-
-        <div className="group relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/5 to-energy/5 p-8 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1">
-          <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/10 transition-transform duration-500 group-hover:scale-150" aria-hidden="true" />
-          <div className="relative">
-            <div className="mb-4 inline-flex rounded-xl bg-primary/10 p-3">
-              <Zap className="size-6 text-primary" aria-hidden="true" />
-            </div>
-            <h3 className="mb-2 text-xl font-bold text-foreground">Partner with Eparv</h3>
-            <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
-              Expand your showroom with India&apos;s fast-growing EV brand or procure electric fleet cycles for commercial deliveries.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild className="rounded-xl bg-primary text-white hover:bg-primary/90">
-                <Link href="/become-a-dealer">Become a Dealer</Link>
-              </Button>
-              <Button asChild variant="outline" className="rounded-xl">
-                <Link href="/bulk-orders">Bulk Fleet Orders</Link>
-              </Button>
-            </div>
+      {/* 10. NEXT STEPS */}
+      <section aria-labelledby="next-steps-heading" className="bg-background py-20 sm:py-24">
+        <div className="container">
+          <SectionHeader
+            id="next-steps-heading"
+            eyebrow="Next steps"
+            title="Choose how you'd like to get started"
+            align="left"
+            className="mb-10"
+          />
+          <div className="grid gap-6 lg:grid-cols-3">
+            {NEXT_STEPS.map(({ icon: Icon, title, description, links, featured }) => (
+              <div
+                key={title}
+                className={cn(
+                  'flex flex-col rounded-2xl border p-7 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-32px_rgba(10,35,55,0.45)]',
+                  featured
+                    ? 'border-primary/25 bg-primary/[0.05]'
+                    : 'border-border bg-background hover:border-foreground/15',
+                )}
+              >
+                <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-lg font-semibold tracking-tight text-foreground">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                <div className="mt-auto flex flex-wrap gap-2 pt-6">
+                  {links.map((link, i) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={cn(
+                        'inline-flex h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold transition-colors',
+                        i === 0 && featured
+                          ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                          : 'border border-border bg-background text-foreground hover:bg-muted',
+                      )}
+                    >
+                      {link.label}
+                      {i === 0 && <ArrowRight className="size-4" aria-hidden="true" />}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* 11. FREQUENTLY ASKED QUESTIONS */}
-      <section className="bg-card/40 py-20 border-t border-border" aria-labelledby="faq-heading">
+      <section
+        aria-labelledby="faq-heading"
+        className="border-y border-border/60 bg-card/50 py-20 sm:py-24"
+      >
+        <div className="container grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <SectionHeader
+                id="faq-heading"
+                eyebrow="FAQ"
+                title="Questions, answered"
+                description="Charging, warranty, range and legal compliance — everything you need to know before you ride."
+                align="left"
+              />
+              <div className="mt-8 rounded-2xl border border-border bg-background p-5">
+                <p className="flex items-center gap-2 font-semibold text-foreground">
+                  <MessageCircle className="size-4 text-primary" aria-hidden="true" />
+                  Still have a question?
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Talk to our team about models, pricing and delivery in your city.
+                </p>
+                <Link
+                  href="/contact"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                >
+                  Contact support
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-8">
+            <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-background">
+              {FAQS.map((faq) => (
+                <details key={faq.question} className="group px-5 sm:px-7">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-semibold text-foreground transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+                    <span className="text-[15px] sm:text-base">{faq.question}</span>
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-transform duration-200 group-open:rotate-45 group-open:border-primary group-open:text-primary">
+                      <Plus className="size-4" aria-hidden="true" />
+                    </span>
+                  </summary>
+                  <p className="-mt-1 pb-6 pr-0 text-sm leading-relaxed text-muted-foreground sm:pr-12">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 12. BLOG & EV GUIDES */}
+      <section aria-labelledby="blog-heading" className="bg-background py-20 sm:py-24">
         <div className="container">
-          <div className="mb-12 text-center max-w-2xl mx-auto">
-            <span className="mb-2 inline-block text-xs font-bold uppercase tracking-widest text-primary">
-              Got Questions? We Have Answers
-            </span>
-            <h2 id="faq-heading" className="text-3xl font-extrabold tracking-tight md:text-4xl text-foreground">
-              Frequently Asked Questions
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Everything you need to know about charging, warranty, range, and legal compliance.
-            </p>
-          </div>
-          <div className="mx-auto max-w-3xl space-y-3.5">
-            {FAQS.map((faq) => (
-              <details
-                key={faq.question}
-                className="group rounded-2xl border border-border bg-card overflow-hidden transition-all duration-200 hover:border-primary/40 shadow-sm"
+          <SectionHeader
+            id="blog-heading"
+            eyebrow="Guides & news"
+            title="Electric mobility insights"
+            align="left"
+            className="mb-10"
+            actions={
+              <Link
+                href="/blog"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
               >
-                <summary className="flex cursor-pointer items-center justify-between gap-4 p-5 font-bold text-foreground transition-colors hover:text-primary [&::-webkit-details-marker]:hidden list-none">
-                  <span className="text-sm sm:text-base">{faq.question}</span>
-                  <ChevronRight className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-90" aria-hidden="true" />
-                </summary>
-                <div className="border-t border-border px-5 pb-5 pt-4">
-                  <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
-                </div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+                View all articles
+                <ArrowRight
+                  className="size-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            }
+          />
 
-      {/* 12. BLOG & EV GUIDES HIGHLIGHTS */}
-      <section className="container py-20 border-t border-border" aria-labelledby="blog-heading">
-        <div className="mb-10 flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <span className="mb-2 inline-block text-xs font-bold uppercase tracking-widest text-primary">
-              Guides &amp; News
-            </span>
-            <h2 id="blog-heading" className="text-3xl font-bold tracking-tight md:text-4xl text-foreground">
-              Electric Mobility Insights
-            </h2>
-          </div>
           <Link
-            href="/blog"
-            className="group inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline"
+            href={GUIDES['best-electric-cycle-in-india'].url}
+            className="group mb-8 flex flex-col justify-between gap-6 rounded-2xl border border-border bg-card/60 p-6 transition-all hover:border-primary/30 hover:bg-card sm:flex-row sm:items-center sm:p-8"
           >
-            <span>View all articles</span>
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </Link>
-        </div>
-
-        {/* Featured Buyer Comparison Guide */}
-        <Link
-          href={GUIDES['best-electric-cycle-in-india'].url}
-          className="mb-6 group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/10 via-card to-energy/5 p-6 hover:border-primary/60 hover:shadow-md transition-all"
-        >
-          <div className="space-y-1.5 max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary">
-              <Sparkles className="size-3 text-energy" />
-              <span>Featured Buyer Guide • 2026</span>
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                Featured buyer&apos;s guide · 2026
+              </p>
+              <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-2xl">
+                {GUIDES['best-electric-cycle-in-india'].title}
+              </h3>
+              <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
+                {GUIDES['best-electric-cycle-in-india'].metaDescription}
+              </p>
+            </div>
+            <span className="inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-xl bg-foreground px-5 text-sm font-semibold text-background transition-opacity group-hover:opacity-90 sm:self-center">
+              Read the comparison
+              <ArrowRight className="size-4" aria-hidden="true" />
             </span>
-            <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-primary transition-colors">
-              {GUIDES['best-electric-cycle-in-india'].title}
-            </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2">
-              {GUIDES['best-electric-cycle-in-india'].metaDescription}
-            </p>
-          </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white group-hover:bg-primary/90 transition-colors">
-            <span>Read Comparison</span>
-            <ArrowRight className="size-3.5" aria-hidden="true" />
-          </span>
-        </Link>
+          </Link>
 
-        {posts.length > 0 && (
-          <div className="grid gap-6 md:grid-cols-3">
-            {posts.map((post) => (
-              <Card key={post.id} doc={post} relationTo="posts" />
-            ))}
-          </div>
-        )}
+          {posts.length > 0 && (
+            <div className="grid gap-6 md:grid-cols-3">
+              {posts.map((post) => (
+                <Card key={post.id} doc={post} relationTo="posts" />
+              ))}
+            </div>
+          )}
+        </div>
       </section>
 
-      {/* 13. FINAL CONTACT CTA */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary/15 via-card to-energy/15 py-24 border-t border-border">
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-primary/10 blur-[120px] pointer-events-none" aria-hidden="true" />
-        <div className="container relative text-center">
-          <div className="mx-auto max-w-2xl space-y-4">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-bold text-primary">
-              <Zap className="size-3.5 text-energy" aria-hidden="true" />
-              <span>Switch to Zero Emission Riding</span>
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
-              Ready to Upgrade Your Daily Commute?
-            </h2>
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-              Join smart Indian riders saving thousands on petrol, skipping traffic jams, and breathing cleaner air. Book your free test ride today.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-4">
-              <Link
-                href="/book-test-ride"
-                className="group inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-8 text-sm font-bold text-white shadow-lg shadow-primary/30 transition-all hover:bg-primary/90 hover:shadow-xl hover:-translate-y-0.5"
+      {/* 13. FINAL CTA */}
+      <section aria-labelledby="final-cta-heading" className="bg-background pb-20 sm:pb-24">
+        <div className="container">
+          <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#0b78a6_0%,#0a5a82_100%)] px-6 py-16 text-center text-white sm:px-12 sm:py-20">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-40 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-white/10 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.08]"
+              style={{
+                backgroundImage: 'radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px)',
+                backgroundSize: '22px 22px',
+              }}
+            />
+            <div className="relative mx-auto max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
+                Zero-emission commuting
+              </p>
+              <h2
+                id="final-cta-heading"
+                className="mt-3 text-3xl font-bold tracking-[-0.03em] sm:text-5xl"
               >
-                <span>Book a Free Test Ride</span>
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/electric-cycles"
-                className="inline-flex h-12 items-center gap-2 rounded-xl border border-border bg-card px-8 text-sm font-bold text-foreground transition-all hover:border-primary/40 hover:bg-muted"
-              >
-                <span>Explore All Cycles</span>
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex h-12 items-center gap-2 rounded-xl px-5 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <span>Contact Support</span>
-              </Link>
+                Ready to upgrade your daily commute?
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-white sm:text-lg">
+                Join riders across India who save on petrol, skip the traffic and breathe cleaner
+                air. Book your free test ride today.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/book-test-ride"
+                  className="group inline-flex h-12 items-center gap-2 rounded-xl bg-white px-7 text-sm font-semibold text-[#0a5a82] shadow-lg transition-all hover:-translate-y-0.5"
+                >
+                  Book a free test ride
+                  <ArrowRight
+                    className="size-4 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+                <Link
+                  href="/electric-cycles"
+                  className="inline-flex h-12 items-center rounded-xl border border-white/40 px-7 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                >
+                  Explore all cycles
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex h-12 items-center px-4 text-sm font-medium text-white underline-offset-4 hover:underline"
+                >
+                  Contact support
+                </Link>
+              </div>
             </div>
           </div>
         </div>

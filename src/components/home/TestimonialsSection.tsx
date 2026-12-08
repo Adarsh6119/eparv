@@ -1,17 +1,11 @@
 'use client'
 
 import React from 'react'
-import {
-  CheckCircle2,
-  MapPin,
-  Quote,
-  Sparkles,
-  Star,
-  ThumbsUp,
-  UserCheck,
-} from 'lucide-react'
+import { MapPin, Star } from 'lucide-react'
 
 import { COMPANY_DETAILS } from '@/data/company'
+
+import { SectionHeader } from './SectionHeader'
 
 interface Testimonial {
   id: string
@@ -133,97 +127,72 @@ const REVIEWS: Testimonial[] = [
   },
 ]
 
+const initialsTone = ['bg-primary/10 text-primary', 'bg-amber-500/10 text-amber-700 dark:text-amber-400', 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400']
+
 export const TestimonialsSection: React.FC = () => {
   return (
-    <section className="py-20 relative overflow-hidden bg-card/40 border-t border-border">
-      <div className="container relative z-10">
-        {/* Heading & Score Banner */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-primary mb-3">
-            <UserCheck className="size-4 text-energy" />
-            <span>Verified Customer Stories</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
-            Loved by Daily{' '}
-            <span className="bg-gradient-to-r from-primary to-energy bg-clip-text text-transparent">
-              {COMPANY_DETAILS.metrics.cyclesServed} Indian Commuters
-            </span>
-          </h2>
-          <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
-            Real riders, real daily commutes, and real savings. From Dwarka and Noida to Lucknow,
-            Patna, and Indore, here is what owners say about switching to Eparv electric cycles.
-          </p>
+    <section
+      aria-labelledby="testimonials-heading"
+      className="border-y border-border/60 bg-card/50 py-20 sm:py-24"
+    >
+      <div className="container">
+        <SectionHeader
+          id="testimonials-heading"
+          eyebrow="Rider stories"
+          title={
+            <>
+              Trusted by{' '}
+              <SectionHeader.Accent>{COMPANY_DETAILS.metrics.cyclesServed} riders</SectionHeader.Accent>{' '}
+              across India
+            </>
+          }
+          description="Real commutes and real savings — from Dwarka and Noida to Lucknow, Patna and Indore, here is what owners say about switching to Eparv."
+          className="mb-12 lg:mb-14"
+        />
 
-          <div className="mt-5 inline-flex items-center gap-3 px-5 py-2 rounded-2xl bg-card border border-border shadow-sm">
-            <div className="flex items-center gap-1 text-energy">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="size-4 fill-energy text-energy" />
-              ))}
-            </div>
-            <span className="text-sm font-black text-foreground">Verified Rider Reviews</span>
-            <span className="text-xs text-muted-foreground border-l border-border pl-3">
-              {COMPANY_DETAILS.metrics.cyclesServedLabel}
-            </span>
-          </div>
-        </div>
-
-        {/* Testimonials Grid (2 columns on md, 3 on xl) */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {REVIEWS.map((review) => (
-            <div
+        <div className="mx-auto max-w-6xl columns-1 gap-6 md:columns-2 lg:columns-3">
+          {REVIEWS.map((review, i) => (
+            <figure
               key={review.id}
-              className="rounded-2xl border border-border bg-card p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-primary/40 transition-all duration-200"
+              className="mb-6 break-inside-avoid rounded-2xl border border-border bg-background p-6"
             >
-              <div>
-                {/* Header: Stars & Savings */}
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-1 text-energy">
-                    {[...Array(review.rating)].map((_, i) => (
-                      <Star key={i} className="size-3.5 fill-energy text-energy" />
-                    ))}
-                  </div>
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                    {review.savings}
-                  </span>
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-0.5" aria-label={`${review.rating} out of 5 stars`}>
+                  {Array.from({ length: review.rating }).map((_, s) => (
+                    <Star key={s} className="size-3.5 fill-energy text-energy" aria-hidden="true" />
+                  ))}
                 </div>
+                <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                  {review.savings}
+                </span>
+              </div>
 
-                <h4 className="text-base font-bold text-foreground mb-2 leading-snug">
+              <blockquote className="mt-4">
+                <p className="font-semibold leading-snug text-foreground">
                   &ldquo;{review.headline}&rdquo;
-                </h4>
-
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  {review.quote}
                 </p>
-              </div>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{review.quote}</p>
+              </blockquote>
 
-              {/* Rider Info footer */}
-              <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="size-10 rounded-full bg-primary/15 text-primary font-black flex items-center justify-center text-sm">
-                    {review.avatarInitial}
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-foreground flex items-center gap-1.5">
-                      <span>{review.name}</span>
-                      <CheckCircle2 className="size-3.5 text-emerald-500" />
-                    </div>
-                    <div className="text-[11px] text-muted-foreground flex items-center gap-1">
-                      <MapPin className="size-3 text-energy" />
-                      <span>{review.city}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="text-right">
-                  <span className="text-[10px] uppercase font-semibold text-muted-foreground block">
-                    Model:
+              <figcaption className="mt-5 flex items-center gap-3 border-t border-border pt-4">
+                <span
+                  className={`flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${initialsTone[i % initialsTone.length]}`}
+                  aria-hidden="true"
+                >
+                  {review.avatarInitial}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-semibold text-foreground">{review.name}</span>
+                  <span className="flex items-center gap-1 truncate text-xs text-muted-foreground">
+                    <MapPin className="size-3 shrink-0" aria-hidden="true" />
+                    {review.city}
                   </span>
-                  <span className="text-xs font-bold text-foreground">
-                    {review.model.split(' (')[0]}
-                  </span>
-                </div>
-              </div>
-            </div>
+                </span>
+                <span className="shrink-0 rounded-lg bg-muted px-2 py-1 text-[11px] font-medium text-foreground">
+                  {review.model.split(' (')[0].replace(/^Eparv\s+/i, '')}
+                </span>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>

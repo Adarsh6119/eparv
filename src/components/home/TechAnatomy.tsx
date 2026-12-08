@@ -1,17 +1,13 @@
 'use client'
 
-import React, { useState } from 'react'
-import {
-  Battery,
-  Cpu,
-  Eye,
-  Gauge,
-  Layers,
-  Shield,
-  Sparkles,
-  Wrench,
-  Zap,
-} from 'lucide-react'
+import React, { useId, useState } from 'react'
+import { Battery, Check, Cpu, Gauge, Layers, Shield, Zap } from 'lucide-react'
+
+import { isClaimVerified } from '@/data/claims'
+import { STUDIO_IMAGES } from '@/data/studioImages'
+import { cn } from '@/utilities/ui'
+
+import { SectionHeader } from './SectionHeader'
 
 interface TechFeature {
   id: string
@@ -22,194 +18,217 @@ interface TechFeature {
   specs: string[]
   description: string
   image: string
+  /** Full-bike renders fill the stage; small close-up photos are shown at native size. */
+  imageKind: 'bike' | 'detail'
 }
+
+const ip65 = isClaimVerified('ip65')
+const motor24m = isClaimVerified('motor24m')
+const frame5yr = isClaimVerified('frame5yr')
 
 const TECH_FEATURES: TechFeature[] = [
   {
     id: 'motor',
-    title: '250W BLDC Hub Motor',
-    highlight: 'Instant 45Nm torque with whisper-quiet efficiency',
+    title: '250W BLDC hub motor',
+    highlight: 'Instant 45 Nm torque, whisper-quiet',
     icon: Zap,
-    badge: 'IP65 Waterproof',
-    specs: ['250W Continuous Power', '45 Nm Peak Torque', 'Brushless & Maintenance-Free', '24-Month Warranty'],
+    badge: ip65 ? 'IP65 rated' : 'Sealed hub motor',
+    specs: [
+      '250W continuous power',
+      '45 Nm peak torque',
+      'Brushless & maintenance-free',
+      motor24m ? '24-month motor warranty' : 'Factory motor warranty',
+    ],
     description:
-      'Engineered specifically for Indian stop-and-go city traffic and steep flyover climbs. The high-efficiency brushless hub motor delivers instant power the moment you twist the throttle or turn the pedals.',
-    image: '/cycles/panther.png',
+      'Tuned for stop-and-go city traffic and steep flyover climbs. The brushless hub motor delivers power the moment you twist the throttle or turn the pedals.',
+    image: STUDIO_IMAGES.panther.card,
+    imageKind: 'bike',
   },
   {
     id: 'battery',
-    title: 'Smart Detachable Li-ion Battery',
-    highlight: 'Charge anywhere inside your home or office in 2–3 hours',
+    title: 'Detachable Li-ion battery',
+    highlight: 'Charge at home or office in 2–3 hours',
     icon: Battery,
-    badge: 'Grade-A Cells',
-    specs: ['36V High-Energy Capacity', '2–3 Hrs Fast Charging', 'Dual Key Anti-Theft Lock', 'Intelligent Smart BMS'],
+    badge: 'Grade-A cells',
+    specs: ['36V high-energy pack', '2–3 hr charging', 'Key-lock anti-theft', 'Smart BMS protection'],
     description:
-      'No charging station required! Simply unlock the battery with your key, take it to your apartment or office desk, and plug it into any standard 5A household wall socket just like a laptop.',
+      'No charging station needed. Unlock the battery, carry it to your flat or desk and plug it into any standard 5A socket — just like a laptop.',
     image: '/visakka-images/03-visakka-battery-closeup.png',
+    imageKind: 'detail',
   },
   {
     id: 'brakes',
-    title: 'Dual Disc Brakes with Motor Cut-off',
-    highlight: 'Instant stopping power with electronic fail-safe protection',
+    title: 'Dual disc brakes with cut-off',
+    highlight: 'Confident stopping with an electronic fail-safe',
     icon: Shield,
-    badge: 'Wet Weather Safe',
-    specs: ['160mm Dual Rotor Discs', '0.1s Instant Motor Cut-off', 'High Heat Dissipation', 'All-Weather Pad Grip'],
+    badge: 'Wet-weather safe',
+    specs: ['160 mm dual rotors', '0.1 s motor cut-off', 'High heat dissipation', 'All-weather pads'],
     description:
-      'Safety comes first on busy Indian streets. Tapping either brake lever instantly cuts off electrical power to the hub motor in 100 milliseconds, ensuring controlled, skid-free stopping even during heavy monsoon downpours.',
-    image: '/cycles/visakka.png',
+      'Touching either brake lever cuts power to the motor within 100 ms, for controlled, skid-free stops — even in a monsoon downpour.',
+    image: STUDIO_IMAGES.visalka.card,
+    imageKind: 'bike',
   },
   {
     id: 'display',
-    title: 'Digital LCD Smart Cockpit',
-    highlight: 'Crystal-clear visibility under harsh Indian afternoon sunlight',
+    title: 'Digital LCD cockpit',
+    highlight: 'Readable even in harsh afternoon sun',
     icon: Gauge,
-    badge: 'Day & Night Display',
-    specs: ['Real-Time Speedometer', 'Battery Fuel Level Meter', '5-Level PAS Selector', 'Integrated LED Lamp Switch'],
+    badge: 'Day & night display',
+    specs: ['Live speedometer', 'Battery level meter', '5-level PAS selector', 'LED lamp switch'],
     description:
-      'Keep complete control at your fingertips. The weather-resistant digital console displays your current speed, trip mileage, remaining battery capacity, and lets you toggle headlamps with a single click.',
+      'Speed, trip distance and battery level at a glance, plus one-click headlamp control on a weather-resistant console.',
     image: '/panther-images/04-panther-handlebar-closeup.png',
+    imageKind: 'detail',
   },
   {
     id: 'suspension',
-    title: 'Tough Terrain Suspension Fork',
-    highlight: 'Smooths out potholes, rough gravel, and high speed humps',
+    title: 'Front suspension fork',
+    highlight: 'Smooths out potholes, gravel and speed humps',
     icon: Layers,
-    badge: '80mm Travel',
-    specs: ['80mm Damping Travel', 'Preload Adjustability', 'Alloy Crown & Stanchions', 'Wrist Fatigue Relief'],
+    badge: '80 mm travel',
+    specs: ['80 mm damping travel', 'Preload adjustment', 'Alloy crown & stanchions', 'Less wrist fatigue'],
     description:
-      'Say goodbye to shoulder and wrist aches. The front suspension fork absorbs shocks from potholes, speed breakers, and unpaved roads, ensuring every commute is silky smooth.',
-    image: '/cycles/lahari.png',
+      'The fork absorbs shocks from potholes, speed breakers and unpaved roads, so your wrists and shoulders don’t have to.',
+    image: STUDIO_IMAGES.lahari.card,
+    imageKind: 'bike',
   },
   {
     id: 'frame',
-    title: 'Reinforced 150kg Payload Chassis',
-    highlight: 'Aircraft-grade tensile steel & alloy with 5-year warranty',
+    title: 'Reinforced 150 kg chassis',
+    highlight: frame5yr
+      ? 'Tensile steel & alloy with a 5-year warranty'
+      : 'High-tensile steel & alloy, built for heavy loads',
     icon: Cpu,
-    badge: '60-Month Warranty',
-    specs: ['150 kg Load Tested', 'Multi-Coat Anti-Rust Finish', 'Robotically Welded Joints', 'Rear Carrier Ready'],
+    badge: frame5yr ? '60-month warranty' : '150 kg rated',
+    specs: ['150 kg load tested', 'Multi-coat anti-rust finish', 'Precision-welded joints', 'Rear-carrier ready'],
     description:
-      'Built to last decades. The frame is structurally tested to carry rider plus heavy cargo up to 150 kg with zero frame flexing. Protected by a premium corrosion-resistant powder coating.',
-    image: '/cycles/savitri.png',
+      'Structurally tested to carry a rider plus heavy cargo up to 150 kg without flex, and protected by a corrosion-resistant powder coat.',
+    image: STUDIO_IMAGES.savitri.card,
+    imageKind: 'bike',
   },
 ]
 
 export const TechAnatomy: React.FC = () => {
-  const [selectedFeature, setSelectedFeature] = useState<TechFeature>(TECH_FEATURES[0])
+  const [selectedId, setSelectedId] = useState(TECH_FEATURES[0].id)
+  const selected = TECH_FEATURES.find((f) => f.id === selectedId) ?? TECH_FEATURES[0]
+  const baseId = useId()
+
+  const onTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+    e.preventDefault()
+    const step = e.key === 'ArrowDown' ? 1 : -1
+    const next = TECH_FEATURES[(index + step + TECH_FEATURES.length) % TECH_FEATURES.length]
+    setSelectedId(next.id)
+    document.getElementById(`${baseId}-tab-${next.id}`)?.focus()
+  }
 
   return (
-    <section className="py-20 relative overflow-hidden bg-background">
-      <div className="container relative z-10">
-        {/* Section Heading */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-primary mb-3">
-            <Wrench className="size-4 text-energy" />
-            <span>Heavy-Duty Engineering</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
-            Engineered for the Realities of{' '}
-            <span className="bg-gradient-to-r from-primary to-energy bg-clip-text text-transparent">
-              Indian Roads
-            </span>
-          </h2>
-          <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
-            From scorching 45°C summers and waterlogged monsoon roads to steep flyovers and
-            potholes — Eparv cycles are designed with heavy-duty components that never let you down.
-          </p>
-        </div>
+    <section
+      aria-labelledby="tech-heading"
+      className="border-y border-border/60 bg-card/50 py-20 sm:py-24"
+    >
+      <div className="container">
+        <SectionHeader
+          id="tech-heading"
+          eyebrow="Engineering"
+          title={
+            <>
+              Built for the realities of <SectionHeader.Accent>Indian roads</SectionHeader.Accent>
+            </>
+          }
+          description="45°C summers, waterlogged monsoon streets, steep flyovers and potholes — every component is chosen to keep going."
+          className="mb-12 lg:mb-14"
+        />
 
-        {/* Feature Grid & Interactive Inspector */}
-        <div className="grid lg:grid-cols-12 gap-8 items-center max-w-6xl mx-auto">
-          {/* Left Column: 6 Feature Pills */}
-          <div className="lg:col-span-5 space-y-2.5">
-            {TECH_FEATURES.map((feat) => {
-              const isSelected = selectedFeature.id === feat.id
+        <div className="mx-auto grid max-w-6xl items-start gap-6 lg:grid-cols-12 lg:gap-8">
+          <div
+            role="tablist"
+            aria-orientation="vertical"
+            aria-label="Components"
+            className="flex flex-col gap-1.5 lg:col-span-5"
+          >
+            {TECH_FEATURES.map((feat, i) => {
+              const isSelected = feat.id === selected.id
               return (
-                <div
+                <button
                   key={feat.id}
-                  onClick={() => setSelectedFeature(feat)}
-                  className={`cursor-pointer p-4 rounded-2xl border transition-all duration-200 flex items-start gap-3.5 ${
+                  id={`${baseId}-tab-${feat.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-controls={`${baseId}-panel`}
+                  tabIndex={isSelected ? 0 : -1}
+                  onClick={() => setSelectedId(feat.id)}
+                  onKeyDown={(e) => onTabKeyDown(e, i)}
+                  className={cn(
+                    'group relative flex w-full cursor-pointer items-center gap-4 rounded-2xl border p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40',
                     isSelected
-                      ? 'border-primary bg-primary/10 shadow-md shadow-primary/10 scale-[1.02]'
-                      : 'border-border bg-card/60 hover:bg-card hover:border-primary/40'
-                  }`}
+                      ? 'border-border bg-background shadow-[0_12px_30px_-20px_rgba(10,35,55,0.45)]'
+                      : 'border-transparent hover:bg-background/70',
+                  )}
                 >
-                  <div
-                    className={`rounded-xl p-2.5 shrink-0 ${
-                      isSelected
-                        ? 'bg-primary text-white'
-                        : 'bg-muted text-muted-foreground'
-                    }`}
+                  <span
+                    className={cn(
+                      'flex size-10 shrink-0 items-center justify-center rounded-xl transition-colors',
+                      isSelected ? 'bg-primary text-white' : 'bg-background text-muted-foreground ring-1 ring-border',
+                    )}
                   >
                     <feat.icon className="size-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <h4 className="text-sm font-bold text-foreground truncate">
-                        {feat.title}
-                      </h4>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-energy/20 text-energy">
-                        {feat.badge}
-                      </span>
-                    </div>
-                    <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-semibold text-foreground">
+                      {feat.title}
+                    </span>
+                    <span className="mt-0.5 block truncate text-xs text-muted-foreground">
                       {feat.highlight}
-                    </p>
-                  </div>
-                </div>
+                    </span>
+                  </span>
+                </button>
               )
             })}
           </div>
 
-          {/* Right Column: Deep-Dive Preview Box */}
-          <div className="lg:col-span-7 rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-2xl relative overflow-hidden flex flex-col justify-between">
-            {/* Ambient background glow */}
-            <div className="absolute top-0 right-0 w-80 h-80 bg-primary/10 rounded-full blur-[90px] pointer-events-none" />
-
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
-                  <Sparkles className="size-3.5 text-energy" />
-                  Component Deep-Dive
-                </span>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/20">
-                  {selectedFeature.badge}
-                </span>
-              </div>
-
-              <h3 className="text-2xl sm:text-3xl font-black text-foreground">
-                {selectedFeature.title}
-              </h3>
-              <p className="text-sm sm:text-base font-semibold text-primary mt-1">
-                {selectedFeature.highlight}
-              </p>
-
-              <p className="text-sm text-muted-foreground leading-relaxed mt-4">
-                {selectedFeature.description}
-              </p>
-
-              {/* Specs pill list */}
-              <div className="grid grid-cols-2 gap-2.5 mt-6">
-                {selectedFeature.specs.map((spec) => (
-                  <div
-                    key={spec}
-                    className="flex items-center gap-2 p-2.5 rounded-xl border border-border bg-muted/40 text-xs font-semibold text-foreground"
-                  >
-                    <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    <span>{spec}</span>
-                  </div>
-                ))}
-              </div>
+          <div
+            id={`${baseId}-panel`}
+            role="tabpanel"
+            aria-labelledby={`${baseId}-tab-${selected.id}`}
+            className="overflow-hidden rounded-3xl border border-border bg-background lg:col-span-7"
+          >
+            <div className="flex aspect-[16/8] items-center justify-center bg-[radial-gradient(120%_100%_at_50%_30%,#ffffff_0%,#f1f5f8_60%,#e5ecf1_100%)] px-8 py-6">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static asset of mixed sizes */}
+              <img
+                key={selected.id}
+                src={selected.image}
+                alt={selected.title}
+                loading="lazy"
+                decoding="async"
+                className={cn(
+                  'object-contain mix-blend-multiply animate-in fade-in duration-300',
+                  selected.imageKind === 'bike' ? 'h-full w-full' : 'max-h-full max-w-[260px]',
+                )}
+              />
             </div>
 
-            {/* Component Image Preview */}
-            <div className="mt-6 pt-4 border-t border-border flex items-center justify-center">
-              <div className="relative w-full max-w-sm h-48 sm:h-56 flex items-center justify-center">
-                <img
-                  src={selectedFeature.image}
-                  alt={selectedFeature.title}
-                  className="w-full h-full object-contain filter drop-shadow-xl transition-all duration-300"
-                />
+            <div className="p-6 sm:p-8">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
+                  {selected.badge}
+                </span>
               </div>
+              <h3 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">
+                {selected.title}
+              </h3>
+              <p className="mt-1 text-sm font-medium text-primary">{selected.highlight}</p>
+              <p className="mt-4 leading-relaxed text-muted-foreground">{selected.description}</p>
+
+              <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                {selected.specs.map((spec) => (
+                  <li key={spec} className="flex items-center gap-2.5 text-sm text-foreground">
+                    <Check className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                    {spec}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

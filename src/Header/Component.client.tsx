@@ -26,8 +26,9 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
 
   useEffect(() => {
     // Syncs React state with the header theme provider — an external system.
-    // eslint-disable-next-line react-hooks/set-state-in-effect, react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (headerTheme && headerTheme !== theme) setTheme(headerTheme)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [headerTheme])
 
   // Scroll detection for glassmorphism effect
@@ -40,13 +41,21 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-[box-shadow,border-color] duration-300 ${
         scrolled
-          ? 'bg-background/80 backdrop-blur-xl shadow-sm border-b border-border/50'
-          : 'bg-transparent'
+          ? 'border-border/70 shadow-[0_8px_30px_-18px_rgba(10,35,55,0.35)]'
+          : 'border-border/50'
       }`}
       {...(theme ? { 'data-theme': theme } : {})}
     >
+      {/* Glass background lives on its own layer: a backdrop-filter on <header> itself
+          would become the containing block for the fixed mobile menu and clip it. */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 -z-10 transition-colors duration-300 ${
+          scrolled ? 'bg-background/85 backdrop-blur-xl' : 'bg-background'
+        }`}
+      />
       <div className="container">
         <div className="flex h-16 items-center justify-between md:h-18">
           <Link href="/" className="relative z-10 shrink-0">

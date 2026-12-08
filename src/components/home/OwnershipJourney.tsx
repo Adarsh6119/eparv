@@ -1,147 +1,109 @@
-'use client'
-
 import Link from 'next/link'
 import React from 'react'
-import {
-  ArrowRight,
-  Bike,
-  CheckCircle2,
-  PackageCheck,
-  PlugZap,
-  ShieldCheck,
-  Sparkles,
-  Truck,
-  Wrench,
-  Zap,
-} from 'lucide-react'
+import { ArrowRight, Bike, CalendarCheck, PackageCheck, PlugZap, ShieldCheck } from 'lucide-react'
+
+import { isClaimVerified } from '@/data/claims'
+
+import { SectionHeader } from './SectionHeader'
+
+const frame5yr = isClaimVerified('frame5yr')
+const fullWarrantyClaims = frame5yr && isClaimVerified('motor24m') && isClaimVerified('noLicenseRto')
 
 const STEPS = [
   {
-    step: '01',
-    title: 'Choose Your Model & Book',
-    subtitle: 'Browse models online or take a free test ride',
+    title: 'Choose your model',
+    subtitle: 'Online, or on a free test ride',
     description:
-      'Compare range, motor power and frame style online. Or book a free 20-minute test ride at home or at your nearest authorized dealership before finalizing.',
+      'Compare range, motor and frame style online — or book a free 20-minute test ride at home or at your nearest authorised dealer.',
     icon: Bike,
-    color: 'from-blue-500/20 to-cyan-500/20',
-    iconColor: 'text-primary',
   },
   {
-    step: '02',
-    title: '95% Assembled Doorstep Delivery',
-    subtitle: 'Secure doorstep dispatch with included toolkit',
+    title: 'Doorstep delivery',
+    subtitle: '95% pre-assembled, toolkit included',
     description:
-      'Your cycle arrives carefully packed in a heavy-duty carton, 95% pre-assembled. Simply straighten the handlebar, fit pedals with the included multi-tool, and you are ready.',
+      'Your cycle arrives in a heavy-duty carton. Straighten the handlebar, fit the pedals with the included tool and you are ready.',
     icon: PackageCheck,
-    color: 'from-amber-500/20 to-orange-500/20',
-    iconColor: 'text-energy',
   },
   {
-    step: '03',
-    title: 'Plug Into Any 5A Wall Socket',
-    subtitle: 'Zero special charging stations or setup needed',
+    title: 'Charge from any 5A socket',
+    subtitle: 'No special charger or setup',
     description:
-      'Detach the key-locked battery and plug it into any standard home or office plug socket. Charges 0 to 100% in just 2 to 3 hours for less than ₹3.50 worth of electricity.',
+      'Detach the key-locked battery and plug it in at home or work. A full 0–100% charge takes 2–3 hours and costs under ₹3.50.',
     icon: PlugZap,
-    color: 'from-emerald-500/20 to-teal-500/20',
-    iconColor: 'text-emerald-500',
   },
   {
-    step: '04',
-    title: 'Ride Free with 5-Year Peace of Mind',
-    subtitle: 'Save ₹25,000+ yearly with complete warranty backing',
-    description:
-      'Zoom past city traffic jams with zero emissions, zero petrol expense, and zero RTO paperwork. Backed by 60 months frame and 24 months motor warranty with direct technical support and spare parts dispatch.',
+    title: frame5yr ? 'Ride with 5 years of cover' : 'Ride with peace of mind',
+    subtitle: 'Warranty and service support',
+    description: fullWarrantyClaims
+      ? 'Skip traffic with zero emissions, zero petrol and zero RTO paperwork — backed by a 60-month frame and 24-month motor warranty.'
+      : 'Skip traffic with zero emissions and zero petrol spend — backed by a factory warranty, technical support and genuine spare parts.',
     icon: ShieldCheck,
-    color: 'from-violet-500/20 to-purple-500/20',
-    iconColor: 'text-purple-500',
   },
 ]
 
 export const OwnershipJourney: React.FC = () => {
   return (
-    <section className="py-20 relative overflow-hidden bg-background">
-      <div className="container relative z-10">
-        {/* Heading */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-primary mb-3">
-            <Sparkles className="size-4 text-energy" />
-            <span>Effortless EV Ownership</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
-            How Easy It Is to{' '}
-            <span className="bg-gradient-to-r from-primary to-energy bg-clip-text text-transparent">
-              Go Electric
-            </span>
-          </h2>
-          <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
-            From picking your favorite colour to cruising on your first commute — we make electric
-            cycling simple, transparent, and hassle-free.
-          </p>
-        </div>
+    <section aria-labelledby="journey-heading" className="bg-background py-20 sm:py-24">
+      <div className="container">
+        <SectionHeader
+          id="journey-heading"
+          eyebrow="How it works"
+          title={
+            <>
+              Going electric is <SectionHeader.Accent>this simple</SectionHeader.Accent>
+            </>
+          }
+          description="From picking a model to your first commute — a simple, transparent process with no surprises."
+          className="mb-14"
+        />
 
-        {/* 4 Steps Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <ol className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {STEPS.map((s, idx) => (
-            <div
-              key={s.step}
-              className="relative rounded-2xl border border-border bg-card p-6 flex flex-col justify-between shadow-lg hover:border-primary/40 hover:-translate-y-1 transition-all duration-300"
-            >
-              {/* Connecting line on desktop */}
-              {idx < 3 && (
-                <div
-                  className="hidden lg:block absolute top-10 -right-3 w-6 h-[2px] bg-border z-20 pointer-events-none"
+            <li key={s.title} className="relative">
+              {idx < STEPS.length - 1 && (
+                <span
                   aria-hidden="true"
+                  className="absolute left-16 right-0 top-6 hidden border-t border-dashed border-border lg:block"
                 />
               )}
-
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className={`rounded-xl p-3 bg-gradient-to-br ${s.color}`}>
-                    <s.icon className={`size-6 ${s.iconColor}`} />
-                  </div>
-                  <span className="text-2xl font-black text-muted-foreground/30 font-mono">
-                    {s.step}
-                  </span>
-                </div>
-
-                <h3 className="text-lg font-bold text-foreground">
-                  {s.title}
-                </h3>
-                <span className="text-xs font-semibold text-primary block mt-0.5">
-                  {s.subtitle}
+              <div className="flex items-center gap-3">
+                <span className="relative flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15">
+                  <s.icon className="size-5" aria-hidden="true" />
                 </span>
-
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-3">
-                  {s.description}
-                </p>
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                  Step {String(idx + 1).padStart(2, '0')}
+                </span>
               </div>
-
-              <div className="mt-6 pt-3 border-t border-border/50 flex items-center gap-1.5 text-xs font-semibold text-emerald-500">
-                <CheckCircle2 className="size-3.5" />
-                <span>Verified Guarantee</span>
-              </div>
-            </div>
+              <h3 className="mt-5 text-lg font-semibold tracking-tight text-foreground">{s.title}</h3>
+              <p className="mt-1 text-sm font-medium text-primary">{s.subtitle}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.description}</p>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        {/* Bottom Banner */}
-        <div className="mt-12 max-w-3xl mx-auto rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/10 via-card to-energy/10 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div className="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-4 rounded-2xl border border-border bg-card/60 px-6 py-5 text-center sm:flex-row sm:text-left">
           <div>
-            <h4 className="text-base font-bold text-foreground">
-              Ready to take your first test ride?
-            </h4>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              Available with doorstep delivery and authorized dealer network across India.
+            <p className="font-semibold text-foreground">Ready for your first ride?</p>
+            <p className="text-sm text-muted-foreground">
+              Doorstep test rides and an authorised dealer network across India.
             </p>
           </div>
-          <Link
-            href="/book-test-ride"
-            className="inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-6 text-xs font-bold text-white shadow-md hover:bg-primary/90 transition-all shrink-0"
-          >
-            <span>Book Free Test Ride</span>
-            <ArrowRight className="size-3.5" />
-          </Link>
+          <div className="flex shrink-0 flex-wrap items-center justify-center gap-2">
+            <Link
+              href="/dealers"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+            >
+              Find a dealer
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/book-test-ride"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              <CalendarCheck className="size-4" aria-hidden="true" />
+              Book a free test ride
+            </Link>
+          </div>
         </div>
       </div>
     </section>

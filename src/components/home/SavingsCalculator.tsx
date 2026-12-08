@@ -2,246 +2,216 @@
 
 import Link from 'next/link'
 import React, { useState } from 'react'
-import {
-  ArrowRight,
-  Calculator,
-  Calendar,
-  CheckCircle2,
-  DollarSign,
-  Fuel,
-  IndianRupee,
-  Leaf,
-  PiggyBank,
-  Sparkles,
-  TrendingUp,
-  Zap,
-} from 'lucide-react'
+import { ArrowRight, CalendarCheck, Fuel, Leaf, Timer } from 'lucide-react'
+
+import { cn } from '@/utilities/ui'
+
+import { SectionHeader } from './SectionHeader'
+
+// Assumptions for Indian urban commuting (shown to the user below the result).
+const DAYS_PER_MONTH = 25
+const PETROL_PRICE = 102 // ₹ / litre
+const PETROL_MAINTENANCE_PER_KM = 0.55 // oil, servicing, spark plugs
+// 36V 10Ah ≈ 0.36 kWh; ~₹3.40 per full charge for ~50 km ≈ ₹0.07/km at ₹7.50/unit
+const EPARV_ELECTRICITY_PER_KM = 0.07
+const EPARV_MAINTENANCE_PER_KM = 0.08
+const CO2_KG_PER_KM = 0.12 // petrol two-wheeler
+const AVERAGE_CYCLE_PRICE = 22000
+
+const VEHICLES = {
+  scooter: { label: 'Petrol scooter', detail: '~35 km/l + servicing', mileage: 35 },
+  bike: { label: '100–125cc bike', detail: '~45 km/l + maintenance', mileage: 45 },
+} as const
+
+type VehicleType = keyof typeof VEHICLES
+
+const inr = (value: number) => `₹${value.toLocaleString('en-IN')}`
 
 export const SavingsCalculator: React.FC = () => {
   const [dailyKm, setDailyKm] = useState<number>(20)
-  const [vehicleType, setVehicleType] = useState<'scooter' | 'bike'>('scooter')
+  const [vehicleType, setVehicleType] = useState<VehicleType>('scooter')
 
-  // Constants for Indian urban mobility
-  const daysPerMonth = 25
-  const monthlyKm = dailyKm * daysPerMonth
+  const monthlyKm = dailyKm * DAYS_PER_MONTH
   const yearlyKm = monthlyKm * 12
 
-  // Petrol vehicle rates
-  const petrolPrice = 102 // Rs / Litre
-  const mileage = vehicleType === 'scooter' ? 35 : 45 // km / Litre
-  const petrolCostPerKm = petrolPrice / mileage
-  const petrolMaintenancePerKm = 0.55 // oil, servicing, spark plugs
-  const totalPetrolCostPerKm = petrolCostPerKm + petrolMaintenancePerKm
+  const petrolCostPerKm = PETROL_PRICE / VEHICLES[vehicleType].mileage + PETROL_MAINTENANCE_PER_KM
+  const eparvCostPerKm = EPARV_ELECTRICITY_PER_KM + EPARV_MAINTENANCE_PER_KM
 
-  // Eparv Electric Cycle
-  // 36V 10Ah battery = ~0.36 kWh. Consumes ~0.45 units of electricity per charge.
-  // 1 unit of domestic power in India = ~Rs. 7.50. Full charge costs ~Rs. 3.40 for 50 km = Rs. 0.07/km.
-  const eparvElectricityCostPerKm = 0.07
-  const eparvMaintenancePerKm = 0.08
-  const totalEparvCostPerKm = eparvElectricityCostPerKm + eparvMaintenancePerKm
-
-  // Savings calculations
-  const monthlyPetrolSpend = Math.round(monthlyKm * totalPetrolCostPerKm)
-  const monthlyEparvSpend = Math.round(monthlyKm * totalEparvCostPerKm)
+  const monthlyPetrolSpend = Math.round(monthlyKm * petrolCostPerKm)
+  const monthlyEparvSpend = Math.round(monthlyKm * eparvCostPerKm)
   const monthlySavings = monthlyPetrolSpend - monthlyEparvSpend
   const yearlySavings = monthlySavings * 12
 
-  // CO2 Saved (approx 120g CO2 per km for petrol two-wheelers)
-  const yearlyCo2SavedKg = Math.round((yearlyKm * 0.12))
+  const yearlyCo2SavedKg = Math.round(yearlyKm * CO2_KG_PER_KM)
   const treesEquivalent = Math.max(1, Math.round(yearlyCo2SavedKg / 20))
+  const paybackMonths = Math.max(3, Math.ceil(AVERAGE_CYCLE_PRICE / Math.max(monthlySavings, 1)))
 
-  // Payback period (assuming average Rs 22,000 cycle)
-  const paybackMonths = Math.max(3, Math.ceil(22000 / Math.max(monthlySavings, 1)))
+  const sliderPercent = ((dailyKm - 5) / (60 - 5)) * 100
 
   return (
-    <section className="py-20 relative overflow-hidden bg-gradient-to-b from-card/30 via-background to-card/50">
-      {/* Decorative ambient lighting */}
-      <div className="absolute right-0 top-1/3 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute left-0 bottom-10 w-80 h-80 bg-energy/10 rounded-full blur-[90px] pointer-events-none" />
+    <section
+      aria-labelledby="savings-heading"
+      className="border-y border-border/60 bg-card/50 py-20 sm:py-24"
+    >
+      <div className="container">
+        <SectionHeader
+          id="savings-heading"
+          eyebrow="Savings calculator"
+          title={
+            <>
+              See how much you save <SectionHeader.Accent>every year</SectionHeader.Accent>
+            </>
+          }
+          description="Petrol is past ₹100 a litre. Move your daily office or college commute to an Eparv electric cycle and keep that money."
+          className="mb-12 lg:mb-14"
+        />
 
-      <div className="container relative z-10">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-primary mb-3">
-            <Calculator className="size-4 text-energy" />
-            <span>Interactive EV Savings Estimator</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
-            See How Much You Save{' '}
-            <span className="bg-gradient-to-r from-primary to-energy bg-clip-text text-transparent">
-              Every Year
-            </span>
-          </h2>
-          <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
-            Petrol prices are touching ₹100+/litre. Switch your daily office or college commute
-            to an Eparv electric cycle and put thousands of rupees back into your pocket.
-          </p>
-        </div>
-
-        {/* Calculator Widget Box */}
-        <div className="max-w-4xl mx-auto rounded-3xl border border-border/80 bg-card shadow-2xl p-6 sm:p-8 md:p-10">
-          <div className="grid md:grid-cols-12 gap-8 items-center">
-            {/* Left Column: Sliders and Inputs */}
-            <div className="md:col-span-6 space-y-6">
-              {/* Daily Distance Slider */}
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label htmlFor="commute-slider" className="text-sm font-bold text-foreground flex items-center gap-2">
-                    <span>Daily Commute Distance</span>
-                  </label>
-                  <span className="text-lg font-black text-primary px-3 py-1 rounded-lg bg-primary/10">
-                    {dailyKm} km / day
-                  </span>
-                </div>
-                <input
-                  id="commute-slider"
-                  type="range"
-                  min="5"
-                  max="60"
-                  step="1"
-                  value={dailyKm}
-                  onChange={(e) => setDailyKm(Number(e.target.value))}
-                  className="w-full h-2.5 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
-                />
-                <div className="flex justify-between text-[11px] text-muted-foreground mt-1.5 font-medium">
-                  <span>5 km (Short errand)</span>
-                  <span>25 km (Standard commute)</span>
-                  <span>60 km (Long commute)</span>
-                </div>
-              </div>
-
-              {/* Vehicle Comparison Selector */}
-              <div>
-                <label className="text-sm font-bold text-foreground block mb-2">
-                  Compare with Your Current Ride:
-                </label>
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setVehicleType('scooter')}
-                    className={`cursor-pointer rounded-xl border p-3 text-left transition-all ${
-                      vehicleType === 'scooter'
-                        ? 'border-primary bg-primary/10 shadow-sm'
-                        : 'border-border bg-card/60 hover:border-primary/40'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <Fuel className={`size-4 ${vehicleType === 'scooter' ? 'text-primary' : 'text-muted-foreground'}`} />
-                      <span className="text-xs sm:text-sm font-bold">Petrol Scooter</span>
-                    </div>
-                    <span className="text-[11px] text-muted-foreground block mt-1">
-                      ~35 km/l + monthly service
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setVehicleType('bike')}
-                    className={`cursor-pointer rounded-xl border p-3 text-left transition-all ${
-                      vehicleType === 'bike'
-                        ? 'border-primary bg-primary/10 shadow-sm'
-                        : 'border-border bg-card/60 hover:border-primary/40'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <Fuel className={`size-4 ${vehicleType === 'bike' ? 'text-primary' : 'text-muted-foreground'}`} />
-                      <span className="text-xs sm:text-sm font-bold">100-125cc Bike</span>
-                    </div>
-                    <span className="text-[11px] text-muted-foreground block mt-1">
-                      ~45 km/l + maintenance
-                    </span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Quick Math comparison preview */}
-              <div className="rounded-2xl border border-border bg-muted/40 p-4 space-y-2.5 text-xs sm:text-sm">
-                <div className="flex items-center justify-between text-muted-foreground">
-                  <span>Monthly Travel ({monthlyKm} km):</span>
-                  <span className="font-semibold text-foreground">25 Working Days</span>
-                </div>
-                <div className="flex items-center justify-between text-muted-foreground">
-                  <span>Petrol Two-Wheeler Expense:</span>
-                  <span className="font-semibold text-red-500 line-through">₹{monthlyPetrolSpend.toLocaleString('en-IN')} / mo</span>
-                </div>
-                <div className="flex items-center justify-between text-muted-foreground">
-                  <span>Eparv Electricity Bill:</span>
-                  <span className="font-bold text-emerald-600">₹{monthlyEparvSpend.toLocaleString('en-IN')} / mo</span>
-                </div>
-              </div>
+        <div className="mx-auto grid max-w-5xl overflow-hidden rounded-3xl border border-border bg-background shadow-[0_40px_80px_-50px_rgba(10,35,55,0.45)] lg:grid-cols-2">
+          {/* Inputs */}
+          <div className="p-6 sm:p-10">
+            <div className="flex items-baseline justify-between gap-4">
+              <label htmlFor="commute-slider" className="text-sm font-semibold text-foreground">
+                Daily distance
+              </label>
+              <span className="text-2xl font-bold tracking-tight text-foreground">
+                {dailyKm} <span className="text-base font-medium text-muted-foreground">km</span>
+              </span>
+            </div>
+            <input
+              id="commute-slider"
+              type="range"
+              min={5}
+              max={60}
+              step={1}
+              value={dailyKm}
+              aria-valuetext={`${dailyKm} kilometres per day`}
+              onChange={(e) => setDailyKm(Number(e.target.value))}
+              className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-full accent-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-primary [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-md"
+              style={{
+                background: `linear-gradient(to right, var(--primary) ${sliderPercent}%, var(--muted) ${sliderPercent}%)`,
+              }}
+            />
+            <div className="mt-2 flex justify-between text-xs text-muted-foreground">
+              <span>5 km</span>
+              <span>60 km</span>
             </div>
 
-            {/* Right Column: Savings Summary & Highlights */}
-            <div className="md:col-span-6 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-energy/10 p-6 sm:p-7 flex flex-col justify-between space-y-6 shadow-inner">
-              <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
-                  <PiggyBank className="size-4" />
-                  Net Calculated Savings
-                </span>
+            <fieldset className="mt-8">
+              <legend className="text-sm font-semibold text-foreground">Your current ride</legend>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                {(Object.keys(VEHICLES) as VehicleType[]).map((key) => {
+                  const v = VEHICLES[key]
+                  const selected = vehicleType === key
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setVehicleType(key)}
+                      className={cn(
+                        'cursor-pointer rounded-xl border p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40',
+                        selected
+                          ? 'border-primary bg-primary/[0.06] ring-1 ring-primary'
+                          : 'border-border hover:border-foreground/25',
+                      )}
+                    >
+                      <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                        <Fuel
+                          className={cn('size-4', selected ? 'text-primary' : 'text-muted-foreground')}
+                          aria-hidden="true"
+                        />
+                        {v.label}
+                      </span>
+                      <span className="mt-1 block text-xs text-muted-foreground">{v.detail}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </fieldset>
 
-                {/* Big Yearly Savings Callout */}
-                <div className="mt-2">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight">
-                      ₹{yearlySavings.toLocaleString('en-IN')}
-                    </span>
-                    <span className="text-sm font-bold text-primary">/ year saved</span>
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    That is <span className="font-bold text-foreground">₹{monthlySavings.toLocaleString('en-IN')} saved every month</span> in pure petrol costs.
+            <dl className="mt-8 divide-y divide-border rounded-xl border border-border text-sm">
+              <div className="flex items-center justify-between px-4 py-3">
+                <dt className="text-muted-foreground">Monthly distance</dt>
+                <dd className="font-medium text-foreground">
+                  {monthlyKm.toLocaleString('en-IN')} km
+                  <span className="ml-1 text-xs text-muted-foreground">· {DAYS_PER_MONTH} days</span>
+                </dd>
+              </div>
+              <div className="flex items-center justify-between px-4 py-3">
+                <dt className="text-muted-foreground">Petrol running cost</dt>
+                <dd className="font-medium text-foreground">{inr(monthlyPetrolSpend)} / mo</dd>
+              </div>
+              <div className="flex items-center justify-between px-4 py-3">
+                <dt className="text-muted-foreground">Eparv running cost</dt>
+                <dd className="font-semibold text-emerald-600 dark:text-emerald-400">
+                  {inr(monthlyEparvSpend)} / mo
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          {/* Result */}
+          <div className="relative flex flex-col bg-[#0b1b2b] p-6 text-white sm:p-10">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-primary/25 blur-3xl"
+            />
+            <div className="relative">
+              <p className="text-sm font-medium text-white/60">Estimated yearly savings</p>
+              <p
+                aria-live="polite"
+                className="mt-2 text-5xl font-bold tracking-[-0.03em] sm:text-6xl"
+              >
+                {inr(yearlySavings)}
+              </p>
+              <p className="mt-2 text-sm text-white/70">
+                That&apos;s about{' '}
+                <span className="font-semibold text-white">{inr(monthlySavings)} every month</span>{' '}
+                back in your pocket.
+              </p>
+
+              <div className="mt-8 grid grid-cols-2 gap-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                  <p className="flex items-center gap-1.5 text-xs text-white/60">
+                    <Timer className="size-3.5 text-[#7fd3f3]" aria-hidden="true" />
+                    Payback period
                   </p>
+                  <p className="mt-1.5 text-xl font-semibold">~{paybackMonths} months</p>
                 </div>
-
-                {/* Payback & Carbon metrics */}
-                <div className="grid grid-cols-2 gap-3 mt-6">
-                  <div className="rounded-xl bg-card border border-border p-3.5 shadow-sm">
-                    <div className="flex items-center gap-1.5 text-energy text-xs font-semibold">
-                      <Sparkles className="size-3.5" />
-                      <span>Zero-Cost Payback</span>
-                    </div>
-                    <div className="text-xl font-extrabold text-foreground mt-1">
-                      ~{paybackMonths} Months
-                    </div>
-                    <div className="text-[10px] text-muted-foreground mt-0.5">
-                      Cycle pays for itself completely!
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl bg-card border border-border p-3.5 shadow-sm">
-                    <div className="flex items-center gap-1.5 text-emerald-600 text-xs font-semibold">
-                      <Leaf className="size-3.5" />
-                      <span>CO₂ Prevented</span>
-                    </div>
-                    <div className="text-xl font-extrabold text-foreground mt-1">
-                      {yearlyCo2SavedKg} kg
-                    </div>
-                    <div className="text-[10px] text-muted-foreground mt-0.5">
-                      Equal to planting ~{treesEquivalent} trees 🌲
-                    </div>
-                  </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                  <p className="flex items-center gap-1.5 text-xs text-white/60">
+                    <Leaf className="size-3.5 text-emerald-400" aria-hidden="true" />
+                    CO₂ avoided / year
+                  </p>
+                  <p className="mt-1.5 text-xl font-semibold">{yearlyCo2SavedKg} kg</p>
+                  <p className="text-[11px] text-white/50">≈ {treesEquivalent} trees planted</p>
                 </div>
               </div>
+            </div>
 
-              {/* Direct action buttons */}
-              <div className="space-y-2.5 pt-2">
-                <Link
-                  href="/book-test-ride"
-                  className="w-full inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-white shadow-md shadow-primary/25 hover:bg-primary/90 transition-all hover:-translate-y-0.5"
-                >
-                  <Calendar className="size-4" />
-                  <span>Book Free Test Ride in My City</span>
-                </Link>
-                <Link
-                  href="/electric-cycles"
-                  className="w-full inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
-                >
-                  <span>Explore Available Models & Prices</span>
-                  <ArrowRight className="size-3.5" />
-                </Link>
-              </div>
+            <div className="relative mt-8 flex flex-wrap items-center gap-3 lg:mt-auto lg:pt-8">
+              <Link
+                href="/book-test-ride"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
+              >
+                <CalendarCheck className="size-4" aria-hidden="true" />
+                Book a free test ride
+              </Link>
+              <Link
+                href="/electric-cycles"
+                className="inline-flex h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-medium text-white/80 transition-colors hover:text-white"
+              >
+                Explore models
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>
+
+        <p className="mx-auto mt-5 max-w-5xl text-center text-xs text-muted-foreground">
+          Estimate assumes petrol at ₹{PETROL_PRICE}/litre, {DAYS_PER_MONTH} riding days a month,
+          electricity at ~₹7.50/unit and an average cycle price of {inr(AVERAGE_CYCLE_PRICE)}.
+        </p>
       </div>
     </section>
   )
