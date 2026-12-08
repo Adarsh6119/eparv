@@ -4,6 +4,7 @@ import React from 'react'
 import { MapPin } from 'lucide-react'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { ContactLink } from '@/components/ContactCta'
 import { JsonLd } from '@/components/JsonLd'
 import { DealerApplicationSection } from '@/components/dealers/DealerApplicationSection'
 import { DealerBenefits } from '@/components/dealers/DealerBenefits'
@@ -176,16 +177,20 @@ export default async function BecomeADealerPage() {
       {/* Confidential Dealership Application Form */}
       <DealerApplicationSection />
 
-      {/* Footer-area secondary customer links (max 1 test-ride mention per SEO policy) */}
+      {/* Footer-area secondary customer links */}
       <div className="container max-w-5xl pt-2 text-center text-xs text-muted-foreground">
         Looking to buy an Eparv cycle instead?{' '}
         <Link href="/dealers" className="font-semibold text-primary hover:underline">
           Find a dealer near you
         </Link>{' '}
         or{' '}
-        <Link href="/book-test-ride" className="font-semibold text-primary hover:underline">
-          schedule a test ride
-        </Link>
+        <ContactLink
+          kind="whatsapp"
+          placement="become_a_dealer_buyer"
+          className="font-semibold text-primary hover:underline"
+        >
+          WhatsApp our sales team
+        </ContactLink>
         .
       </div>
 

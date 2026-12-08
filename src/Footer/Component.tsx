@@ -7,6 +7,7 @@ import {
   Building2,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   ShieldCheck,
   Sparkles,
@@ -18,6 +19,7 @@ import { COMPANY_DETAILS } from '@/data/company'
 import { DEALERSHIP_STATES } from '@/data/dealershipConfig'
 import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
 import { CMSLink } from '@/components/Link'
+import { ContactLink } from '@/components/ContactCta'
 import { Logo } from '@/components/Logo/Logo'
 
 export async function Footer() {
@@ -41,13 +43,22 @@ export async function Footer() {
             </p>
 
             <div className="space-y-2 pt-2 text-xs text-slate-300">
-              <a
-                href={`tel:${COMPANY_DETAILS.contact.phone.replace(/^tel:/, '')}`}
+              <ContactLink
+                kind="call"
+                placement="footer"
                 className="flex items-center gap-2 text-slate-300 hover:text-primary transition-colors"
               >
-                <Phone className="size-3.5 text-primary shrink-0" />
+                <Phone className="size-3.5 text-primary shrink-0" aria-hidden="true" />
                 <span>{COMPANY_DETAILS.contact.phoneFormatted}</span>
-              </a>
+              </ContactLink>
+              <ContactLink
+                kind="whatsapp"
+                placement="footer"
+                className="flex items-center gap-2 text-slate-300 hover:text-emerald-400 transition-colors"
+              >
+                <MessageCircle className="size-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
+                <span>WhatsApp {COMPANY_DETAILS.contact.phoneFormatted}</span>
+              </ContactLink>
               <a
                 href={`mailto:${COMPANY_DETAILS.contact.email}`}
                 className="flex items-center gap-2 text-slate-300 hover:text-primary transition-colors"
@@ -297,9 +308,13 @@ export async function Footer() {
             <Link href="/become-a-dealer" className="text-slate-400 hover:text-white transition-colors">
               Become a Dealer
             </Link>
-            <Link href="/book-test-ride" className="text-slate-400 hover:text-white transition-colors">
-              Book a Free Test Ride
-            </Link>
+            <ContactLink
+              kind="whatsapp"
+              placement="footer_links"
+              className="text-slate-400 hover:text-white transition-colors"
+            >
+              WhatsApp Us
+            </ContactLink>
             <Link href="/contact" className="text-slate-400 hover:text-white transition-colors">
               Contact Us
             </Link>

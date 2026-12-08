@@ -3,11 +3,13 @@
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ArrowRight, Menu, SearchIcon, X } from 'lucide-react'
+import { Menu, MessageCircle, Phone, SearchIcon, X } from 'lucide-react'
 
 import type { Header as HeaderType } from '@/payload-types'
 
+import { ContactLink } from '@/components/ContactCta'
 import { CMSLink } from '@/components/Link'
+import { PHONE_DISPLAY } from '@/utilities/contactLinks'
 import { cn } from '@/utilities/ui'
 
 type NavLink = NonNullable<HeaderType['navItems']>[number]['link']
@@ -27,8 +29,8 @@ const isActivePath = (pathname: string, href: string | null) =>
 
 const desktopLinkClass = (active: boolean) =>
   cn(
-    'relative whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm',
-    'after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary after:transition-transform after:duration-200 xl:after:inset-x-3',
+    'relative whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm',
+    'after:absolute after:inset-x-2 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary after:transition-transform after:duration-200 xl:after:inset-x-3',
     active
       ? 'text-foreground after:scale-x-100'
       : 'text-foreground/65 after:scale-x-0 hover:text-foreground',
@@ -86,7 +88,7 @@ export const HeaderNav: React.FC<{ data: HeaderType; scrolled?: boolean }> = ({ 
           </Link>
         )}
 
-        <span className="mx-2 h-5 w-px bg-border" aria-hidden="true" />
+        <span className="mx-1.5 h-5 w-px bg-border xl:mx-2" aria-hidden="true" />
 
         <Link
           href="/search"
@@ -95,16 +97,25 @@ export const HeaderNav: React.FC<{ data: HeaderType; scrolled?: boolean }> = ({ 
           <span className="sr-only">Search</span>
           <SearchIcon className="size-[18px]" aria-hidden="true" />
         </Link>
-        <Link
-          href="/electric-cycles"
-          className="group ml-2 inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[0_6px_18px_-8px_rgba(19,165,222,0.8)] transition-all hover:-translate-y-px hover:bg-primary/90"
+        <ContactLink
+          kind="call"
+          placement="header"
+          aria-label={`Call Eparv on ${PHONE_DISPLAY}`}
+          className="ml-0.5 inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-xl px-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted xl:ml-1 xl:px-2.5"
         >
-          Shop Now
-          <ArrowRight
-            className="size-3.5 transition-transform group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </Link>
+          <span className="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <Phone className="size-3.5" aria-hidden="true" />
+          </span>
+          <span className="hidden xl:inline">{PHONE_DISPLAY}</span>
+        </ContactLink>
+        <ContactLink
+          kind="whatsapp"
+          placement="header"
+          className="ml-1 inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#15803d] px-3 text-sm xl:px-4 font-semibold text-white shadow-[0_6px_18px_-8px_rgba(21,128,61,0.8)] transition-all hover:-translate-y-px hover:bg-[#166534]"
+        >
+          <MessageCircle className="size-4" aria-hidden="true" />
+          WhatsApp
+        </ContactLink>
       </nav>
 
       {/* Mobile Hamburger Button */}
@@ -163,14 +174,26 @@ export const HeaderNav: React.FC<{ data: HeaderType; scrolled?: boolean }> = ({ 
                 <SearchIcon className="size-5 text-muted-foreground" aria-hidden="true" />
                 Search
               </Link>
-              <Link
-                href="/electric-cycles"
-                onClick={closeMenu}
-                className="mt-3 flex h-12 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90"
-              >
-                Shop Now
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
+              <div className="mt-3 grid gap-2">
+                <ContactLink
+                  kind="whatsapp"
+                  placement="mobile_menu"
+                  onClick={closeMenu}
+                  className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#15803d] text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#166534]"
+                >
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  WhatsApp us
+                </ContactLink>
+                <ContactLink
+                  kind="call"
+                  placement="mobile_menu"
+                  onClick={closeMenu}
+                  className="flex h-12 items-center justify-center gap-2 rounded-xl border border-border text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                >
+                  <Phone className="size-4 text-primary" aria-hidden="true" />
+                  Call {PHONE_DISPLAY}
+                </ContactLink>
+              </div>
             </nav>
           </div>
         </>

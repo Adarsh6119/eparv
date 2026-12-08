@@ -4,12 +4,14 @@ import Link from 'next/link'
 import React from 'react'
 import {
   ArrowRight,
-  Calendar,
   CheckCircle2,
   Gauge,
+  MessageCircle,
+  Phone,
   Zap,
 } from 'lucide-react'
 
+import { ContactLink } from '@/components/ContactCta'
 import { Media } from '@/components/Media'
 import { cn } from '@/utilities/ui'
 import { formatInrPrice, resolveCmsProductPrice } from '@/utilities/productPricing'
@@ -181,13 +183,26 @@ export const ProductCard: React.FC<{
           <ArrowRight className="size-3.5" />
         </Link>
 
-        <Link
-          href={`/book-test-ride?model=${resolvedSlug}`}
-          className="w-full inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-border bg-card text-xs font-bold text-foreground hover:bg-muted transition-colors"
-        >
-          <Calendar className="size-3.5 text-energy" />
-          <span>Book Free Test Ride</span>
-        </Link>
+        <div className="grid grid-cols-2 gap-2">
+          <ContactLink
+            kind="whatsapp"
+            placement="product_card"
+            context={{ model: displayName }}
+            aria-label={`Ask about ${displayName} on WhatsApp`}
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-[#15803d] text-xs font-bold text-white transition-colors hover:bg-[#166534]"
+          >
+            <MessageCircle className="size-3.5" aria-hidden="true" />
+            <span>WhatsApp</span>
+          </ContactLink>
+          <ContactLink
+            kind="call"
+            placement="product_card"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-border bg-card text-xs font-bold text-foreground transition-colors hover:bg-muted"
+          >
+            <Phone className="size-3.5 text-primary" aria-hidden="true" />
+            <span>Call</span>
+          </ContactLink>
+        </div>
       </div>
     </article>
   )

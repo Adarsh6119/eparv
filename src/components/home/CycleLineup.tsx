@@ -2,7 +2,18 @@
 
 import Link from 'next/link'
 import React, { useState } from 'react'
-import { ArrowRight, Calendar, Gauge, LayoutGrid, Route, Table, Zap } from 'lucide-react'
+import {
+  ArrowRight,
+  Gauge,
+  LayoutGrid,
+  MessageCircle,
+  Phone,
+  Route,
+  Table,
+  Zap,
+} from 'lucide-react'
+
+import { ContactLink } from '@/components/ContactCta'
 
 import {
   findStudioImage,
@@ -550,17 +561,20 @@ export const CycleLineup: React.FC<CycleLineupProps> = ({
                         )}
                       </div>
                       <div className="mt-4 grid grid-cols-2 gap-2">
-                        <Link
-                          href={`/book-test-ride?model=${cycle.slug}`}
-                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-border text-sm font-medium text-foreground transition-colors hover:border-foreground/25 hover:bg-muted"
+                        <ContactLink
+                          kind="whatsapp"
+                          placement="lineup_card"
+                          context={{ model: cycle.name }}
+                          aria-label={`Ask about ${cycle.name} on WhatsApp`}
+                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#15803d] text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
                         >
-                          <Calendar className="size-4 text-primary" aria-hidden="true" />
-                          Test ride
-                        </Link>
+                          <MessageCircle className="size-4" aria-hidden="true" />
+                          WhatsApp
+                        </ContactLink>
                         <Link
                           href={href}
                           aria-label={`View ${cycle.name} details`}
-                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-border text-sm font-medium text-foreground transition-colors hover:border-foreground/25 hover:bg-muted"
                         >
                           Details
                           <ArrowRight className="size-4" aria-hidden="true" />
@@ -595,13 +609,23 @@ export const CycleLineup: React.FC<CycleLineupProps> = ({
                     <Table className="size-4" aria-hidden="true" />
                     Compare specs
                   </button>
-                  <Link
-                    href="/contact"
+                  <ContactLink
+                    kind="whatsapp"
+                    placement="lineup_help"
+                    message="Hi Eparv, please help me choose the right electric cycle for my daily commute."
+                    className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#15803d] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+                  >
+                    <MessageCircle className="size-4" aria-hidden="true" />
+                    Ask on WhatsApp
+                  </ContactLink>
+                  <ContactLink
+                    kind="call"
+                    placement="lineup_help"
                     className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                   >
-                    Talk to an expert
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
+                    <Phone className="size-4 text-primary" aria-hidden="true" />
+                    Call an expert
+                  </ContactLink>
                 </div>
               </div>
             )}

@@ -4,7 +4,8 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
-import { LeadForm } from '@/components/LeadForm'
+import { ContactCtaGroup } from '@/components/ContactCta'
+import { CallbackSection } from '@/components/ContactCta/CallbackSection'
 import { Media } from '@/components/Media'
 import { ProductCard } from '@/components/ProductCard'
 import { SeoFaqSection } from '@/components/SeoFaq'
@@ -118,12 +119,7 @@ export const CityLanding: React.FC<{ data: CityPageData }> = async ({ data }) =>
               </p>
             ))}
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="#test-ride"
-                className="inline-flex h-11 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-              >
-                Book a free test ride in {city}
-              </Link>
+              <ContactCtaGroup placement="city_landing_hero" context={{ city }} size="md" />
               <Link
                 href="/electric-cycles"
                 className="inline-flex h-11 items-center rounded-md border px-6 text-sm font-medium transition-colors hover:bg-muted"
@@ -349,8 +345,8 @@ export const CityLanding: React.FC<{ data: CityPageData }> = async ({ data }) =>
                 body: 'Compare the range and prices above, or browse every model on the Electric Cycles page.',
               },
               {
-                title: 'Ride it first',
-                body: `Book the free doorstep test ride through the form below and try your actual daily route in ${city}.`,
+                title: 'Call or WhatsApp us',
+                body: `Get the on-road price and offers for ${city} from our sales team — or request a call back through the form below.`,
               },
               {
                 title: 'Confirm your order',
@@ -375,24 +371,15 @@ export const CityLanding: React.FC<{ data: CityPageData }> = async ({ data }) =>
           </ol>
         </section>
 
-        {/* Test-ride lead form */}
-        <section id="test-ride" aria-labelledby="test-ride-heading" className="mt-16">
-          <div className="rounded-xl border bg-muted/30 p-6 md:p-10">
-            <h2 id="test-ride-heading" className="mb-2 text-2xl font-semibold tracking-tight">
-              Book a free test ride in {city}
-            </h2>
-            <p className="mb-6 max-w-2xl text-sm text-muted-foreground">
-              Share your details and the Eparv team will arrange a ride at your address in {city} —
-              on the routes you actually commute, with pricing and delivery timelines for {state}.
-            </p>
-            <LeadForm
-              type="test-ride"
-              products={productOptions}
-              defaultCity={city}
-              submitLabel={`Request test ride in ${city}`}
-            />
-          </div>
-        </section>
+        {/* Call / WhatsApp + call-back lead form */}
+        <CallbackSection
+          place={city}
+          defaultCity={city}
+          products={productOptions}
+          placement="city_landing_form"
+          description={`Call or WhatsApp our sales team for the on-road price, current offers and delivery timeline in ${city}, ${state}.`}
+          className="mt-16"
+        />
 
         <SeoFaqSection faqs={data.faqs} title={`${city} electric cycle — FAQs`} />
 

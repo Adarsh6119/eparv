@@ -20,7 +20,7 @@ import {
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { CycleLineup } from '@/components/home/CycleLineup'
 import { TrustBadges } from '@/components/home/TrustBadges'
-import { TestRideBanner } from '@/components/home/TestRideBanner'
+import { ContactBanner } from '@/components/home/ContactBanner'
 import { FaqBlock, RelatedLinks } from '@/components/seo'
 import { JsonLd } from '@/components/JsonLd'
 import { getServerSideURL } from '@/utilities/getURL'
@@ -427,7 +427,7 @@ export default async function CataloguePage({ searchParams }: Args) {
       </section>
 
       {/* Test Ride & Dealer Locator Banner */}
-      <TestRideBanner />
+      <ContactBanner />
 
       <JsonLd data={breadcrumbsSchema} />
       <JsonLd data={itemListSchema} />

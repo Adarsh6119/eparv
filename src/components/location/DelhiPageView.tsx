@@ -38,7 +38,7 @@ import {
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { FaqBlock } from '@/components/seo'
 import { JsonLd } from '@/components/JsonLd'
-import { LeadForm } from '@/components/LeadForm'
+import { CallbackSection } from '@/components/ContactCta/CallbackSection'
 import { COMPANY_DETAILS } from '@/data/company'
 import { MODEL_LIST } from '@/data/models'
 import { getServerSideURL } from '@/utilities/getURL'
@@ -1080,8 +1080,8 @@ export const DelhiPageView: React.FC = () => {
                   text: 'Compare range, motor, battery capacity and prices in the online catalogue.',
                 },
                 {
-                  step: 'Step 2: Book a Free Test Ride',
-                  text: 'A 20-minute ride is arranged at your doorstep or nearby dealer point with no obligation to buy.',
+                  step: 'Step 2: Call or WhatsApp Us',
+                  text: 'Our sales team shares the on-road price and current offers and answers every question — or request a call back from the form on this page.',
                 },
                 {
                   step: 'Step 3: Send an Enquiry',
@@ -1668,50 +1668,21 @@ export const DelhiPageView: React.FC = () => {
           id="delhi-faq"
         />
 
-        {/* ─── CTA: Book Test Ride ─── */}
-        <section className="my-12 rounded-2xl border-2 border-primary bg-gradient-to-br from-primary/10 via-card to-energy/10 p-6 sm:p-8 text-center space-y-6">
-          <div className="space-y-3">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
-              Book Your Free Electric Cycle in Delhi Test Ride Today
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              Choosing an electric cycle in Delhi should not be hard: look at the models, ride on your
-              own daily route, and then decide. Book a free 20-minute test ride brought straight to your
-              door anywhere in Delhi or NCR with zero purchase obligation.
-            </p>
-          </div>
-
-          <div className="max-w-xl mx-auto text-left bg-card rounded-2xl p-6 sm:p-8 border border-border shadow-md">
-            <LeadForm
-              type="test-ride"
-              defaultCity="Delhi"
-              submitLabel="Book Free Test Ride in Delhi"
-              products={[
-                { slug: 'eparv-savitri', name: 'Eparv Savitri (₹18,999)' },
-                { slug: 'eparv-panther', name: 'Eparv Panther (₹19,999)' },
-                { slug: 'eparv-satya', name: 'Eparv Satya (₹21,000)' },
-                { slug: 'eparv-visalka', name: 'Eparv Visalka (₹24,999)' },
-                { slug: 'eparv-lahari', name: 'Eparv Lahari (₹25,999)' },
-              ]}
-            />
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <a
-              href={COMPANY_DETAILS.contact.phoneTel}
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-6 text-xs sm:text-sm font-bold text-white hover:bg-primary/90 transition-all"
-            >
-              <Phone className="size-4" />
-              Call / WhatsApp: {COMPANY_DETAILS.contact.phoneFormatted}
-            </a>
-            <a
-              href={`mailto:${COMPANY_DETAILS.contact.email}`}
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-6 text-xs sm:text-sm font-semibold text-foreground hover:bg-muted/30 transition-all"
-            >
-              Email: {COMPANY_DETAILS.contact.email}
-            </a>
-          </div>
-        </section>
+        {/* ─── CTA: Call / WhatsApp + call-back form ─── */}
+        <CallbackSection
+          place="Delhi"
+          defaultCity="Delhi"
+          placement="city_page_form"
+          description="Call or WhatsApp our sales team for the on-road price, current offers and doorstep delivery anywhere in Delhi and NCR."
+          products={[
+            { slug: 'eparv-savitri', name: 'Eparv Savitri (₹18,999)' },
+            { slug: 'eparv-panther', name: 'Eparv Panther (₹19,999)' },
+            { slug: 'eparv-satya', name: 'Eparv Satya (₹21,000)' },
+            { slug: 'eparv-visalka', name: 'Eparv Visalka (₹24,999)' },
+            { slug: 'eparv-lahari', name: 'Eparv Lahari (₹25,999)' },
+          ]}
+          className="my-12"
+        />
 
         {/* ─── Internal Links ─── */}
         <section className="my-12 pt-8 border-t border-border/60">

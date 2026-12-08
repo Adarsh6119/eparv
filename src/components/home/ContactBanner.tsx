@@ -2,16 +2,24 @@
 
 import Link from 'next/link'
 import React, { useState } from 'react'
-import { CalendarCheck, Check, MapPin } from 'lucide-react'
+import { Check, Clock, MapPin, MessageCircle, Phone } from 'lucide-react'
 
+import { ContactLink } from '@/components/ContactCta'
 import { STATE_HUBS, CITIES, type StateHubSlug } from '@/data/cities'
+import {
+  CONTACT_HOURS,
+  PHONE_DISPLAY,
+  callButtonClass,
+  whatsappButtonClass,
+} from '@/utilities/contactLinks'
 import { cn } from '@/utilities/ui'
 
 import { SectionHeader } from './SectionHeader'
 
-const PERKS = ['20-minute dedicated ride', 'No purchase required', 'At your doorstep or a showroom']
+const PERKS = ['Price & offers for your city', 'Help choosing the right model', 'Delivery & dealer details']
 
-export const TestRideBanner: React.FC = () => {
+/** Lead banner: pick a city, then call or WhatsApp the sales team with that city prefilled. */
+export const ContactBanner: React.FC = () => {
   const [activeStateHub, setActiveStateHub] = useState<StateHubSlug>('delhi-ncr')
   const [selectedCity, setSelectedCity] = useState<string>('Delhi')
 
@@ -25,7 +33,7 @@ export const TestRideBanner: React.FC = () => {
   }
 
   return (
-    <section id="test-ride-banner" aria-labelledby="test-ride-heading" className="py-16 sm:py-20">
+    <section id="contact-banner" aria-labelledby="contact-banner-heading" className="py-16 sm:py-20">
       <div className="container">
         <div className="relative overflow-hidden rounded-[2rem] bg-[#0b1b2b] p-6 text-white sm:p-10 lg:p-14">
           <div
@@ -44,17 +52,17 @@ export const TestRideBanner: React.FC = () => {
           <div className="relative grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <SectionHeader
-                id="test-ride-heading"
+                id="contact-banner-heading"
                 tone="inverted"
                 align="left"
-                eyebrow="Free test ride"
+                eyebrow="Talk to our sales team"
                 title={
                   <>
-                    Feel the difference.{' '}
-                    <span className="text-[#7fd3f3]">Book a free test ride.</span>
+                    Get the best price.{' '}
+                    <span className="text-[#7fd3f3]">Call or WhatsApp us.</span>
                   </>
                 }
-                description="Feel the 250W motor pull, test the dual disc brakes and check how the frame fits you. Doorstep slots or showroom rides across our service cities."
+                description="Tell us your city and the model you like — our team will share the on-road price, current offers, delivery timeline and your nearest authorised dealer."
               />
               <ul className="mt-8 flex flex-col gap-3 text-sm text-white/80 sm:flex-row sm:flex-wrap sm:gap-x-6">
                 {PERKS.map((perk) => (
@@ -66,10 +74,14 @@ export const TestRideBanner: React.FC = () => {
                   </li>
                 ))}
               </ul>
+              <p className="mt-6 flex items-center gap-2 text-xs text-white/60">
+                <Clock className="size-3.5 text-[#7fd3f3]" aria-hidden="true" />
+                {CONTACT_HOURS}
+              </p>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-5 backdrop-blur-sm sm:p-6 lg:col-span-5">
-              <p className="text-sm font-semibold">Where would you like to ride?</p>
+              <p className="text-sm font-semibold">Where are you located?</p>
 
               <div
                 role="group"
@@ -121,17 +133,28 @@ export const TestRideBanner: React.FC = () => {
                 <MapPin className="size-3.5 text-[#7fd3f3]" aria-hidden="true" />
                 <span>
                   <span className="font-semibold text-white">{selectedCity}</span>, {currentHub.displayName} ·
-                  doorstep or showroom slot on your preferred date
+                  price, offers and delivery for your city
                 </span>
               </p>
 
-              <Link
-                href={`/book-test-ride?city=${encodeURIComponent(selectedCity)}`}
-                className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
+              <ContactLink
+                kind="whatsapp"
+                placement="contact_banner"
+                context={{ city: selectedCity }}
+                className={cn(whatsappButtonClass('lg'), 'mt-4 w-full hover:translate-y-0')}
               >
-                <CalendarCheck className="size-4" aria-hidden="true" />
-                Book test ride in {selectedCity}
-              </Link>
+                <MessageCircle className="size-4" aria-hidden="true" />
+                WhatsApp us from {selectedCity}
+              </ContactLink>
+              <ContactLink
+                kind="call"
+                placement="contact_banner"
+                aria-label={`Call Eparv on ${PHONE_DISPLAY}`}
+                className={cn(callButtonClass('lg', 'dark'), 'mt-2 w-full')}
+              >
+                <Phone className="size-4" aria-hidden="true" />
+                Call {PHONE_DISPLAY}
+              </ContactLink>
               <Link
                 href="/dealers"
                 className="mt-2 inline-flex h-10 w-full items-center justify-center rounded-xl text-sm font-medium text-white/70 transition-colors hover:bg-white/5 hover:text-white"

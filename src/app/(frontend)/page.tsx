@@ -3,9 +3,11 @@ import Link from 'next/link'
 import React from 'react'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
-import { ArrowRight, LayoutGrid, MessageCircle, Plus, Store, Zap } from 'lucide-react'
+import { ArrowRight, LayoutGrid, MessageCircle, Phone, Plus, Store, Zap } from 'lucide-react'
 
 import { Card } from '@/components/Card'
+import { ContactLink } from '@/components/ContactCta'
+import { CONTACT_HOURS, PHONE_DISPLAY } from '@/utilities/contactLinks'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { GUIDES } from '@/data/guides'
 import { cn } from '@/utilities/ui'
@@ -18,7 +20,7 @@ import { RidingModes } from '@/components/home/RidingModes'
 import { TechAnatomy } from '@/components/home/TechAnatomy'
 import { OwnershipJourney } from '@/components/home/OwnershipJourney'
 import { TestimonialsSection } from '@/components/home/TestimonialsSection'
-import { TestRideBanner } from '@/components/home/TestRideBanner'
+import { ContactBanner } from '@/components/home/ContactBanner'
 import { SectionHeader } from '@/components/home/SectionHeader'
 
 export const dynamic = 'force-dynamic'
@@ -27,7 +29,7 @@ const FAQS = [
   {
     question: 'How do I buy an Eparv electric cycle?',
     answer:
-      'Browse our catalogue online, compare models, and send an enquiry directly from any product page or book a free test ride. Our customer support team confirms pricing, custom accessories, and doorstep delivery for your city before anything is finalized.',
+      `Browse our catalogue online and compare models, then call or WhatsApp our sales team on ${PHONE_DISPLAY}. The team confirms pricing, custom accessories, and doorstep delivery for your city before anything is finalized.`,
   },
   {
     question: 'Do I need a driving license or RTO registration to ride an Eparv cycle?',
@@ -42,7 +44,7 @@ const FAQS = [
   {
     question: 'Can I try an Eparv cycle before making a purchase?',
     answer:
-      'Yes, absolutely! We offer free 20-minute test rides. Simply visit our "Book a Test Ride" page, pick your preferred model and city, and our authorized team will schedule a slot either at your doorstep or nearest dealership.',
+      `Yes. Call or WhatsApp our team on ${PHONE_DISPLAY} with your city and preferred model, and we will arrange a ride at your nearest authorised dealer or at your doorstep where available.`,
   },
   {
     question: 'What warranty and after-sales service does Eparv provide?',
@@ -74,7 +76,7 @@ const NEXT_STEPS = [
     icon: Store,
     title: 'Find a dealer near you',
     description:
-      'Walk-in test rides, doorstep delivery, genuine accessories and servicing through our authorised dealer network.',
+      'Showroom visits, doorstep delivery, genuine accessories and servicing through our authorised dealer network.',
     links: [{ href: '/dealers', label: 'Browse dealers' }],
     featured: false,
   },
@@ -155,8 +157,8 @@ export default async function HomePage() {
       {/* 7. 4-STEP EFFORTLESS OWNERSHIP JOURNEY */}
       <OwnershipJourney />
 
-      {/* 8. TEST RIDE & CITY ACTION BANNER */}
-      <TestRideBanner />
+      {/* 8. CALL / WHATSAPP LEAD BANNER */}
+      <ContactBanner />
 
       {/* 9. SOCIAL PROOF & CUSTOMER REVIEWS */}
       <TestimonialsSection />
@@ -233,13 +235,24 @@ export default async function HomePage() {
                 <p className="mt-1 text-sm text-muted-foreground">
                   Talk to our team about models, pricing and delivery in your city.
                 </p>
-                <Link
-                  href="/contact"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                >
-                  Contact support
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <ContactLink
+                    kind="whatsapp"
+                    placement="home_faq"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#15803d] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+                  >
+                    <MessageCircle className="size-4" aria-hidden="true" />
+                    WhatsApp
+                  </ContactLink>
+                  <ContactLink
+                    kind="call"
+                    placement="home_faq"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-border px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                  >
+                    <Phone className="size-4 text-primary" aria-hidden="true" />
+                    Call now
+                  </ContactLink>
+                </div>
               </div>
             </div>
           </div>
@@ -346,32 +359,36 @@ export default async function HomePage() {
               </h2>
               <p className="mt-4 text-base leading-relaxed text-white sm:text-lg">
                 Join riders across India who save on petrol, skip the traffic and breathe cleaner
-                air. Book your free test ride today.
+                air. Call or WhatsApp us for today&apos;s price and offers in your city.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="/book-test-ride"
-                  className="group inline-flex h-12 items-center gap-2 rounded-xl bg-white px-7 text-sm font-semibold text-[#0a5a82] shadow-lg transition-all hover:-translate-y-0.5"
+                <ContactLink
+                  kind="whatsapp"
+                  placement="home_final_cta"
+                  className="inline-flex h-12 items-center gap-2 rounded-xl bg-white px-7 text-sm font-semibold text-[#0a5a82] shadow-lg transition-all hover:-translate-y-0.5"
                 >
-                  Book a free test ride
-                  <ArrowRight
-                    className="size-4 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
+                  <MessageCircle className="size-4 text-[#15803d]" aria-hidden="true" />
+                  WhatsApp us
+                </ContactLink>
+                <ContactLink
+                  kind="call"
+                  placement="home_final_cta"
+                  aria-label={`Call Eparv on ${PHONE_DISPLAY}`}
+                  className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/40 px-7 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                >
+                  <Phone className="size-4" aria-hidden="true" />
+                  Call {PHONE_DISPLAY}
+                </ContactLink>
+              </div>
+              <p className="mt-4 text-sm text-white/80">
+                {CONTACT_HOURS} ·{' '}
                 <Link
                   href="/electric-cycles"
-                  className="inline-flex h-12 items-center rounded-xl border border-white/40 px-7 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                  className="font-medium text-white underline underline-offset-4 hover:no-underline"
                 >
                   Explore all cycles
                 </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex h-12 items-center px-4 text-sm font-medium text-white underline-offset-4 hover:underline"
-                >
-                  Contact support
-                </Link>
-              </div>
+              </p>
             </div>
           </div>
         </div>
@@ -385,7 +402,7 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   description:
-    'Eparv builds dependable electric cycles for daily commutes, weekend rides and delivery fleets across India. 250W BLDC motor, 110km range, 5-year frame warranty. Book a test ride today.',
+    'Eparv builds dependable electric cycles for daily commutes, weekend rides and delivery fleets across India. 250W BLDC motor, 110km range, 5-year frame warranty. Call or WhatsApp us today.',
   openGraph: mergeOpenGraph({
     description:
       'Eparv builds dependable electric cycles for daily commutes, weekend rides and delivery fleets across India. 250W BLDC motor, up to 110km range.',

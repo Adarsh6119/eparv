@@ -172,10 +172,10 @@ export default async function GuidePostPage({ params: paramsPromise }: Args) {
         description: 'View full lineup with specs and on-road prices',
       },
       {
-        title: 'Book a Free Doorstep Test Ride',
-        url: '/book-test-ride',
+        title: 'Call or WhatsApp Our Sales Team',
+        url: '/contact',
         category: 'intent' as const,
-        description: 'Experience instant electric torque in your city',
+        description: 'Price, offers and delivery details for your city',
       },
     ]
 

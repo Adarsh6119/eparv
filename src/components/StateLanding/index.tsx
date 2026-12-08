@@ -2,7 +2,8 @@ import Link from 'next/link'
 import React from 'react'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
-import { LeadForm } from '@/components/LeadForm'
+import { ContactCtaGroup } from '@/components/ContactCta'
+import { CallbackSection } from '@/components/ContactCta/CallbackSection'
 import { SeoFaqSection } from '@/components/SeoFaq'
 import { citiesForStatePage, otherStatePages } from '@/cities'
 import type { StatePageData } from '@/cities/types'
@@ -47,20 +48,21 @@ export const StateLanding: React.FC<{ data: StatePageData }> = async ({ data }) 
                 <dd className="font-semibold">{cities.length}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-muted-foreground">Free test rides</dt>
-                <dd className="font-semibold">Every city</dd>
+                <dt className="text-muted-foreground">Call &amp; WhatsApp</dt>
+                <dd className="font-semibold">Mon – Sat</dd>
               </div>
               <div className="flex items-baseline justify-between gap-3">
                 <dt className="text-muted-foreground">Licence needed</dt>
                 <dd className="font-semibold">None</dd>
               </div>
             </dl>
-            <a
-              href="#test-ride"
-              className="inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              Book a test ride in {data.state}
-            </a>
+            <ContactCtaGroup
+              placement="state_landing_aside"
+              context={{ city: data.state }}
+              size="md"
+              fullWidth
+              className="gap-2"
+            />
           </aside>
         </header>
 
@@ -110,18 +112,12 @@ export const StateLanding: React.FC<{ data: StatePageData }> = async ({ data }) 
           </div>
         </section>
 
-        <section id="test-ride" aria-labelledby="state-lead-heading" className="mt-16">
-          <div className="rounded-xl border bg-muted/30 p-6 md:p-10">
-            <h2 id="state-lead-heading" className="mb-2 text-2xl font-semibold tracking-tight">
-              Book a test ride in {data.state}
-            </h2>
-            <p className="mb-6 max-w-2xl text-sm text-muted-foreground">
-              Tell us where you are in {data.state} and the Eparv team will arrange a test ride at
-              your address, with the delivery timeline for your town confirmed upfront.
-            </p>
-            <LeadForm type="test-ride" submitLabel={`Request test ride in ${data.state}`} />
-          </div>
-        </section>
+        <CallbackSection
+          place={data.state}
+          placement="state_landing_form"
+          description={`Tell us where you are in ${data.state} — our sales team will share the on-road price, current offers and the delivery timeline for your town.`}
+          className="mt-16"
+        />
 
         <SeoFaqSection faqs={data.faqs} title={`${data.state} electric cycles — FAQs`} />
 

@@ -9,6 +9,7 @@ import {
   Compass,
   Mail,
   MapPin,
+  MessageCircle,
   PhoneCall,
   Sparkles,
   Store,
@@ -16,6 +17,7 @@ import {
   Zap,
 } from 'lucide-react'
 
+import { ContactLink } from '@/components/ContactCta'
 import { COMPANY_DETAILS } from '@/data/company'
 
 export const AboutCta: React.FC = () => {
@@ -52,19 +54,20 @@ export const AboutCta: React.FC = () => {
               </div>
               <h3 className="font-bold text-xl text-foreground">For Riders & Commuters</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Take an Eparv electric cycle for a spin in your neighborhood or locate your closest
-                authorized experience center.
+                Get the latest price, offers and model advice from our sales team on a call or
+                WhatsApp, or locate your closest authorized showroom.
               </p>
             </div>
 
             <div className="space-y-2.5 pt-2">
-              <Link
-                href="/book-test-ride"
-                className="w-full inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-primary/90 transition-all"
+              <ContactLink
+                kind="whatsapp"
+                placement="about_cta"
+                className="w-full inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#15803d] px-4 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#166534] transition-all"
               >
-                <span>Book Free Test Ride</span>
-                <ArrowRight className="size-4" />
-              </Link>
+                <MessageCircle className="size-4" aria-hidden="true" />
+                <span>WhatsApp our sales team</span>
+              </ContactLink>
               <Link
                 href="/dealers"
                 className="w-full inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-muted/40 px-4 text-xs sm:text-sm font-semibold text-foreground hover:bg-muted transition-all"
@@ -153,13 +156,22 @@ export const AboutCta: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={COMPANY_DETAILS.contact.phoneTel}
+            <ContactLink
+              kind="call"
+              placement="about_support"
               className="inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-4 text-xs sm:text-sm font-bold text-white hover:bg-primary/90 transition-all"
             >
-              <PhoneCall className="size-4" />
+              <PhoneCall className="size-4" aria-hidden="true" />
               <span>{COMPANY_DETAILS.contact.phoneFormatted}</span>
-            </a>
+            </ContactLink>
+            <ContactLink
+              kind="whatsapp"
+              placement="about_support"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#15803d] px-4 text-xs sm:text-sm font-bold text-white hover:bg-[#166534] transition-all"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" />
+              <span>WhatsApp</span>
+            </ContactLink>
             <a
               href={`mailto:${COMPANY_DETAILS.contact.email}`}
               className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-xs sm:text-sm font-semibold text-foreground hover:border-primary/50 transition-all"

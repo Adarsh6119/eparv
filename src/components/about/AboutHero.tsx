@@ -6,13 +6,17 @@ import {
   ArrowRight,
   Award,
   BatteryCharging,
-  Compass,
   FileCheck2,
   MapPin,
+  MessageCircle,
+  Phone,
   ShieldCheck,
   Sparkles,
   Zap,
 } from 'lucide-react'
+
+import { ContactLink } from '@/components/ContactCta'
+import { PHONE_DISPLAY } from '@/utilities/contactLinks'
 
 const PILLARS = [
   { icon: Zap, label: '250W High-Torque BLDC' },
@@ -74,13 +78,24 @@ export const AboutHero: React.FC = () => {
               <ArrowRight className="size-4" />
             </Link>
 
-            <Link
-              href="/book-test-ride"
+            <ContactLink
+              kind="whatsapp"
+              placement="about_hero"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#15803d] px-6 text-sm font-bold text-white shadow-lg shadow-[#15803d]/25 hover:bg-[#166534] transition-all hover:-translate-y-0.5"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" />
+              <span>WhatsApp us</span>
+            </ContactLink>
+
+            <ContactLink
+              kind="call"
+              placement="about_hero"
+              aria-label={`Call Eparv on ${PHONE_DISPLAY}`}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 backdrop-blur-sm px-6 text-sm font-bold text-white hover:bg-white/10 hover:border-white/40 transition-all"
             >
-              <Compass className="size-4 text-energy" />
-              <span>Book a Free Test Ride</span>
-            </Link>
+              <Phone className="size-4 text-energy" aria-hidden="true" />
+              <span>Call {PHONE_DISPLAY}</span>
+            </ContactLink>
           </div>
 
           {/* Pillar Badges Row */}

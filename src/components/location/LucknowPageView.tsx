@@ -17,7 +17,6 @@ import {
   MapPin,
   MessageCircle,
   Navigation,
-  Phone,
   PhoneCall,
   Plug,
   Quote,
@@ -38,7 +37,7 @@ import {
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { FaqBlock } from '@/components/seo'
 import { JsonLd } from '@/components/JsonLd'
-import { LeadForm } from '@/components/LeadForm'
+import { CallbackSection } from '@/components/ContactCta/CallbackSection'
 import { COMPANY_DETAILS } from '@/data/company'
 import { MODEL_LIST } from '@/data/models'
 import { getServerSideURL } from '@/utilities/getURL'
@@ -975,8 +974,8 @@ export const LucknowPageView: React.FC = () => {
               },
               {
                 step: '02',
-                title: 'Book a free test ride',
-                text: 'Fill in the form on this page with your name, phone number and preferred time. The team arranges a 20-minute ride at your home or office in Lucknow, on the roads you actually use.',
+                title: 'Call or WhatsApp us',
+                text: 'Call or WhatsApp our sales team, or leave your number in the form on this page. The team shares the on-road price, offers and delivery date for Lucknow.',
               },
               {
                 step: '03',
@@ -1518,52 +1517,21 @@ export const LucknowPageView: React.FC = () => {
           id="lucknow-faq"
         />
 
-        {/* ─── CTA: Book Test Ride ─── */}
-        <section className="my-12 rounded-2xl border-2 border-primary bg-gradient-to-br from-primary/10 via-card to-energy/10 p-6 sm:p-8 text-center space-y-6">
-          <div className="space-y-3">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
-              Book Your Free Test Ride for an Electric Cycle in Lucknow
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              Ready to stop paying for petrol and autos? Fill in the form below with your name, phone
-              number and preferred time, and we will bring an Eparv electric cycle to your doorstep
-              anywhere in Lucknow – Gomti Nagar, Hazratganj, Indira Nagar, Aliganj, Alambagh,
-              Jankipuram or Chinhat. Ride it on your own route, ask every question, and buy only if
-              you are happy.
-            </p>
-          </div>
-
-          <div className="max-w-xl mx-auto text-left bg-card rounded-2xl p-6 sm:p-8 border border-border shadow-md">
-            <LeadForm
-              type="test-ride"
-              defaultCity="Lucknow"
-              submitLabel="Book Free Test Ride in Lucknow"
-              products={[
-                { slug: 'eparv-savitri', name: 'Eparv Savitri (₹18,999)' },
-                { slug: 'eparv-panther', name: 'Eparv Panther (₹19,999)' },
-                { slug: 'eparv-satya', name: 'Eparv Satya (₹21,000)' },
-                { slug: 'eparv-lahari', name: 'Eparv Lahari (₹21,999)' },
-                { slug: 'eparv-visalka', name: 'Eparv Visalka (₹24,999)' },
-              ]}
-            />
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <a
-              href={COMPANY_DETAILS.contact.phoneTel}
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-6 text-xs sm:text-sm font-bold text-white hover:bg-primary/90 transition-all"
-            >
-              <Phone className="size-4" />
-              Call / WhatsApp: {COMPANY_DETAILS.contact.phoneFormatted}
-            </a>
-            <a
-              href={`mailto:${COMPANY_DETAILS.contact.email}`}
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-6 text-xs sm:text-sm font-semibold text-foreground hover:bg-muted/30 transition-all"
-            >
-              Email: {COMPANY_DETAILS.contact.email}
-            </a>
-          </div>
-        </section>
+        {/* ─── CTA: Call / WhatsApp + call-back form ─── */}
+        <CallbackSection
+          place="Lucknow"
+          defaultCity="Lucknow"
+          placement="city_page_form"
+          description="Call or WhatsApp our sales team for the on-road price, current offers and doorstep delivery anywhere in Lucknow – Gomti Nagar, Hazratganj, Indira Nagar, Aliganj, Alambagh, Jankipuram or Chinhat."
+          products={[
+            { slug: 'eparv-savitri', name: 'Eparv Savitri (₹18,999)' },
+            { slug: 'eparv-panther', name: 'Eparv Panther (₹19,999)' },
+            { slug: 'eparv-satya', name: 'Eparv Satya (₹21,000)' },
+            { slug: 'eparv-lahari', name: 'Eparv Lahari (₹21,999)' },
+            { slug: 'eparv-visalka', name: 'Eparv Visalka (₹24,999)' },
+          ]}
+          className="my-12"
+        />
 
         {/* ─── Internal Links ─── */}
         <section className="my-12 pt-8 border-t border-border/60">

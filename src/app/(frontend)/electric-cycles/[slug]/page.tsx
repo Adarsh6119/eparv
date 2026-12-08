@@ -17,6 +17,7 @@ import {
   HelpCircle,
   MapPin,
   MessageCircle,
+  Phone,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
@@ -43,7 +44,8 @@ import {
 } from '@/data/models'
 import { getLiveModelBySlug, getLiveModels } from '@/data/cmsModels'
 import { MODEL_LINK_GRAPH, getRelatedLinksForModel } from '@/data/linkGraph'
-import { COMPANY_DETAILS } from '@/data/company'
+import { ContactCtaGroup, ContactLink } from '@/components/ContactCta'
+import { PHONE_DISPLAY, callButtonClass, whatsappButtonClass } from '@/utilities/contactLinks'
 
 export const dynamic = 'force-dynamic'
 
@@ -410,28 +412,29 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
 
               {/* CTAs */}
               <div className="pt-4 flex flex-wrap items-center gap-3">
+                <ContactLink
+                  kind="whatsapp"
+                  placement="product_page"
+                  message={`Hi Eparv, I am interested in ${typedModel.name} (₹${typedModel.priceSelling?.toLocaleString('en-IN')}). Please share the price, offers, availability and delivery details.`}
+                  className={whatsappButtonClass('md')}
+                >
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  <span>WhatsApp for best price</span>
+                </ContactLink>
+                <ContactLink
+                  kind="call"
+                  placement="product_page"
+                  aria-label={`Call Eparv on ${PHONE_DISPLAY}`}
+                  className={callButtonClass('md')}
+                >
+                  <Phone className="size-4 text-primary" aria-hidden="true" />
+                  <span>Call {PHONE_DISPLAY}</span>
+                </ContactLink>
                 <a
                   href="#enquire"
-                  className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-7 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
+                  className="inline-flex h-11 items-center justify-center px-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
                 >
-                  Enquire Now
-                </a>
-                <Link
-                  href={`/book-test-ride?model=${typedModel.cleanSlug}`}
-                  className="inline-flex h-11 items-center justify-center rounded-xl border border-input bg-background px-6 text-sm font-bold text-foreground hover:bg-accent transition-colors"
-                >
-                  Book Free Test Ride
-                </Link>
-                <a
-                  href={`https://wa.me/91${COMPANY_DETAILS.contact.phone}?text=${encodeURIComponent(
-                    `Hi Eparv, I am interested in ${typedModel.name} (₹${typedModel.priceSelling?.toLocaleString('en-IN')}). Please share specifications, availability and delivery details.`,
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-5 text-sm font-bold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition-colors"
-                >
-                  <MessageCircle className="size-4" />
-                  <span>WhatsApp</span>
+                  Enquire online
                 </a>
               </div>
             </div>
@@ -594,14 +597,25 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
             id="model-faq"
           />
 
-          {/* 9. Enquiry Form & Test Ride CTA */}
+          {/* 9. Call / WhatsApp + Enquiry Form */}
           <section id="enquire" className="my-14 scroll-mt-24">
             <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
               <h2 className="mb-2 text-2xl font-bold text-foreground">
-                Enquire or Book Test Ride for {typedModel.name}
+                Get the best price for {typedModel.name}
               </h2>
-              <p className="mb-6 text-xs text-muted-foreground">
-                Enter your city and phone number — our authorized regional distributor will confirm instant on-road delivery, test-ride slots, and warranty registration.
+              <p className="mb-5 text-sm text-muted-foreground">
+                Call or WhatsApp our sales team for the on-road price, current offers and delivery
+                in your city.
+              </p>
+              <ContactCtaGroup
+                placement="product_page_enquire"
+                context={{ model: typedModel.name }}
+                size="md"
+                showNumber
+              />
+              <p className="mb-5 mt-8 border-t border-border pt-6 text-xs text-muted-foreground">
+                Prefer a call back? Enter your city and phone number — our team will confirm the
+                on-road price, delivery and warranty registration.
               </p>
               <LeadForm
                 type="retail"

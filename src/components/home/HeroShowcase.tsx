@@ -5,7 +5,6 @@ import React, { useMemo, useState } from 'react'
 import {
   ArrowRight,
   BatteryCharging,
-  CalendarCheck,
   Gauge,
   MapPin,
   ShieldCheck,
@@ -13,8 +12,10 @@ import {
   Zap,
 } from 'lucide-react'
 
+import { ContactCtaGroup } from '@/components/ContactCta'
 import { isClaimVerified } from '@/data/claims'
 import { STUDIO_IMAGES, findStudioImage, isHighResUpload } from '@/data/studioImages'
+import { CONTACT_HOURS } from '@/utilities/contactLinks'
 import { cn } from '@/utilities/ui'
 
 import { mapCmsProductToCycle } from './CycleLineup'
@@ -253,34 +254,36 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({ cmsProducts }) => {
               110 km of range and zero petrol bills.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <ContactCtaGroup
+              placement="home_hero"
+              context={{ model: activeModel.name }}
+              whatsappLabel="Get price on WhatsApp"
+              showNumber
+              className="mt-8"
+            />
+            <p className="mt-3 text-xs text-muted-foreground">
+              Talk to our sales team · {CONTACT_HOURS}
+            </p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
               <Link
                 href={`/electric-cycles/${activeModel.slug}`}
-                className="group inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_10px_30px_-10px_rgba(19,165,222,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30"
+                className="group inline-flex items-center gap-1.5 text-primary transition-colors hover:text-primary/80"
               >
                 Explore {activeShortName}
                 <ArrowRight
-                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </Link>
               <Link
-                href={`/book-test-ride?model=${activeModel.slug}`}
-                className="inline-flex h-12 items-center gap-2 rounded-xl border border-border bg-background px-6 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/25 hover:bg-muted focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20"
+                href="/dealers"
+                className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
               >
-                <CalendarCheck className="size-4 text-primary" aria-hidden="true" />
-                Book a free test ride
+                <MapPin className="size-4" aria-hidden="true" />
+                Find a dealer near you
               </Link>
             </div>
-
-            <Link
-              href="/dealers"
-              className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <MapPin className="size-4" aria-hidden="true" />
-              Find a dealer near you
-              <ArrowRight className="size-3.5" aria-hidden="true" />
-            </Link>
 
             <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-border pt-6">
               {highlights.map(({ icon: Icon, label, value }) => (

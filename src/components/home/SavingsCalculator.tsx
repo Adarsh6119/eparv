@@ -2,8 +2,10 @@
 
 import Link from 'next/link'
 import React, { useState } from 'react'
-import { ArrowRight, CalendarCheck, Fuel, Leaf, Timer } from 'lucide-react'
+import { ArrowRight, Fuel, Leaf, MessageCircle, Phone, Timer } from 'lucide-react'
 
+import { ContactLink } from '@/components/ContactCta'
+import { callButtonClass, whatsappButtonClass } from '@/utilities/contactLinks'
 import { cn } from '@/utilities/ui'
 
 import { SectionHeader } from './SectionHeader'
@@ -190,13 +192,23 @@ export const SavingsCalculator: React.FC = () => {
             </div>
 
             <div className="relative mt-8 flex flex-wrap items-center gap-3 lg:mt-auto lg:pt-8">
-              <Link
-                href="/book-test-ride"
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
+              <ContactLink
+                kind="whatsapp"
+                placement="savings_calculator"
+                message={`Hi Eparv, the savings calculator shows I could save ${inr(yearlySavings)} a year. Please share the price and delivery details for your electric cycles.`}
+                className={whatsappButtonClass('md')}
               >
-                <CalendarCheck className="size-4" aria-hidden="true" />
-                Book a free test ride
-              </Link>
+                <MessageCircle className="size-4" aria-hidden="true" />
+                Get price on WhatsApp
+              </ContactLink>
+              <ContactLink
+                kind="call"
+                placement="savings_calculator"
+                className={callButtonClass('md', 'dark')}
+              >
+                <Phone className="size-4" aria-hidden="true" />
+                Call now
+              </ContactLink>
               <Link
                 href="/electric-cycles"
                 className="inline-flex h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-medium text-white/80 transition-colors hover:text-white"

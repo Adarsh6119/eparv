@@ -135,10 +135,10 @@ export const IntentHubView: React.FC<IntentHubViewProps> = ({ intent, models = M
       description: 'Lucknow, Kanpur, Varanasi and UP city coverage',
     },
     {
-      title: 'Book a Free Doorstep Test Ride',
-      url: '/book-test-ride',
+      title: 'Call or WhatsApp Our Sales Team',
+      url: '/contact',
       category: 'intent' as const,
-      description: 'Try the cycle in your own neighborhood with no commitment',
+      description: 'Price, offers and delivery details for your city',
     },
   ]
 

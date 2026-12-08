@@ -8,6 +8,7 @@ import {
   FileCheck2,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   ShieldCheck,
   Sparkles,
@@ -15,6 +16,7 @@ import {
 } from 'lucide-react'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { ContactLink } from '@/components/ContactCta'
 import { JsonLd } from '@/components/JsonLd'
 import { LeadForm } from '@/components/LeadForm'
 import { COMPANY_DETAILS } from '@/data/company'
@@ -31,7 +33,7 @@ export default function ContactPage() {
     url: `${getServerSideURL()}/contact`,
     name: 'Contact Eparv Ingenuity Private Limited',
     description:
-      'Get in touch with Eparv customer service, test-ride coordination, dealership inquiries, or corporate sales.',
+      'Call or WhatsApp Eparv for prices, offers and delivery, customer service, dealership inquiries, or corporate sales.',
   }
 
   return (
@@ -80,14 +82,36 @@ export default function ContactPage() {
                   <span className="text-[11px] font-semibold text-muted-foreground block">
                     Customer &amp; Business Inquiries
                   </span>
-                  <a
-                    href={`tel:${COMPANY_DETAILS.contact.phone.replace(/^tel:/, '')}`}
+                  <ContactLink
+                    kind="call"
+                    placement="contact_page"
                     className="text-base font-bold text-foreground hover:text-primary transition-colors"
                   >
                     {COMPANY_DETAILS.contact.phoneFormatted}
-                  </a>
+                  </ContactLink>
                   <span className="text-xs text-muted-foreground block mt-0.5">
                     {COMPANY_DETAILS.contact.hours}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div className="size-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                </div>
+                <div>
+                  <span className="text-[11px] font-semibold text-muted-foreground block">
+                    WhatsApp Sales &amp; Support
+                  </span>
+                  <ContactLink
+                    kind="whatsapp"
+                    placement="contact_page"
+                    className="text-base font-bold text-foreground hover:text-emerald-600 transition-colors"
+                  >
+                    Chat on {COMPANY_DETAILS.contact.phoneFormatted}
+                  </ContactLink>
+                  <span className="text-xs text-muted-foreground block mt-0.5">
+                    Price, offers, delivery and service queries
                   </span>
                 </div>
               </div>
@@ -179,13 +203,17 @@ export default function ContactPage() {
         {/* Quick Link Cards */}
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           <div className="rounded-xl border border-border bg-card p-5 text-sm hover:border-primary/50 transition-all">
-            <h3 className="mb-1 font-bold text-foreground">Doorstep Test Rides</h3>
+            <h3 className="mb-1 font-bold text-foreground">Price &amp; Offers on WhatsApp</h3>
             <p className="text-xs text-muted-foreground mb-3">
-              Try an Eparv cycle in your own neighborhood with no commitment.
+              Get today&apos;s price, offers and delivery timeline for your city from our sales team.
             </p>
-            <Link href="/book-test-ride" className="text-xs font-bold text-primary hover:underline">
-              Book Test Ride →
-            </Link>
+            <ContactLink
+              kind="whatsapp"
+              placement="contact_page_card"
+              className="text-xs font-bold text-primary hover:underline"
+            >
+              WhatsApp us →
+            </ContactLink>
           </div>
           <div className="rounded-xl border border-border bg-card p-5 text-sm hover:border-primary/50 transition-all">
             <h3 className="mb-1 font-bold text-foreground">Dealer Partnerships</h3>

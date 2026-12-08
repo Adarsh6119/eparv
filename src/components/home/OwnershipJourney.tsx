@@ -1,7 +1,7 @@
-import Link from 'next/link'
 import React from 'react'
-import { ArrowRight, Bike, CalendarCheck, PackageCheck, PlugZap, ShieldCheck } from 'lucide-react'
+import { Bike, PackageCheck, PlugZap, ShieldCheck } from 'lucide-react'
 
+import { ContactCtaGroup } from '@/components/ContactCta'
 import { isClaimVerified } from '@/data/claims'
 
 import { SectionHeader } from './SectionHeader'
@@ -12,9 +12,9 @@ const fullWarrantyClaims = frame5yr && isClaimVerified('motor24m') && isClaimVer
 const STEPS = [
   {
     title: 'Choose your model',
-    subtitle: 'Online, or on a free test ride',
+    subtitle: 'Online, on a call or on WhatsApp',
     description:
-      'Compare range, motor and frame style online — or book a free 20-minute test ride at home or at your nearest authorised dealer.',
+      'Compare range, motor and frame style online — or call or WhatsApp our team for a recommendation, the latest price and offers for your city.',
     icon: Bike,
   },
   {
@@ -83,27 +83,16 @@ export const OwnershipJourney: React.FC = () => {
 
         <div className="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-4 rounded-2xl border border-border bg-card/60 px-6 py-5 text-center sm:flex-row sm:text-left">
           <div>
-            <p className="font-semibold text-foreground">Ready for your first ride?</p>
+            <p className="font-semibold text-foreground">Have a question before you buy?</p>
             <p className="text-sm text-muted-foreground">
-              Doorstep test rides and an authorised dealer network across India.
+              Call or WhatsApp our sales team for price, offers and delivery in your city.
             </p>
           </div>
-          <div className="flex shrink-0 flex-wrap items-center justify-center gap-2">
-            <Link
-              href="/dealers"
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-            >
-              Find a dealer
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/book-test-ride"
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              <CalendarCheck className="size-4" aria-hidden="true" />
-              Book a free test ride
-            </Link>
-          </div>
+          <ContactCtaGroup
+            placement="ownership_journey"
+            size="md"
+            className="shrink-0 justify-center"
+          />
         </div>
       </div>
     </section>

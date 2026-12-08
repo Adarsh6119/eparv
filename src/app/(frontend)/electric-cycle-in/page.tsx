@@ -100,10 +100,10 @@ export default function LocationHubPage() {
       description: 'High-torque trail MTBs and 110 km long-distance electric cycles',
     },
     {
-      title: 'Book a Free Test Ride',
-      url: '/book-test-ride',
+      title: 'Call or WhatsApp Our Sales Team',
+      url: '/contact',
       category: 'intent' as const,
-      description: 'Experience instant electric torque in your city with no obligation',
+      description: 'Price, offers and delivery details for your city',
     },
   ]
 

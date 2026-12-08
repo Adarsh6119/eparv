@@ -3,7 +3,6 @@ import Link from 'next/link'
 import {
   ArrowRight,
   Battery,
-  Calendar,
   CheckCircle2,
   Clock,
   Compass,
@@ -19,6 +18,7 @@ import {
 } from 'lucide-react'
 
 import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { ContactCtaGroup } from '@/components/ContactCta'
 import { CustomerCityDealershipBanner } from '@/components/dealership/CustomerCityDealershipBanner'
 import { DirectAnswer, FaqBlock, RelatedLinks } from '@/components/seo'
 import { JsonLd } from '@/components/JsonLd'
@@ -197,13 +197,12 @@ export const CityPageView: React.FC<CityPageViewProps> = ({ city, models = MODEL
               </p>
             </div>
 
-            <Link
-              href={`/book-test-ride?city=${encodeURIComponent(city.displayName)}`}
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-xs sm:text-sm font-bold text-white hover:bg-primary/90 transition-all shrink-0"
-            >
-              <Calendar className="size-4" />
-              <span>Book Test Ride in {city.displayName}</span>
-            </Link>
+            <ContactCtaGroup
+              placement="city_page_dealers"
+              context={{ city: city.displayName }}
+              size="md"
+              className="shrink-0"
+            />
           </div>
 
           {city.dealers.length > 0 ? (
