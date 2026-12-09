@@ -1,3 +1,4 @@
+// @vitest-environment node
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { describe, expect, it } from 'vitest'
@@ -6,6 +7,7 @@ import { mapCmsProductToCycle } from '@/components/home/CycleLineup'
 import { getLiveModelBySlug, getLiveModels, mergeCmsProductWithModel } from '@/data/cmsModels'
 import type { Product } from '@/payload-types'
 import { restoreSavitriProduct } from '@/services/restoreSavitri'
+import { syncCatalogProducts } from '@/services/syncCatalog'
 import { formatInrPrice, resolveCmsProductPrice } from '@/utilities/productPricing'
 
 describe('CMS product & price synchronization', () => {
@@ -150,5 +152,39 @@ describe('CMS product & price synchronization', () => {
     const visalka = await getLiveModelBySlug('eparv-visalka', payload)
     expect(visalka).not.toBeNull()
     expect(visalka?.model.cleanSlug).toBe('eparv-visalka')
+  })
+
+  it('syncs all 8 catalog products with SEO images and preserves positive prices', async () => {
+    const payload = await getPayload({ config: configPromise })
+    const res = await syncCatalogProducts(payload)
+
+    expect(res.created.length + res.updated.length).toBe(8)
+
+    const expectedSlugs = [
+      'eparv-satya',
+      'eparv-panther',
+      'eparv-fold-x',
+      'eparv-cargo',
+      'eparv-ziva',
+      'eparv-m1',
+      'eparv-booty',
+      'eparv-electric-cycle-conversion-kit',
+    ]
+
+    for (const slug of expectedSlugs) {
+      const match = await getLiveModelBySlug(slug, payload)
+      expect(match).not.toBeNull()
+      expect(match?.model.cleanSlug).toBe(slug)
+      expect(match?.model.image).toBeTruthy()
+      expect(match?.model.image).not.toMatch(/spec[-_]?sheet/i)
+      expect(match?.model.priceSelling).toBeGreaterThan(0)
+    }
+
+    const satya = await getLiveModelBySlug('eparv-satya', payload)
+    expect(satya?.model.priceSelling).toBe(21000)
+
+    const kit = await getLiveModelBySlug('eparv-electric-cycle-conversion-kit', payload)
+    expect(kit?.model.rangePasKm).toBeNull()
+    expect(kit?.model.topSpeedKmh).toBeNull()
   })
 })

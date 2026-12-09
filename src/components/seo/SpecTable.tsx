@@ -3,12 +3,14 @@ import type { EparvModel } from '@/data/models'
 
 interface SpecTableProps {
   model: EparvModel
+  additionalSpecifications?: Array<{ label: string; value: string }> | null
   className?: string
   caption?: string
 }
 
 export const SpecTable: React.FC<SpecTableProps> = ({
   model,
+  additionalSpecifications,
   className = '',
   caption,
 }) => {
@@ -85,7 +87,11 @@ export const SpecTable: React.FC<SpecTableProps> = ({
   ]
 
   // Filter out any specs that are null (per rule: Unknown = null, hidden if null)
-  const visibleRows = rows.filter((r) => r.value !== null)
+  const baseRows = rows.filter((r) => r.value !== null)
+  const extraRows = Array.isArray(additionalSpecifications)
+    ? additionalSpecifications.filter((r) => r?.label && r?.value)
+    : []
+  const visibleRows = [...baseRows, ...extraRows]
 
   return (
     <div className={`overflow-x-auto rounded-2xl border border-border bg-card my-8 shadow-sm ${className}`}>

@@ -3,6 +3,7 @@ import React from 'react'
 
 import { RestoreSavitriButton } from './RestoreSavitriButton'
 import { SeedButton } from './SeedButton'
+import { SyncCatalogButton } from './SyncCatalogButton'
 import './index.scss'
 
 const baseClass = 'before-dashboard'
@@ -53,6 +54,10 @@ const BeforeDashboard: React.FC = () => {
         <li>
           <RestoreSavitriButton />
           {' (safely re-adds Eparv Savitri at ₹18,999 if accidentally deleted, without wiping other data).'}
+        </li>
+        <li>
+          <SyncCatalogButton />
+          {' (imports Satya, Panther, Fold X, Cargo, Ziva, M1, Booty & Conversion Kit with SEO images from public/, preserving any existing non-zero prices).'}
         </li>
         <li>
           Commit and push your changes to the repository to trigger a redeployment of your project.

@@ -15,6 +15,7 @@ import {
 
 import { ContactLink } from '@/components/ContactCta'
 
+import { CATALOG_BY_ID, findCatalogProduct } from '@/data/catalog'
 import {
   findStudioImage,
   isHighResUpload,
@@ -32,7 +33,7 @@ export interface CycleModel {
   tagline: string
   idealFor: string
   category: string
-  categorySlug: 'city-commute' | 'trail' | 'long-range'
+  categorySlug: 'city-commute' | 'trail' | 'long-range' | 'foldable' | 'cargo'
   range: string
   rangeKm: number
   topSpeed: string
@@ -75,26 +76,26 @@ export const CYCLE_MODELS: CycleModel[] = [
   },
   {
     id: 'panther',
-    name: 'Eparv Panther',
-    slug: 'eparv-panther',
-    tagline: 'Stealth urban performance with lightweight agility',
-    idealFor: 'Daily office commutes, college runs & fast city cruising',
-    category: 'City Commuter',
+    name: CATALOG_BY_ID.panther.name,
+    slug: CATALOG_BY_ID.panther.slug,
+    tagline: CATALOG_BY_ID.panther.tagline,
+    idealFor: 'Daily office commutes, college runs & sleek city cruising',
+    category: CATALOG_BY_ID.panther.displayCategory,
     categorySlug: 'city-commute',
-    range: '55 km',
-    rangeKm: 55,
-    topSpeed: '25 km/h',
-    motor: '250W BLDC Hub Motor',
-    battery: '36V Quick-Charge Li-ion',
-    brakes: 'Dual Disc Brakes + Electronic Cut-off',
-    suspension: 'Rigid Aerodynamic Alloy Fork',
-    wheelSize: '26" Urban Alloy Wheels',
-    price: '₹19,999',
-    originalPrice: '₹21,000',
+    range: `${CATALOG_BY_ID.panther.claimedRangeKm} km`,
+    rangeKm: CATALOG_BY_ID.panther.claimedRangeKm ?? 55,
+    topSpeed: `${CATALOG_BY_ID.panther.topSpeedKmh} km/h`,
+    motor: `${CATALOG_BY_ID.panther.motorPower} Hub Motor`,
+    battery: CATALOG_BY_ID.panther.batteryCapacity,
+    brakes: CATALOG_BY_ID.panther.brakes,
+    suspension: CATALOG_BY_ID.panther.fork ?? 'Threadless rigid heavy duty',
+    wheelSize: CATALOG_BY_ID.panther.tyres ?? '26 x 2.10" Tyres',
+    price: formatInrPrice(CATALOG_BY_ID.panther.price),
+    originalPrice: CATALOG_BY_ID.panther.priceMrp ? formatInrPrice(CATALOG_BY_ID.panther.priceMrp) : undefined,
     image: '/cycles/panther.png',
-    badge: 'Popular Commuter',
-    badgeColor: 'bg-energy text-[#0a1628]',
-    highlights: ['Matte Stealth Black', '2-3h Fast Charging', 'Lightweight Frame'],
+    badge: CATALOG_BY_ID.panther.badge,
+    badgeColor: CATALOG_BY_ID.panther.badgeColor,
+    highlights: CATALOG_BY_ID.panther.highlights,
   },
   {
     id: 'lahari',
@@ -144,26 +145,166 @@ export const CYCLE_MODELS: CycleModel[] = [
   },
   {
     id: 'satya',
-    name: 'Eparv Satya',
-    slug: 'eparv-satya',
-    tagline: 'Rugged all-weather trail MTB built for tough Indian roads',
-    idealFor: 'Potholes, broken village roads, gravel & fitness training',
-    category: 'Rugged Trail MTB',
-    categorySlug: 'trail',
-    range: '55 km',
-    rangeKm: 55,
-    topSpeed: '25 km/h',
-    motor: '250W BLDC Motor',
-    battery: '36V Li-ion Anti-Theft Lock',
-    brakes: 'Dual Disc Brakes',
-    suspension: 'Heavy-Duty Coil Fork',
-    wheelSize: '27.5" All-Terrain Tyres',
-    price: '₹21,000',
-    originalPrice: '₹22,999',
+    name: CATALOG_BY_ID.satya.name,
+    slug: CATALOG_BY_ID.satya.slug,
+    tagline: CATALOG_BY_ID.satya.tagline,
+    idealFor: 'Everyday city rides with comfortable step-through frame',
+    category: CATALOG_BY_ID.satya.displayCategory,
+    categorySlug: 'city-commute',
+    range: `${CATALOG_BY_ID.satya.claimedRangeKm} km`,
+    rangeKm: CATALOG_BY_ID.satya.claimedRangeKm ?? 55,
+    topSpeed: `${CATALOG_BY_ID.satya.topSpeedKmh} km/h`,
+    motor: `${CATALOG_BY_ID.satya.motorPower} Hub Motor`,
+    battery: CATALOG_BY_ID.satya.batteryCapacity,
+    brakes: CATALOG_BY_ID.satya.brakes,
+    suspension: CATALOG_BY_ID.satya.fork ?? 'Threadless rigid heavy duty',
+    wheelSize: CATALOG_BY_ID.satya.tyres ?? '26 x 2.10" Tyres',
+    price: formatInrPrice(CATALOG_BY_ID.satya.price),
+    originalPrice: CATALOG_BY_ID.satya.priceMrp ? formatInrPrice(CATALOG_BY_ID.satya.priceMrp) : undefined,
     image: '/cycles/satya.png',
-    badge: 'Heavy-Duty Durability',
-    badgeColor: 'bg-purple-600 text-white',
-    highlights: ['Purple Metallic Finish', 'Dual Disc Brakes', 'Knobby Trail Tyres'],
+    badge: CATALOG_BY_ID.satya.badge,
+    badgeColor: CATALOG_BY_ID.satya.badgeColor,
+    highlights: CATALOG_BY_ID.satya.highlights,
+  },
+  {
+    id: 'fold-x',
+    name: CATALOG_BY_ID['fold-x'].name,
+    slug: CATALOG_BY_ID['fold-x'].slug,
+    tagline: CATALOG_BY_ID['fold-x'].tagline,
+    idealFor: 'Compact storage, car boot travel & rough city roads',
+    category: CATALOG_BY_ID['fold-x'].displayCategory,
+    categorySlug: 'foldable',
+    range: `${CATALOG_BY_ID['fold-x'].claimedRangeKm} km`,
+    rangeKm: CATALOG_BY_ID['fold-x'].claimedRangeKm ?? 80,
+    topSpeed: `${CATALOG_BY_ID['fold-x'].topSpeedKmh} km/h`,
+    motor: `${CATALOG_BY_ID['fold-x'].motorPower} Hub Motor`,
+    battery: CATALOG_BY_ID['fold-x'].batteryCapacity,
+    brakes: CATALOG_BY_ID['fold-x'].brakes,
+    suspension: CATALOG_BY_ID['fold-x'].fork ?? 'Threadless rigid heavy duty',
+    wheelSize: CATALOG_BY_ID['fold-x'].tyres ?? 'Fat tyres',
+    price: formatInrPrice(CATALOG_BY_ID['fold-x'].price),
+    originalPrice: CATALOG_BY_ID['fold-x'].priceMrp ? formatInrPrice(CATALOG_BY_ID['fold-x'].priceMrp) : undefined,
+    image: CATALOG_BY_ID['fold-x'].fallbackImage,
+    badge: CATALOG_BY_ID['fold-x'].badge,
+    badgeColor: CATALOG_BY_ID['fold-x'].badgeColor,
+    highlights: CATALOG_BY_ID['fold-x'].highlights,
+  },
+  {
+    id: 'cargo',
+    name: CATALOG_BY_ID.cargo.name,
+    slug: CATALOG_BY_ID.cargo.slug,
+    tagline: CATALOG_BY_ID.cargo.tagline,
+    idealFor: 'Deliveries, groceries & 150 kg heavy utility loads',
+    category: CATALOG_BY_ID.cargo.displayCategory,
+    categorySlug: 'cargo',
+    range: `${CATALOG_BY_ID.cargo.claimedRangeKm} km`,
+    rangeKm: CATALOG_BY_ID.cargo.claimedRangeKm ?? 80,
+    topSpeed: `${CATALOG_BY_ID.cargo.topSpeedKmh} km/h`,
+    motor: `${CATALOG_BY_ID.cargo.motorPower} Hub Motor`,
+    battery: CATALOG_BY_ID.cargo.batteryCapacity,
+    brakes: CATALOG_BY_ID.cargo.brakes,
+    suspension: CATALOG_BY_ID.cargo.fork ?? 'Threadless heavy duty',
+    wheelSize: CATALOG_BY_ID.cargo.tyres ?? '26 x 2.10" Tyres',
+    price: formatInrPrice(CATALOG_BY_ID.cargo.price),
+    originalPrice: CATALOG_BY_ID.cargo.priceMrp ? formatInrPrice(CATALOG_BY_ID.cargo.priceMrp) : undefined,
+    image: CATALOG_BY_ID.cargo.fallbackImage,
+    badge: CATALOG_BY_ID.cargo.badge,
+    badgeColor: CATALOG_BY_ID.cargo.badgeColor,
+    highlights: CATALOG_BY_ID.cargo.highlights,
+  },
+  {
+    id: 'ziva',
+    name: CATALOG_BY_ID.ziva.name,
+    slug: CATALOG_BY_ID.ziva.slug,
+    tagline: CATALOG_BY_ID.ziva.tagline,
+    idealFor: 'Sporty step-through commuting & wide-tyre stability',
+    category: CATALOG_BY_ID.ziva.displayCategory,
+    categorySlug: 'trail',
+    range: `${CATALOG_BY_ID.ziva.claimedRangeKm} km`,
+    rangeKm: CATALOG_BY_ID.ziva.claimedRangeKm ?? 80,
+    topSpeed: `${CATALOG_BY_ID.ziva.topSpeedKmh} km/h`,
+    motor: `${CATALOG_BY_ID.ziva.motorPower} Hub Motor`,
+    battery: CATALOG_BY_ID.ziva.batteryCapacity,
+    brakes: CATALOG_BY_ID.ziva.brakes,
+    suspension: CATALOG_BY_ID.ziva.fork ?? 'Threadless rigid heavy duty',
+    wheelSize: CATALOG_BY_ID.ziva.tyres ?? '26 x 2.10" MTB Tyres',
+    price: formatInrPrice(CATALOG_BY_ID.ziva.price),
+    originalPrice: CATALOG_BY_ID.ziva.priceMrp ? formatInrPrice(CATALOG_BY_ID.ziva.priceMrp) : undefined,
+    image: CATALOG_BY_ID.ziva.fallbackImage,
+    badge: CATALOG_BY_ID.ziva.badge,
+    badgeColor: CATALOG_BY_ID.ziva.badgeColor,
+    highlights: CATALOG_BY_ID.ziva.highlights,
+  },
+  {
+    id: 'm1',
+    name: CATALOG_BY_ID.m1.name,
+    slug: CATALOG_BY_ID.m1.slug,
+    tagline: CATALOG_BY_ID.m1.tagline,
+    idealFor: 'Geared MTB riding, digital cockpit & fitness commutes',
+    category: CATALOG_BY_ID.m1.displayCategory,
+    categorySlug: 'trail',
+    range: `${CATALOG_BY_ID.m1.claimedRangeKm} km`,
+    rangeKm: CATALOG_BY_ID.m1.claimedRangeKm ?? 55,
+    topSpeed: `${CATALOG_BY_ID.m1.topSpeedKmh} km/h`,
+    motor: `${CATALOG_BY_ID.m1.motorPower} Hub Motor`,
+    battery: CATALOG_BY_ID.m1.batteryCapacity,
+    brakes: CATALOG_BY_ID.m1.brakes,
+    suspension: CATALOG_BY_ID.m1.fork ?? 'Threadless rigid heavy duty',
+    wheelSize: CATALOG_BY_ID.m1.tyres ?? '26 x 2.10" Tyres',
+    price: formatInrPrice(CATALOG_BY_ID.m1.price),
+    originalPrice: CATALOG_BY_ID.m1.priceMrp ? formatInrPrice(CATALOG_BY_ID.m1.priceMrp) : undefined,
+    image: CATALOG_BY_ID.m1.fallbackImage,
+    badge: CATALOG_BY_ID.m1.badge,
+    badgeColor: CATALOG_BY_ID.m1.badgeColor,
+    highlights: CATALOG_BY_ID.m1.highlights,
+  },
+  {
+    id: 'booty',
+    name: CATALOG_BY_ID.booty.name,
+    slug: CATALOG_BY_ID.booty.slug,
+    tagline: CATALOG_BY_ID.booty.tagline,
+    idealFor: 'Long-range city commutes, compact folding & passenger backrest',
+    category: CATALOG_BY_ID.booty.displayCategory,
+    categorySlug: 'foldable',
+    range: `${CATALOG_BY_ID.booty.claimedRangeKm} km`,
+    rangeKm: CATALOG_BY_ID.booty.claimedRangeKm ?? 110,
+    topSpeed: `${CATALOG_BY_ID.booty.topSpeedKmh} km/h`,
+    motor: `${CATALOG_BY_ID.booty.motorPower} Hub Motor`,
+    battery: CATALOG_BY_ID.booty.batteryCapacity,
+    brakes: CATALOG_BY_ID.booty.brakes,
+    suspension: CATALOG_BY_ID.booty.fork ?? 'Threadless rigid heavy duty',
+    wheelSize: CATALOG_BY_ID.booty.tyres ?? '26 x 2.10" Tyres',
+    price: formatInrPrice(CATALOG_BY_ID.booty.price),
+    originalPrice: CATALOG_BY_ID.booty.priceMrp ? formatInrPrice(CATALOG_BY_ID.booty.priceMrp) : undefined,
+    image: CATALOG_BY_ID.booty.fallbackImage,
+    badge: CATALOG_BY_ID.booty.badge,
+    badgeColor: CATALOG_BY_ID.booty.badgeColor,
+    highlights: CATALOG_BY_ID.booty.highlights,
+  },
+  {
+    id: 'conversion-kit',
+    name: CATALOG_BY_ID['conversion-kit'].name,
+    slug: CATALOG_BY_ID['conversion-kit'].slug,
+    tagline: CATALOG_BY_ID['conversion-kit'].tagline,
+    idealFor: 'Converting existing bicycles into 250W electric cycles',
+    category: CATALOG_BY_ID['conversion-kit'].displayCategory,
+    categorySlug: 'cargo',
+    range: 'DIY Kit',
+    rangeKm: 0,
+    topSpeed: '2–3h charge',
+    motor: '250W BLDC hub',
+    battery: CATALOG_BY_ID['conversion-kit'].batteryCapacity,
+    brakes: CATALOG_BY_ID['conversion-kit'].brakes,
+    suspension: 'Fits existing cycle',
+    wheelSize: CATALOG_BY_ID['conversion-kit'].wheelSizeInches,
+    price: formatInrPrice(CATALOG_BY_ID['conversion-kit'].price),
+    originalPrice: CATALOG_BY_ID['conversion-kit'].priceMrp
+      ? formatInrPrice(CATALOG_BY_ID['conversion-kit'].priceMrp)
+      : undefined,
+    image: CATALOG_BY_ID['conversion-kit'].fallbackImage,
+    badge: CATALOG_BY_ID['conversion-kit'].badge,
+    badgeColor: CATALOG_BY_ID['conversion-kit'].badgeColor,
+    highlights: CATALOG_BY_ID['conversion-kit'].highlights,
   },
 ]
 
@@ -171,7 +312,7 @@ export interface CycleLineupProps {
   badgeText?: string
   title?: string
   subtitle?: string
-  initialFilter?: 'all' | 'city-commute' | 'trail' | 'long-range'
+  initialFilter?: 'all' | 'city-commute' | 'trail' | 'long-range' | 'foldable' | 'cargo'
   initialViewMode?: 'cards' | 'compare'
   id?: string
   className?: string
@@ -182,6 +323,7 @@ export interface CycleLineupProps {
 export function mapCmsProductToCycle(product: any): CycleModel {
   const pSlug = (product.slug || '').toLowerCase()
   const pName = (product.name || '').trim()
+  const catalogMatch = findCatalogProduct(pSlug, pName)
 
   // Match against canonical CYCLE_MODELS by slug or name for badges, clean cutouts, and rich defaults
   const canonical = CYCLE_MODELS.find(
@@ -189,6 +331,7 @@ export function mapCmsProductToCycle(product: any): CycleModel {
       pSlug.includes(m.id) ||
       m.slug.toLowerCase() === pSlug ||
       pName.toLowerCase().includes(m.name.toLowerCase().replace('eparv ', '')) ||
+      (m.id === 'fold-x' && (pSlug.includes('foldx') || pSlug.includes('fold-x') || pName.toLowerCase().includes('fold x'))) ||
       (m.id === 'visalka' &&
         (pSlug.includes('visak') ||
           pSlug.includes('visal') ||
@@ -196,7 +339,7 @@ export function mapCmsProductToCycle(product: any): CycleModel {
           pName.toLowerCase().includes('visal'))),
   )
 
-  // Clean transparent PNG fallback cutouts for guaranteed visual fidelity
+  // Clean fallback images from public/ for guaranteed visual fidelity
   const fallbackCutout =
     pSlug.includes('visak') || pSlug.includes('visal') || pName.toLowerCase().includes('visak') || pName.toLowerCase().includes('visal')
       ? '/cycles/visakka.png'
@@ -208,7 +351,7 @@ export function mapCmsProductToCycle(product: any): CycleModel {
       ? '/cycles/savitri.png'
       : pSlug.includes('satya') || pName.toLowerCase().includes('satya')
       ? '/cycles/satya.png'
-      : null
+      : catalogMatch?.fallbackImage ?? null
 
   const isSpecSheetUrl = (url: unknown): boolean =>
     typeof url === 'string' && /spec[-_]?sheet/i.test(url)
@@ -269,21 +412,28 @@ export function mapCmsProductToCycle(product: any): CycleModel {
     cargo: 'Cargo / Utility',
     kids: 'Kids E-Bike',
   }
-  const category = categoryLabelMap[product.category] || canonical?.category || 'Electric Cycle'
+  const category = canonical?.category || categoryLabelMap[product.category] || 'Electric Cycle'
 
+  const isKit = canonical?.id === 'conversion-kit' || pSlug.includes('conversion-kit')
   const isLongRange =
-    Number(product.claimedRangeKm) >= 100 ||
-    canonical?.categorySlug === 'long-range' ||
-    pSlug.includes('lahari')
+    !isKit &&
+    (Number(product.claimedRangeKm) >= 100 ||
+      canonical?.categorySlug === 'long-range' ||
+      pSlug.includes('lahari') ||
+      pSlug.includes('booty'))
 
-  const categorySlug: 'city-commute' | 'trail' | 'long-range' = isLongRange
-    ? 'long-range'
-    : product.category === 'off-road'
-    ? 'trail'
-    : canonical?.categorySlug || 'city-commute'
+  const categorySlug: CycleModel['categorySlug'] =
+    product.category === 'foldable'
+      ? 'foldable'
+      : product.category === 'cargo'
+      ? 'cargo'
+      : isLongRange
+      ? 'long-range'
+      : product.category === 'off-road'
+      ? 'trail'
+      : canonical?.categorySlug || 'city-commute'
 
-  const displayName =
-    pName || canonical?.name || 'Eparv Electric Cycle'
+  const displayName = pName || canonical?.name || 'Eparv Electric Cycle'
 
   return {
     id: String(product.id || pSlug || canonical?.id || 'cycle'),
@@ -300,9 +450,17 @@ export function mapCmsProductToCycle(product: any): CycleModel {
       'Daily office commutes, errands & city cruising',
     category,
     categorySlug,
-    range: product.claimedRangeKm ? `${product.claimedRangeKm} km` : canonical?.range || '55 km',
-    rangeKm: Number(product.claimedRangeKm) || canonical?.rangeKm || 55,
-    topSpeed: product.topSpeedKmh ? `${product.topSpeedKmh} km/h` : canonical?.topSpeed || '25 km/h',
+    range: isKit
+      ? 'DIY Kit'
+      : product.claimedRangeKm
+      ? `${product.claimedRangeKm} km`
+      : canonical?.range || '55 km',
+    rangeKm: isKit ? 0 : Number(product.claimedRangeKm) || canonical?.rangeKm || 55,
+    topSpeed: isKit
+      ? '2–3h charge'
+      : product.topSpeedKmh
+      ? `${product.topSpeedKmh} km/h`
+      : canonical?.topSpeed || '25 km/h',
     motor: product.motorPower || canonical?.motor || '250W BLDC Hub Motor',
     battery: product.batteryCapacity || canonical?.battery || '36V Detachable Lithium-ion',
     brakes: canonical?.brakes || 'Dual Disc Brakes + Auto Cut-off',
@@ -335,12 +493,14 @@ export function mapCmsProductToCycle(product: any): CycleModel {
   }
 }
 
-type LineupFilter = 'all' | 'city-commute' | 'trail' | 'long-range'
+type LineupFilter = 'all' | 'city-commute' | 'trail' | 'foldable' | 'cargo' | 'long-range'
 
 const FILTERS: { id: LineupFilter; label: string }[] = [
   { id: 'all', label: 'All models' },
   { id: 'city-commute', label: 'City' },
   { id: 'trail', label: 'Trail & MTB' },
+  { id: 'foldable', label: 'Foldable' },
+  { id: 'cargo', label: 'Cargo & Kits' },
   { id: 'long-range', label: 'Long range' },
 ]
 
@@ -379,7 +539,7 @@ const CycleImage: React.FC<{ cycle: LineupCycle; sizes: string; className?: stri
 export const CycleLineup: React.FC<CycleLineupProps> = ({
   badgeText = 'The lineup',
   title = 'Explore Eparv electric cycles',
-  subtitle = 'Five models, one platform: a 250W high-torque hub motor, a detachable lithium battery and a reinforced frame. Pick the one that fits your commute.',
+  subtitle = 'Explore our 250W BLDC electric cycles and conversion kit — built for city commutes, cargo utility, off-road trails and compact folding travel.',
   initialFilter = 'all',
   initialViewMode = 'cards',
   id = 'cycle-lineup',

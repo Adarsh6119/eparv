@@ -102,21 +102,23 @@ export const DealerProductLineup: React.FC<DealerProductLineupProps> = ({
                   <div className="flex items-center gap-1.5 text-foreground">
                     <Gauge className="size-3.5 text-primary shrink-0" />
                     <span>
-                      {model.rangePasKm ?? '—'} km PAS / {model.rangeThrottleKm ?? '—'} km Throttle
+                      {model.id === 'conversion-kit'
+                        ? `${model.motorPowerW ?? 250}W BLDC Hub Kit`
+                        : `${model.rangePasKm ?? '—'} km PAS / ${model.rangeThrottleKm ?? '—'} km Throttle`}
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 text-foreground">
                     <BatteryCharging className="size-3.5 text-emerald-500 shrink-0" />
                     <span>
-                      {model.batteryVoltageV ?? 36}V {model.batteryCapacityAh ?? '—'}Ah Li-ion
+                      {model.batteryVoltageV ?? 36}V {model.batteryCapacityAh ?? '6.6/7.8'}Ah Li-ion
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 text-muted-foreground col-span-2">
                     <ShieldCheck className="size-3.5 text-energy shrink-0" />
                     <span>
-                      Warranty: {model.warrantyFrameMonths ?? 60}m Frame ·{' '}
-                      {model.warrantyMotorMonths ?? 24}m Motor · {model.warrantyBatteryMonths ?? 12}m
-                      Battery
+                      {model.id === 'conversion-kit'
+                        ? `Warranty: ${model.warrantyMotorMonths ?? 24}m Motor · ${model.warrantyBatteryMonths ?? 12}m Battery · 6m Ctrl/Charger`
+                        : `Warranty: ${model.warrantyFrameMonths ?? 60}m Frame · ${model.warrantyMotorMonths ?? 24}m Motor · ${model.warrantyBatteryMonths ?? 12}m Battery`}
                     </span>
                   </div>
                 </div>

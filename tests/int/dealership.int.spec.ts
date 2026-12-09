@@ -64,7 +64,7 @@ describe('Dealership pages & sitemap', () => {
     const html = renderToStaticMarkup(element)
     expect(html).not.toContain('TODO (Channel Conflict Policy)')
     expect(html).toContain('Compare All 3 Dealership Models')
-    expect(html).toContain('5-Model Electric Cycle Portfolio You Will Sell')
+    expect(html).toMatch(/\d+-Model Electric Cycle Portfolio You Will Sell/)
     expect(html).toMatch(/Eparv Vis(?:al|ak)ka/)
     expect(html).toContain('Eparv Panther')
     expect(html).toContain('Eparv Savitri')

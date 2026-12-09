@@ -3,7 +3,7 @@ import { getPayload, type Payload } from 'payload'
 
 import type { Product } from '@/payload-types'
 import { resolveCmsProductPrice } from '@/utilities/productPricing'
-import { EPARV_MODELS, MODEL_LIST, type EparvModel } from './models'
+import { ALL_MODEL_LIST, EPARV_MODELS, type EparvModel } from './models'
 
 const isSpecSheetPath = (value: string): boolean => /spec[-_]?sheet/i.test(value)
 
@@ -12,13 +12,14 @@ function findFallbackModel(doc: Partial<Product>): EparvModel | undefined {
   const name = (doc.name || '').toLowerCase()
 
   return (
-    MODEL_LIST.find(
+    ALL_MODEL_LIST.find(
       (m) =>
         m.slug.toLowerCase() === slug ||
         m.cleanSlug.toLowerCase() === slug ||
         m.id.toLowerCase() === slug ||
         m.legacySlugAliases.includes(slug) ||
-        name.includes(m.id.toLowerCase()),
+        name.includes(m.id.toLowerCase().replace('-', ' ')) ||
+        (m.id === 'fold-x' && (slug.includes('foldx') || slug.includes('fold-x') || name.includes('fold x'))),
     ) ||
     (slug.includes('visak') || slug.includes('visal') || name.includes('visak') || name.includes('visal')
       ? EPARV_MODELS.visalka
@@ -86,10 +87,14 @@ export function mergeCmsProductWithModel(doc: Partial<Product>): EparvModel {
   const cmsSlug = (doc.slug || fallback?.cleanSlug || 'eparv-cycle').trim()
   const cleanSlug = fallback?.cleanSlug || cmsSlug.replace(/-electric-bike$/, '')
   const cmsName = doc.name?.trim() || fallback?.name || 'Eparv Electric Cycle'
+  const isKit = fallback?.id === 'conversion-kit' || cleanSlug.includes('conversion-kit')
+
   const rangePasKm =
     typeof doc.claimedRangeKm === 'number' && doc.claimedRangeKm > 0
       ? doc.claimedRangeKm
-      : (fallback?.rangePasKm ?? 55)
+      : isKit
+        ? null
+        : (fallback?.rangePasKm ?? 55)
   const chargeTimeHours =
     typeof doc.chargingTimeHours === 'number' && doc.chargingTimeHours > 0
       ? doc.chargingTimeHours
@@ -97,7 +102,9 @@ export function mergeCmsProductWithModel(doc: Partial<Product>): EparvModel {
   const topSpeedKmh =
     typeof doc.topSpeedKmh === 'number' && doc.topSpeedKmh > 0
       ? doc.topSpeedKmh
-      : (fallback?.topSpeedKmh ?? 25)
+      : isKit
+        ? null
+        : (fallback?.topSpeedKmh ?? 25)
   const weightKg =
     typeof doc.weightKg === 'number' && doc.weightKg > 0
       ? doc.weightKg
@@ -153,12 +160,12 @@ export function mergeCmsProductWithModel(doc: Partial<Product>): EparvModel {
     wheelSizeInches: fallback?.wheelSizeInches ?? '26" / 27.5" Alloy Rims',
     tyres: fallback?.tyres ?? 'All-Weather Commuter Tyres',
     weightKg,
-    payloadKg: fallback?.payloadKg ?? 110,
+    payloadKg: isKit ? null : (fallback?.payloadKg ?? 110),
     colour: fallback?.colour ?? null,
-    warrantyFrameMonths: fallback?.warrantyFrameMonths ?? 60,
+    warrantyFrameMonths: isKit ? null : (fallback?.warrantyFrameMonths ?? 60),
     warrantyMotorMonths:
       typeof doc.warrantyMonths === 'number' && doc.warrantyMonths > 0
-        ? doc.warrantyMonths
+        ? Math.min(doc.warrantyMonths, 24)
         : (fallback?.warrantyMotorMonths ?? 24),
     warrantyBatteryMonths: fallback?.warrantyBatteryMonths ?? 12,
     warrantyGeneralMonths:
@@ -171,7 +178,7 @@ export function mergeCmsProductWithModel(doc: Partial<Product>): EparvModel {
     highlights: fallback?.highlights ?? [
       doc.motorPower?.trim() || '250W BLDC Hub Motor',
       doc.batteryCapacity?.trim() || 'Detachable Lithium Battery',
-      `${rangePasKm} km PAS Range`,
+      ...(rangePasKm ? [`${rangePasKm} km PAS Range`] : []),
     ],
     conflicts: fallback?.conflicts ?? [],
   }
@@ -205,13 +212,25 @@ export async function fetchPublishedCmsProducts(existingPayload?: Payload): Prom
 export async function getLiveModels(existingPayload?: Payload): Promise<EparvModel[]> {
   const docs = await fetchPublishedCmsProducts(existingPayload)
   if (docs.length === 0) {
-    return MODEL_LIST
+    return ALL_MODEL_LIST
   }
 
   const merged = docs.map((doc) => mergeCmsProductWithModel(doc))
 
   // Preserve canonical lineup order first when matched, followed by any new CMS models
-  const order = ['visalka', 'panther', 'lahari', 'savitri', 'satya']
+  const order = [
+    'visalka',
+    'panther',
+    'lahari',
+    'savitri',
+    'satya',
+    'fold-x',
+    'cargo',
+    'ziva',
+    'm1',
+    'booty',
+    'conversion-kit',
+  ]
   return merged.sort((a, b) => {
     const idxA = order.indexOf(a.id)
     const idxB = order.indexOf(b.id)
@@ -254,8 +273,8 @@ export async function getLiveModelBySlug(
   }
 
   const fallback =
-    MODEL_LIST.find((m) => m.slug === clean || m.cleanSlug === clean || m.id === clean) ||
-    MODEL_LIST.find((m) => m.legacySlugAliases.includes(slug.toLowerCase()))
+    ALL_MODEL_LIST.find((m) => m.slug === clean || m.cleanSlug === clean || m.id === clean) ||
+    ALL_MODEL_LIST.find((m) => m.legacySlugAliases.includes(slug.toLowerCase()))
 
   return fallback ? { model: fallback, hasCmsCatalog: false } : null
 }

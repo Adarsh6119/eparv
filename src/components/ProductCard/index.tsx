@@ -17,6 +17,7 @@ import { cn } from '@/utilities/ui'
 import { formatInrPrice, resolveCmsProductPrice } from '@/utilities/productPricing'
 import type { Product } from '@/payload-types'
 import { CYCLE_MODELS } from '@/components/home/CycleLineup'
+import { findCatalogProduct } from '@/data/catalog'
 
 const CATEGORY_LABELS: Record<string, string> = {
   'city-commuter': 'City Commuter',
@@ -49,11 +50,16 @@ export const ProductCard: React.FC<{
   const image = featuredImage && typeof featuredImage === 'object' ? featuredImage : null
 
   // Match against canonical CYCLE_MODELS by slug for rich specs, badges, and clean PNGs
+  const catalogMatch = findCatalogProduct(slug, name)
   const canonical = CYCLE_MODELS.find(
     (m) =>
       slug?.toLowerCase().includes(m.id) ||
       m.slug.toLowerCase() === slug?.toLowerCase() ||
       name?.toLowerCase().includes(m.name.toLowerCase().replace('eparv ', '')) ||
+      (m.id === 'fold-x' &&
+        (slug?.toLowerCase().includes('foldx') ||
+          slug?.toLowerCase().includes('fold-x') ||
+          name?.toLowerCase().includes('fold x'))) ||
       (m.id === 'visalka' &&
         (slug?.toLowerCase().includes('visak') || name?.toLowerCase().includes('visak'))),
   )
@@ -66,9 +72,15 @@ export const ProductCard: React.FC<{
     slug?.includes('panther') ? '/cycles/panther.png' :
     slug?.includes('lahari') ? '/cycles/lahari.png' :
     slug?.includes('savitri') ? '/cycles/savitri.png' :
-    slug?.includes('satya') ? '/cycles/satya.png' : null
+    slug?.includes('satya') ? '/cycles/satya.png' :
+    catalogMatch?.fallbackImage ?? null
 
-  const resolvedImage = canonical?.image || imageUrl || (image?.url ?? fallbackCycleImage)
+  const safeCmsImageUrl =
+    image?.url && !/spec[-_]?sheet/i.test(image.url) && !/spec[-_]?sheet/i.test(image.filename ?? '')
+      ? image.url
+      : null
+
+  const resolvedImage = safeCmsImageUrl || imageUrl || canonical?.image || fallbackCycleImage
   const resolvedBadge = canonical?.badge || 'Eparv Electric'
   const resolvedBadgeColor = canonical?.badgeColor || 'bg-primary text-white'
   const resolvedRange = canonical?.range || '55–110 km'

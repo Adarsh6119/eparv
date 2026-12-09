@@ -1,3 +1,5 @@
+import { CATALOG_BY_ID, type CatalogProductEntry } from './catalog'
+
 export interface ModelConflict {
   field: string
   sourceA: { source: string; value: unknown }
@@ -11,7 +13,15 @@ export interface EparvModel {
   cleanSlug: string // always without -electric-bike
   legacySlugAliases: string[]
   name: string
-  positioning: 'commuter' | 'trail-mtb' | 'cruiser' | 'roadster' | 'TBD'
+  positioning:
+    | 'commuter'
+    | 'trail-mtb'
+    | 'cruiser'
+    | 'roadster'
+    | 'foldable'
+    | 'cargo'
+    | 'conversion-kit'
+    | 'TBD'
   category: string
   neutralCategoryLabel: string
   tagline: string
@@ -58,69 +68,163 @@ export interface EparvModel {
   conflicts: ModelConflict[]
 }
 
-export const EPARV_MODELS: Record<string, EparvModel> = {
-  panther: {
-    id: 'panther',
-    slug: 'eparv-panther',
-    cleanSlug: 'eparv-panther',
-    legacySlugAliases: ['eparv-panther-electric-bike'],
-    name: 'Eparv Panther',
-    positioning: 'commuter',
-    category: 'City Commuter',
-    neutralCategoryLabel: 'Urban Commuter Electric Cycle',
-    tagline: 'Stealth urban performance with lightweight agility for daily commutes',
-    shortDescription:
-      'The Eparv Panther is a 26T stealth urban commuter electric cycle engineered with a 250W BLDC hub motor, dual disc brakes with motor cut-off, and quick-charge lithium battery.',
-    whoShouldBuy: [
-      'Daily office and college commuters covering 10–35 km round trips.',
-      'Riders wanting a clean, lightweight frame with minimal maintenance.',
-      'City dwellers who need to remove and charge the battery indoors.',
-      'Budget-conscious riders targeting under ₹20,000 upfront cost.',
+const WHO_SHOULD_BUY_MAP: Record<string, { buy: string[]; avoid: string[] }> = {
+  satya: {
+    buy: [
+      'Daily city riders and students looking for an easy step-through frame.',
+      'Riders wanting dual disc brakes, LED lighting, and anti-theft key ignition.',
+      'Commuters covering up to 35–55 km per charge on pedal assist.',
     ],
-    whoShouldNotBuy: [
-      'Off-road or downhill mountain trail riders needing front suspension.',
-      'Delivery riders needing 80+ kg rear cargo weight capacity.',
-      'Touring cyclists planning single-charge journeys exceeding 60 km.',
-    ],
-    priceMrp: 21000,
-    priceSelling: 19999,
-    motorPowerW: 250,
-    motorTorqueNm: 35,
-    motorType: '250W Brushless DC (BLDC) Rear Hub Motor',
-    batteryVoltageV: 36,
-    batteryCapacityAh: 7.8,
-    batteryCapacityWh: 280.8, // 36V * 7.8Ah
-    chargeTimeHours: 3,
-    controller: '36V Intelligent Sine Wave Controller',
-    rangePasKm: 55,
-    rangeThrottleKm: 35,
-    rangeTestNote: 'Tested on level paved tarmac with 70 kg rider, 25°C ambient, tyre pressure 40 PSI in pedal-assist mode 1.',
-    topSpeedKmh: 25,
-    brakes: 'Dual Mechanical Disc Brakes with Electronic Motor Cut-off',
-    fork: 'Rigid Aerodynamic High-Tensile Fork',
-    frameMaterial: 'High-Tensile Steel Urban Geometry (26T)',
-    wheelSizeInches: '26" Double-Wall Alloy Rims',
-    tyres: '26 x 2.10" Low Rolling Resistance City Tyres',
-    weightKg: 22,
-    payloadKg: 110,
-    colour: 'Matte Stealth Black',
-    warrantyFrameMonths: 60,
-    warrantyMotorMonths: 24,
-    warrantyBatteryMonths: 12,
-    warrantyGeneralMonths: null,
-    image: '/cycles/panther.png',
-    badge: 'Popular Commuter',
-    badgeColor: 'bg-energy text-[#0a1628]',
-    highlights: ['Matte Stealth Black', '2-3h Fast Charging', 'Lightweight Frame'],
-    conflicts: [
-      {
-        field: 'category',
-        sourceA: { source: 'homepage/hub', value: 'City Commuter' },
-        sourceB: { source: 'database', value: 'off-road' },
-        note: 'Database seeded Panther as off-road, but component and geometry are urban city commuter.',
-      },
+    avoid: [
+      'Riders needing single-charge range above 80 km without recharging.',
+      'Heavy-load commercial cargo haulers needing front and rear steel racks.',
     ],
   },
+  panther: {
+    buy: [
+      'Daily office and college commuters seeking an all-black step-through e-bike.',
+      'City riders wanting double 8-magnet PAS response and quick 2–3 hour charging.',
+      'Riders looking for an affordable CMVR-compliant cycle under ₹20,000.',
+    ],
+    avoid: [
+      'Off-road downhill trail riders requiring telescopic front suspension.',
+      'Long-distance touring riders needing over 60 km on a single charge.',
+    ],
+  },
+  'fold-x': {
+    buy: [
+      'Travellers and apartment dwellers who need a compact foldable frame for storage or car boots.',
+      'Riders tackling mixed city tarmac, speed bumps, and rough roads on fat tyres.',
+      'Commuters seeking up to 80 km PAS range with the 14.5Ah battery option.',
+    ],
+    avoid: [
+      'Riders wanting a classic full-size 28-inch upright roadster geometry.',
+      'Buyers needing an integrated heavy-duty rear passenger/cargo rack.',
+    ],
+  },
+  cargo: {
+    buy: [
+      'Small business owners, shopkeepers, and delivery riders carrying up to 150 kg total load.',
+      'Family utility riders needing both a front steel basket and rear carrier with backrest.',
+      'Daily utility commuters wanting up to 80 km PAS range on the 16Ah battery option.',
+    ],
+    avoid: [
+      'Riders looking for a compact foldable frame for car trunk transport.',
+      'Trail/MTB riders wanting lightweight off-road agility.',
+    ],
+  },
+  ziva: {
+    buy: [
+      'Riders wanting a sporty step-through frame with a bold frame-mounted battery look.',
+      'Daily commuters and fitness riders needing wide MTB tyres and up to 80 km PAS range.',
+      'Riders seeking easy mount/dismount comfort paired with sturdy steel build.',
+    ],
+    avoid: [
+      'Riders who need a folding frame for compact indoor or car storage.',
+      'Delivery riders needing heavy front and rear cargo racks.',
+    ],
+  },
+  m1: {
+    buy: [
+      'MTB-style riders who want manual gear shifting (rear derailleur) alongside 250W electric assist.',
+      'Commuters and fitness riders who appreciate a digital handlebar display.',
+      'Daily riders covering up to 55 km PAS on a reliable 36V 10.4Ah battery.',
+    ],
+    avoid: [
+      'Riders preferring a low step-through frame geometry.',
+      'Touring riders requiring 80–110 km single-charge range.',
+    ],
+  },
+  booty: {
+    buy: [
+      'Urban commuters wanting a compact foldable e-bike with a long cushioned seat and backrest.',
+      'Long-range city riders needing up to 110 km PAS range (20Ah battery variant).',
+      'Riders storing their e-bike in compact spaces using the folding frame and stem.',
+    ],
+    avoid: [
+      'Riders wanting traditional 26T/28T full-frame roadster styling.',
+      'Off-road trail riders needing 27.5-inch knobby mountain tyres.',
+    ],
+  },
+  'conversion-kit': {
+    buy: [
+      'Existing bicycle owners looking to electrify their current cycle with a 250W BLDC hub motor.',
+      'DIY enthusiasts and local cycle mechanics installing a complete 36V Li-ion kit.',
+      'Riders with mechanical dual disc brakes compatible with the e-brake cut-off levers.',
+    ],
+    avoid: [
+      'Buyers looking for a complete factory-assembled electric bicycle.',
+      'Cycles without compatible disc brake or rear hub dropout mounting.',
+    ],
+  },
+}
+
+function catalogEntryToModel(
+  entry: CatalogProductEntry,
+  overrides: Partial<EparvModel> = {},
+): EparvModel {
+  const fit = WHO_SHOULD_BUY_MAP[entry.id] ?? {
+    buy: ['Daily riders seeking reliable 250W BLDC electric mobility.'],
+    avoid: [],
+  }
+  const isKit = entry.id === 'conversion-kit'
+
+  return {
+    id: entry.id,
+    slug: entry.slug,
+    cleanSlug: entry.slug,
+    legacySlugAliases: isKit ? ['conversion-kit'] : [`${entry.slug}-electric-bike`],
+    name: entry.name,
+    positioning: entry.positioning,
+    category: entry.displayCategory,
+    neutralCategoryLabel: entry.displayCategory,
+    tagline: entry.tagline,
+    shortDescription: entry.shortDescription,
+    whoShouldBuy: fit.buy,
+    whoShouldNotBuy: fit.avoid,
+    priceMrp: entry.priceMrp,
+    priceSelling: entry.price,
+    motorPowerW: entry.motorPowerW,
+    motorTorqueNm: null,
+    motorType: `${entry.motorPower} Hub Motor`,
+    batteryVoltageV: entry.batteryVoltageV,
+    batteryCapacityAh: entry.batteryCapacityAh,
+    batteryCapacityWh: entry.batteryCapacityWh,
+    chargeTimeHours: entry.chargingTimeHours,
+    controller: isKit ? 'DC 36V, 17A Controller (6 months warranty)' : '36V Intelligent Controller',
+    rangePasKm: entry.claimedRangeKm,
+    rangeThrottleKm: entry.rangeThrottleKm,
+    rangeTestNote: isKit
+      ? 'Range and top speed depend on donor bicycle weight, tyre setup, and battery capacity selected (6.6Ah / 7.8Ah).'
+      : 'Tested on paved roads with a standard 70 kg rider; real-world range varies with terrain, rider weight, and battery variant.',
+    topSpeedKmh: entry.topSpeedKmh,
+    brakes: entry.brakes,
+    fork: entry.fork,
+    frameMaterial: entry.frameMaterial,
+    wheelSizeInches: entry.wheelSizeInches,
+    tyres: entry.tyres ?? 'Compatible with standard cycle tyres',
+    weightKg: entry.weightKg,
+    payloadKg: entry.payloadKg,
+    colour: entry.colour,
+    warrantyFrameMonths: entry.warrantyFrameMonths,
+    warrantyMotorMonths: entry.warrantyMotorMonths,
+    warrantyBatteryMonths: entry.warrantyBatteryMonths,
+    warrantyGeneralMonths: entry.warrantyMonths,
+    image: entry.fallbackImage,
+    badge: entry.badge,
+    badgeColor: entry.badgeColor,
+    highlights: entry.highlights,
+    conflicts: [],
+    ...overrides,
+  }
+}
+
+export const EPARV_MODELS: Record<string, EparvModel> = {
+  panther: catalogEntryToModel(CATALOG_BY_ID.panther, {
+    legacySlugAliases: ['eparv-panther-electric-bike', 'panther'],
+    motorTorqueNm: 35,
+    controller: '36V Intelligent Sine Wave Controller',
+  }),
 
   visalka: {
     id: 'visalka',
@@ -299,99 +403,45 @@ export const EPARV_MODELS: Record<string, EparvModel> = {
     conflicts: [],
   },
 
-  satya: {
-    id: 'satya',
-    slug: 'eparv-satya',
-    cleanSlug: 'eparv-satya',
-    legacySlugAliases: ['eparv-satya-electric-bike'],
-    name: 'Eparv Satya',
-    // Per instructions: Satya positioning flag is TBD until human decides
-    positioning: 'TBD',
-    category: 'Rugged Everyday Electric Cycle', // Neutral label per rule
-    neutralCategoryLabel: 'Everyday Electric Cycle',
-    tagline: 'Rugged all-weather electric cycle built for tough Indian roads',
-    shortDescription:
-      'The Eparv Satya is a 26T heavy-duty electric bicycle designed for rough roads, featuring a 250W BLDC hub motor, dual disc brakes, and anti-theft key lock.',
-    whoShouldBuy: [
-      'Riders navigating broken village links, gravel, potholes, and semi-urban routes.',
-      'Budget-conscious riders needing high-strength steel frame reliability.',
-      'Students and daily commuters seeking an anti-theft key ignition lock.',
-    ],
-    whoShouldNotBuy: [
-      'Riders requiring step-through frame geometry for elderly access.',
-      'Long-distance commuters needing single-charge range over 60 km.',
-    ],
-    // Pricing conflict: DB has 0, homepage has 21000/22999
-    priceMrp: 22999,
-    priceSelling: 21000,
-    motorPowerW: 250,
+  satya: catalogEntryToModel(CATALOG_BY_ID.satya, {
+    legacySlugAliases: ['eparv-satya-electric-bike', 'satya'],
     motorTorqueNm: 36,
-    motorType: '250W BLDC Rear Hub Motor',
-    batteryVoltageV: 36,
-    batteryCapacityAh: 7.8,
-    batteryCapacityWh: 280.8,
-    chargeTimeHours: null, // CONFLICT: 2 hrs in table vs 2-3 hrs in text -> set null per rule
     controller: '36V Controller with Key Lock',
-    rangePasKm: 55,
-    rangeThrottleKm: 35,
-    rangeTestNote: 'Tested on broken bitumen with 70 kg rider in pedal-assist mode.',
-    topSpeedKmh: 25,
-    brakes: 'Mechanical Dual Disc Brakes with Motor Disconnect',
-    fork: null, // CONFLICT: Coil fork on hub vs Rigid fork on product page -> set null per rule
-    frameMaterial: 'Lightweight Hi-Tensile Steel 26T',
-    wheelSizeInches: '26" Double-Wall Alloy Wheels',
-    tyres: '26 x 2.125" All-Weather Tyres',
-    weightKg: 25,
-    payloadKg: 115,
-    colour: null, // CONFLICT: Purple Metallic vs Metallic Magenta -> set null per rule
-    warrantyFrameMonths: 60,
-    warrantyMotorMonths: 24,
-    warrantyBatteryMonths: 12,
-    warrantyGeneralMonths: null,
-    image: '/cycles/satya.png',
-    badge: 'Heavy-Duty Durability',
-    badgeColor: 'bg-purple-600 text-white',
-    highlights: ['Dual Disc Brakes', 'Anti-Theft Key Lock', 'Reinforced Chassis'],
-    conflicts: [
-      {
-        field: 'fork',
-        sourceA: { source: 'homepage/hub', value: 'Heavy-Duty Coil Fork' },
-        sourceB: { source: 'product page', value: 'Rigid Heavy-Duty MTB Fork' },
-        note: 'Fork specification conflicts. Field set to null until human verification.',
-      },
-      {
-        field: 'colour',
-        sourceA: { source: 'homepage/hub', value: 'Purple Metallic Finish' },
-        sourceB: { source: 'product page', value: 'Metallic Magenta' },
-        note: 'Colour name conflicts between Purple Metallic and Metallic Magenta. Field set to null.',
-      },
-      {
-        field: 'chargeTimeHours',
-        sourceA: { source: 'specs table', value: '2 hours' },
-        sourceB: { source: 'copy text', value: '2-3 hours' },
-        note: 'Charging time duration conflicts. Field set to null.',
-      },
-      {
-        field: 'priceInDatabase',
-        sourceA: { source: 'homepage', value: '₹21,000' },
-        sourceB: { source: 'database', value: '0' },
-        note: 'Database record has price set to 0. Using audited price 21000.',
-      },
-    ],
-  },
+  }),
+
+  'fold-x': catalogEntryToModel(CATALOG_BY_ID['fold-x']),
+  cargo: catalogEntryToModel(CATALOG_BY_ID.cargo),
+  ziva: catalogEntryToModel(CATALOG_BY_ID.ziva),
+  m1: catalogEntryToModel(CATALOG_BY_ID.m1),
+  booty: catalogEntryToModel(CATALOG_BY_ID.booty),
 }
+
+export const CONVERSION_KIT_MODEL: EparvModel = catalogEntryToModel(CATALOG_BY_ID['conversion-kit'])
 
 // Backward-compatibility alias
 ;(EPARV_MODELS as Record<string, EparvModel>).visakka = EPARV_MODELS.visalka
 
-export const MODEL_LIST: EparvModel[] = Object.values(EPARV_MODELS).filter(
-  (m, idx, arr) => arr.findIndex((x) => x.id === m.id) === idx,
-)
+// Core 5 flagship cycle models (used by dealership & city comparison pages)
+export const MODEL_LIST: EparvModel[] = [
+  EPARV_MODELS.panther,
+  EPARV_MODELS.visalka,
+  EPARV_MODELS.lahari,
+  EPARV_MODELS.savitri,
+  EPARV_MODELS.satya,
+]
+
+// Complete catalog including new cycle models and conversion kit
+export const ALL_MODEL_LIST: EparvModel[] = [
+  ...Object.values(EPARV_MODELS).filter(
+    (m, idx, arr) => arr.findIndex((x) => x.id === m.id) === idx,
+  ),
+  CONVERSION_KIT_MODEL,
+]
 
 export function getModelBySlug(slug: string): EparvModel | undefined {
   const clean = slug.replace(/-electric-bike$/, '').toLowerCase()
   return (
-    MODEL_LIST.find((m) => m.slug === clean || m.cleanSlug === clean || m.id === clean) ||
-    MODEL_LIST.find((m) => m.legacySlugAliases.includes(slug.toLowerCase()))
+    ALL_MODEL_LIST.find((m) => m.slug === clean || m.cleanSlug === clean || m.id === clean) ||
+    ALL_MODEL_LIST.find((m) => m.legacySlugAliases.includes(slug.toLowerCase()))
   )
 }

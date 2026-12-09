@@ -51,6 +51,12 @@ const getProductsSitemap = unstable_cache(
       'eparv-lahari',
       'eparv-savitri',
       'eparv-satya',
+      'eparv-fold-x',
+      'eparv-cargo',
+      'eparv-ziva',
+      'eparv-m1',
+      'eparv-booty',
+      'eparv-electric-cycle-conversion-kit',
     ]
 
     const items =

@@ -44,6 +44,61 @@ export const MODEL_LINK_GRAPH: Record<string, ModelLinkMapping> = {
       'electric-cycle-in-rain-monsoon-safety',
     ],
   },
+  'fold-x': {
+    siblings: ['booty', 'ziva'],
+    intentHubs: ['under-25000', 'for-students'],
+    topCities: ['delhi', 'noida'],
+    guides: [
+      'best-electric-cycle-in-india',
+      'electric-cycle-real-range-pas-vs-throttle',
+      'electric-cycle-license-rto-rules-india',
+    ],
+  },
+  cargo: {
+    siblings: ['savitri', 'lahari'],
+    intentHubs: ['for-delivery', 'under-25000'],
+    topCities: ['lucknow', 'patna'],
+    guides: [
+      'electric-cycle-for-delivery-business-guide',
+      'electric-cycle-running-cost-per-km',
+    ],
+  },
+  ziva: {
+    siblings: ['satya', 'm1'],
+    intentHubs: ['under-25000', 'for-students'],
+    topCities: ['delhi', 'indore'],
+    guides: [
+      'best-electric-cycle-in-india',
+      'electric-cycle-real-range-pas-vs-throttle',
+    ],
+  },
+  m1: {
+    siblings: ['visalka', 'ziva'],
+    intentHubs: ['under-25000', 'for-students'],
+    topCities: ['delhi', 'noida'],
+    guides: [
+      'best-electric-cycle-in-india',
+      'electric-cycle-in-rain-monsoon-safety',
+    ],
+  },
+  booty: {
+    siblings: ['fold-x', 'lahari'],
+    intentHubs: ['for-delivery', 'under-25000'],
+    topCities: ['delhi', 'lucknow'],
+    guides: [
+      'electric-cycle-real-range-pas-vs-throttle',
+      'electric-cycle-running-cost-per-km',
+    ],
+  },
+  'conversion-kit': {
+    siblings: ['panther', 'satya'],
+    intentHubs: ['under-20000', 'for-students'],
+    topCities: ['delhi', 'lucknow'],
+    guides: [
+      'electric-cycle-running-cost-per-km',
+      'electric-cycle-license-rto-rules-india',
+    ],
+  },
 }
 
 export interface RelatedLinkItem {

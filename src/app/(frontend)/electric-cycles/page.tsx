@@ -174,7 +174,7 @@ export default async function CataloguePage({ searchParams }: Args) {
       <section className="container pt-10 pb-6 max-w-5xl">
         <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary mb-4">
           <Sparkles className="size-3.5 text-energy" />
-          <span>Official 2026 Product Hub • 5 Verified Models</span>
+          <span>Official 2026 Product Hub • {models.length} Models</span>
         </div>
 
         <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
@@ -186,7 +186,7 @@ export default async function CataloguePage({ searchParams }: Args) {
             Welcome to the official 2026 Eparv electric cycle lineup. Engineered specifically for Indian urban traffic, daily office commutes, and weekend trail exploration, every Eparv e-cycle combines a high-torque 250W brushless DC (BLDC) hub motor with a key-detachable smart BMS lithium-ion battery pack.
           </p>
           <p>
-            With running costs under ₹0.05 per kilometer, our cycles deliver between 55 km and 110 km of real-world pedal assist range on a single 3-hour charge from any standard domestic wall socket. Compliant with Central Motor Vehicles Rules (CMVR), all models require zero driving license, road tax, or RTO registration. Explore our five models below or compare technical specifications side by side.
+            With running costs under ₹0.05 per kilometer, our cycles deliver between 55 km and 110 km of real-world pedal assist range on a single 2–3 hour charge from any standard domestic wall socket. Compliant with Central Motor Vehicles Rules (CMVR), all models require zero driving license, road tax, or RTO registration. Explore our lineup below or compare technical specifications side by side.
           </p>
         </div>
       </section>
@@ -256,7 +256,9 @@ export default async function CataloguePage({ searchParams }: Args) {
                   <td className="py-3 px-4 font-medium text-foreground">Battery Capacity</td>
                   {models.map((m) => (
                     <td key={m.cleanSlug} className="py-3 px-4 text-center text-muted-foreground">
-                      {m.batteryVoltageV}V, {m.batteryCapacityAh}Ah ({m.batteryCapacityWh} Wh)
+                      {m.batteryVoltageV && m.batteryCapacityAh
+                        ? `${m.batteryVoltageV}V, ${m.batteryCapacityAh}Ah (${m.batteryCapacityWh ?? Math.round(m.batteryVoltageV * m.batteryCapacityAh)} Wh)`
+                        : '36V Li-ion'}
                     </td>
                   ))}
                 </tr>
@@ -264,7 +266,7 @@ export default async function CataloguePage({ searchParams }: Args) {
                   <td className="py-3 px-4 font-medium text-foreground">PAS Range</td>
                   {models.map((m) => (
                     <td key={m.cleanSlug} className="py-3 px-4 text-center font-semibold text-emerald-600 dark:text-emerald-400">
-                      Up to {m.rangePasKm} km
+                      {m.rangePasKm ? `Up to ${m.rangePasKm} km` : '—'}
                     </td>
                   ))}
                 </tr>
@@ -272,7 +274,7 @@ export default async function CataloguePage({ searchParams }: Args) {
                   <td className="py-3 px-4 font-medium text-foreground">Pure Throttle Range</td>
                   {models.map((m) => (
                     <td key={m.cleanSlug} className="py-3 px-4 text-center text-muted-foreground">
-                      Up to {m.rangeThrottleKm} km
+                      {m.rangeThrottleKm ? `Up to ${m.rangeThrottleKm} km` : '—'}
                     </td>
                   ))}
                 </tr>
@@ -280,7 +282,7 @@ export default async function CataloguePage({ searchParams }: Args) {
                   <td className="py-3 px-4 font-medium text-foreground">Kerb Weight</td>
                   {models.map((m) => (
                     <td key={m.cleanSlug} className="py-3 px-4 text-center text-muted-foreground">
-                      {m.weightKg} kg
+                      {m.weightKg ? `${m.weightKg} kg` : '—'}
                     </td>
                   ))}
                 </tr>
@@ -288,7 +290,7 @@ export default async function CataloguePage({ searchParams }: Args) {
                   <td className="py-3 px-4 font-medium text-foreground">Max Payload</td>
                   {models.map((m) => (
                     <td key={m.cleanSlug} className="py-3 px-4 text-center text-muted-foreground">
-                      {m.payloadKg} kg
+                      {m.payloadKg ? `${m.payloadKg} kg` : '—'}
                     </td>
                   ))}
                 </tr>
@@ -296,7 +298,7 @@ export default async function CataloguePage({ searchParams }: Args) {
                   <td className="py-3 px-4 font-medium text-foreground">Suspension / Fork</td>
                   {models.map((m) => (
                     <td key={m.cleanSlug} className="py-3 px-4 text-center text-muted-foreground">
-                      {m.fork ?? 'Rigid Aerodynamic Alloy'}
+                      {m.fork ?? '—'}
                     </td>
                   ))}
                 </tr>
@@ -312,6 +314,12 @@ export default async function CataloguePage({ searchParams }: Args) {
                         ? 'Long-Distance Touring'
                         : m.positioning === 'roadster'
                         ? 'Upright Heavy Utility'
+                        : m.positioning === 'foldable'
+                        ? 'Compact Foldable Travel'
+                        : m.positioning === 'cargo'
+                        ? 'Cargo & Heavy Utility'
+                        : m.positioning === 'conversion-kit'
+                        ? 'DIY Cycle Electrification'
                         : 'Everyday Versatility'}
                     </td>
                   ))}

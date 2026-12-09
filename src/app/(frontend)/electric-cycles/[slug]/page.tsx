@@ -42,6 +42,7 @@ import {
   getModelBySlug,
   type EparvModel,
 } from '@/data/models'
+import { findCatalogProduct } from '@/data/catalog'
 import { getLiveModelBySlug, getLiveModels } from '@/data/cmsModels'
 import { MODEL_LINK_GRAPH, getRelatedLinksForModel } from '@/data/linkGraph'
 import { ContactCtaGroup, ContactLink } from '@/components/ContactCta'
@@ -68,6 +69,12 @@ export async function generateStaticParams() {
     'eparv-lahari',
     'eparv-savitri',
     'eparv-satya',
+    'eparv-fold-x',
+    'eparv-cargo',
+    'eparv-ziva',
+    'eparv-m1',
+    'eparv-booty',
+    'eparv-electric-cycle-conversion-kit',
   ]
 
   try {
@@ -106,9 +113,18 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   const base = getServerSideURL()
 
   if (typedModel) {
+    const cmsDoc = liveMatch?.cmsDoc
+    const catalogMatch = findCatalogProduct(typedModel.cleanSlug, typedModel.name)
+    const isKit = typedModel.id === 'conversion-kit'
     const canonical = `${base}/electric-cycles/${typedModel.cleanSlug}`
-    const title = `${typedModel.name} Electric Cycle: Price, Specs & Range | Eparv`
-    const description = `Buy ${typedModel.name} Electric Cycle in India. Starting at ₹${typedModel.priceSelling?.toLocaleString('en-IN')}. ${typedModel.motorPowerW}W BLDC motor, ${typedModel.rangePasKm} km range, detachable lithium battery, and 5-year frame warranty.`
+    const title =
+      cmsDoc?.meta?.title?.trim() ||
+      catalogMatch?.metaTitle ||
+      `${typedModel.name}${isKit ? '' : ' Electric Cycle'}: Price, Specs & Range | Eparv`
+    const description =
+      cmsDoc?.meta?.description?.trim() ||
+      catalogMatch?.metaDescription ||
+      `Buy ${typedModel.name}${isKit ? '' : ' Electric Cycle'} in India. Starting at ₹${typedModel.priceSelling?.toLocaleString('en-IN')}. ${typedModel.motorPowerW}W BLDC motor${typedModel.rangePasKm ? `, ${typedModel.rangePasKm} km range` : ''}, detachable lithium battery.`
 
     return {
       title,
@@ -162,14 +178,54 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
 
   // If matched to official/CMS model, render the authoritative 10-section layout with live CMS values
   if (typedModel) {
-    const directAnswer = `${typedModel.name} Electric Cycle is priced at ₹${typedModel.priceSelling?.toLocaleString('en-IN')}${
-      typedModel.priceMrp ? ` (MRP ₹${typedModel.priceMrp.toLocaleString('en-IN')})` : ''
-    }, featuring a ${typedModel.motorPowerW}W BLDC hub motor and a ${typedModel.batteryVoltageV}V ${typedModel.batteryCapacityAh ?? ''}Ah${
-      typedModel.batteryCapacityWh ? ` (${typedModel.batteryCapacityWh} Wh)` : ''
-    } detachable lithium battery. It delivers up to ${typedModel.rangePasKm} km in pedal assist and ${typedModel.rangeThrottleKm ?? typedModel.rangePasKm} km on throttle, engineered for ${typedModel.tagline.toLowerCase()}.`
+    const cmsDoc = liveMatch?.cmsDoc
+    const catalogMatch = findCatalogProduct(typedModel.cleanSlug, typedModel.name)
+    const isKit = typedModel.id === 'conversion-kit'
+    const headingTitle = isKit ? typedModel.name : `${typedModel.name} Electric Cycle`
+
+    const isSpecSheet = (url?: string | null, filename?: string | null) =>
+      Boolean((url && /spec[-_]?sheet/i.test(url)) || (filename && /spec[-_]?sheet/i.test(filename)))
+
+    const cmsGalleryImages: Array<{ url: string; alt: string }> = Array.isArray(cmsDoc?.gallery)
+      ? cmsDoc.gallery
+          .map((item) => {
+            const mediaObj = item?.image && typeof item.image === 'object' ? item.image : null
+            const url = mediaObj?.url
+            if (!url || isSpecSheet(url, mediaObj?.filename)) return null
+            return { url, alt: item.altText || headingTitle }
+          })
+          .filter((x): x is { url: string; alt: string } => Boolean(x))
+      : []
+
+    const fallbackGalleryImages: Array<{ url: string; alt: string }> =
+      cmsGalleryImages.length > 0
+        ? cmsGalleryImages
+        : (catalogMatch?.images ?? [])
+            .map((img) => ({
+              url: `/${catalogMatch?.imagesDir}/${img.file}`,
+              alt: img.alt,
+            }))
+            .filter((img) => img.url !== typedModel.image)
+
+    const galleryImages = fallbackGalleryImages.filter((img) => img.url !== typedModel.image)
+    const additionalSpecs =
+      cmsDoc?.additionalSpecifications && cmsDoc.additionalSpecifications.length > 0
+        ? cmsDoc.additionalSpecifications
+        : catalogMatch?.additionalSpecifications ?? null
+
+    const directAnswer = isKit
+      ? `${typedModel.name} is priced at ₹${typedModel.priceSelling?.toLocaleString('en-IN')}${
+          typedModel.priceMrp ? ` (MRP ₹${typedModel.priceMrp.toLocaleString('en-IN')})` : ''
+        }, featuring a ${typedModel.motorPowerW}W BLDC hub motor, 36V 6.6Ah / 7.8Ah Li-ion NMC battery, 36V 17A DC controller, 42V 2A smart charger, brake levers, throttle, LED light and PAS sensor.`
+      : `${typedModel.name} Electric Cycle is priced at ₹${typedModel.priceSelling?.toLocaleString('en-IN')}${
+          typedModel.priceMrp ? ` (MRP ₹${typedModel.priceMrp.toLocaleString('en-IN')})` : ''
+        }, featuring a ${typedModel.motorPowerW}W BLDC hub motor and a ${typedModel.batteryVoltageV}V ${typedModel.batteryCapacityAh ?? ''}Ah${
+          typedModel.batteryCapacityWh ? ` (${typedModel.batteryCapacityWh} Wh)` : ''
+        } detachable lithium battery. It delivers up to ${typedModel.rangePasKm} km in pedal assist${
+          typedModel.rangeThrottleKm ? ` and ${typedModel.rangeThrottleKm} km on throttle` : ''
+        }, engineered for ${typedModel.tagline.toLowerCase()}.`
 
     // Running cost calculations
-    // Battery Wh to kWh
     const batteryKwh = (typedModel.batteryCapacityWh ?? 360) / 1000
     const electricityRate = 7.0 // ₹7.00 per unit benchmark
     const costPerFullCharge = (batteryKwh * electricityRate).toFixed(2)
@@ -189,46 +245,75 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
       .filter((m): m is EparvModel => Boolean(m))
 
     // FAQs for model
-    const faqs = [
-      {
-        question: `What is the real-world range of ${typedModel.name}?`,
-        answer: `${typedModel.name} delivers up to ${typedModel.rangePasKm} km per charge on Pedal Assist (PAS) and up to ${typedModel.rangeThrottleKm} km on Pure Throttle mode. Real range may vary slightly depending on rider payload, tyre pressure, and road slope (${typedModel.rangeTestNote}).`,
-      },
-      {
-        question: `How do I charge the battery of ${typedModel.name}?`,
-        answer: `The ${typedModel.batteryVoltageV}V ${typedModel.batteryCapacityAh}Ah lithium-ion battery pack is key-secured and fully detachable. You can remove it and plug it into any standard 5A household 220V wall socket. A full recharge takes just ${typedModel.chargeTimeHours} hours.`,
-      },
-      {
-        question: `What is the maximum rider weight or payload capacity?`,
-        answer: `${typedModel.name} is engineered with a reinforced high-tensile frame designed to safely support a maximum payload of ${typedModel.payloadKg} kg.`,
-      },
-      {
-        question: `Can I ride ${typedModel.name} in the rain and waterlogged roads?`,
-        answer: `Yes. All core electronic components, including the ${typedModel.motorPowerW}W BLDC hub motor, battery casing, and wiring harness, are water-resistant for heavy monsoon riding. Avoid submerging the motor hub in standing deep flood waters.`,
-      },
-      {
-        question: `What is the warranty coverage for ${typedModel.name}?`,
-        answer: `Eparv provides a ${typedModel.warrantyFrameMonths}-month (5-year) frame warranty, a ${typedModel.warrantyMotorMonths}-month (2-year) motor warranty, and a ${typedModel.warrantyBatteryMonths}-month (1-year) replacement warranty on the lithium battery pack.`,
-      },
-      {
-        question: `Can I get a doorstep test ride of ${typedModel.name}?`,
-        answer: `Yes, you can schedule a free doorstep test ride. Our regional coordinator will arrange a test ride slot at your doorstep or nearest authorized showroom in your city.`,
-      },
-      ...(typedModel.id === 'lahari'
-        ? [
-            {
-              question: 'How is Eparv Lahari different from Eparv Savitri?',
-              answer:
-                'While both Lahari and Savitri share high-efficiency 250W BLDC powertrains and 110 km extended range, they serve distinct rider profiles. Lahari is an ergonomic touring cruiser with a front telescopic suspension fork, relaxed riding posture, and 27.5-inch alloy wheels designed for long-distance commutes and touring. Savitri is a classic heavy-duty utility roadster with a rigid frame, upright seating posture, full-wrap mudguards, and an integrated heavy-duty steel rear cargo carrier designed for shopkeepers, senior citizens, and delivery transport.',
-            },
-            {
-              question: 'Is EMI or financing available for Eparv Lahari?',
-              answer:
-                'Yes, EMI options are available on leading credit cards, debit cards, and through authorized dealer finance partners. Monthly instalments start from approximately ₹1,950/month. Enquire below or connect via WhatsApp for instant eligibility verification.',
-            },
-          ]
-        : []),
-    ]
+    const faqs = isKit
+      ? [
+          {
+            question: `What is included in the ${typedModel.name}?`,
+            answer:
+              'The kit includes a 250W BLDC hub motor, internal 36V Li-ion NMC battery (6.6Ah / 7.8Ah) with key, 36V 17A DC controller, 42V 2A smart charger, brake levers, throttle grip, LED light, pedal-assist sensor and fasteners.',
+          },
+          {
+            question: `What warranty comes with the ${typedModel.name}?`,
+            answer:
+              'It includes 24 months warranty on the 250W BLDC motor, 12 months warranty on the 36V Li-ion NMC battery, and 6 months warranty on the 17A controller and 42V 2A smart charger.',
+          },
+          {
+            question: 'Which brake systems are compatible with this conversion kit?',
+            answer:
+              'The kit is compatible with mechanical dual disc brake systems and includes e-brake cut-off levers for safe motor disconnect while braking.',
+          },
+          {
+            question: 'How long does the battery take to charge?',
+            answer:
+              'Using the supplied 42V 2A smart charger (AC 100-240V 50/60Hz input), the 36V Li-ion battery pack charges in approximately 2 to 3 hours.',
+          },
+        ]
+      : [
+          {
+            question: `What is the real-world range of ${typedModel.name}?`,
+            answer: `${typedModel.name} delivers up to ${typedModel.rangePasKm} km per charge on Pedal Assist (PAS)${
+              typedModel.rangeThrottleKm ? ` and up to ${typedModel.rangeThrottleKm} km on Pure Throttle mode` : ''
+            }. Real range may vary slightly depending on rider payload, tyre pressure, and road slope (${typedModel.rangeTestNote}).`,
+          },
+          {
+            question: `How do I charge the battery of ${typedModel.name}?`,
+            answer: `The ${typedModel.batteryVoltageV}V ${typedModel.batteryCapacityAh ?? ''}Ah lithium-ion battery pack charges via any standard 5A household 220V wall socket in approximately ${typedModel.chargeTimeHours ?? 3} hours.`,
+          },
+          ...(typedModel.payloadKg
+            ? [
+                {
+                  question: `What is the maximum rider weight or payload capacity?`,
+                  answer: `${typedModel.name} is engineered with a reinforced high-tensile frame designed to safely support a maximum payload of ${typedModel.payloadKg} kg.`,
+                },
+              ]
+            : []),
+          {
+            question: `Can I ride ${typedModel.name} in the rain and waterlogged roads?`,
+            answer: `Yes. All core electronic components, including the ${typedModel.motorPowerW}W BLDC hub motor, battery casing, and wiring harness, are water-resistant for heavy monsoon riding. Avoid submerging the motor hub in standing deep flood waters.`,
+          },
+          {
+            question: `What is the warranty coverage for ${typedModel.name}?`,
+            answer: `Eparv provides a ${typedModel.warrantyFrameMonths ?? 60}-month frame warranty, a ${typedModel.warrantyMotorMonths ?? 24}-month motor warranty, and a ${typedModel.warrantyBatteryMonths ?? 12}-month replacement warranty on the lithium battery pack.`,
+          },
+          {
+            question: `Can I get a doorstep test ride of ${typedModel.name}?`,
+            answer: `Yes, you can schedule a free doorstep test ride. Our regional coordinator will arrange a test ride slot at your doorstep or nearest authorized showroom in your city.`,
+          },
+          ...(typedModel.id === 'lahari'
+            ? [
+                {
+                  question: 'How is Eparv Lahari different from Eparv Savitri?',
+                  answer:
+                    'While both Lahari and Savitri share high-efficiency 250W BLDC powertrains and 110 km extended range, they serve distinct rider profiles. Lahari is an ergonomic touring cruiser with a front telescopic suspension fork, relaxed riding posture, and 27.5-inch alloy wheels designed for long-distance commutes and touring. Savitri is a classic heavy-duty utility roadster with a rigid frame, upright seating posture, full-wrap mudguards, and an integrated heavy-duty steel rear cargo carrier designed for shopkeepers, senior citizens, and delivery transport.',
+                },
+                {
+                  question: 'Is EMI or financing available for Eparv Lahari?',
+                  answer:
+                    'Yes, EMI options are available on leading credit cards, debit cards, and through authorized dealer finance partners. Monthly instalments start from approximately ₹1,950/month. Enquire below or connect via WhatsApp for instant eligibility verification.',
+                },
+              ]
+            : []),
+        ]
 
     const relatedLinks = getRelatedLinksForModel(typedModel.id)
 
@@ -337,16 +422,33 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
           <div className="grid gap-10 lg:grid-cols-2 my-8">
             {/* Image Showcase */}
             <div className="space-y-4">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card to-muted flex items-center justify-center p-4">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-white to-slate-100 flex items-center justify-center p-4">
                 <img
                   src={typedModel.image}
-                  alt={`${typedModel.name} Electric Cycle`}
-                  className="w-full h-full object-contain max-h-[380px] drop-shadow-lg transition-transform duration-300 hover:scale-105"
+                  alt={headingTitle}
+                  className="w-full h-full object-contain max-h-[380px] mix-blend-multiply transition-transform duration-300 hover:scale-105"
                 />
                 <span className="absolute top-4 left-4 rounded-full bg-primary/10 border border-primary/20 px-3 py-1 text-xs font-bold text-primary">
                   {typedModel.badge}
                 </span>
               </div>
+              {galleryImages.length > 0 && (
+                <div className="grid grid-cols-3 gap-3">
+                  {galleryImages.map((img, idx) => (
+                    <div
+                      key={`${img.url}-${idx}`}
+                      className="aspect-[4/3] overflow-hidden rounded-xl border border-border bg-white p-2 flex items-center justify-center"
+                    >
+                      <img
+                        src={img.url}
+                        alt={img.alt}
+                        loading="lazy"
+                        className="h-full w-full object-contain mix-blend-multiply"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Title, Pricing & Highlights */}
@@ -362,7 +464,7 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
                 </div>
 
                 <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-                  {typedModel.name} Electric Cycle
+                  {headingTitle}
                 </h1>
                 <p className="mt-1 text-base text-muted-foreground">{typedModel.tagline}</p>
 
@@ -391,22 +493,51 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
 
                 {/* Key Spec Badges */}
                 <div className="grid grid-cols-2 gap-2 mt-5 text-xs">
-                  <div className="rounded-xl border border-border bg-card p-3">
-                    <div className="text-[10px] text-muted-foreground font-semibold">PAS Range</div>
-                    <div className="font-bold text-foreground">{typedModel.rangePasKm} km per charge</div>
-                  </div>
-                  <div className="rounded-xl border border-border bg-card p-3">
-                    <div className="text-[10px] text-muted-foreground font-semibold">Throttle Range</div>
-                    <div className="font-bold text-foreground">{typedModel.rangeThrottleKm} km per charge</div>
-                  </div>
-                  <div className="rounded-xl border border-border bg-card p-3">
-                    <div className="text-[10px] text-muted-foreground font-semibold">Motor Power</div>
-                    <div className="font-bold text-foreground">{typedModel.motorPowerW}W BLDC Hub</div>
-                  </div>
-                  <div className="rounded-xl border border-border bg-card p-3">
-                    <div className="text-[10px] text-muted-foreground font-semibold">Charging Time</div>
-                    <div className="font-bold text-foreground">{typedModel.chargeTimeHours} Hours (5A Socket)</div>
-                  </div>
+                  {isKit ? (
+                    <>
+                      <div className="rounded-xl border border-border bg-card p-3">
+                        <div className="text-[10px] text-muted-foreground font-semibold">Motor Power</div>
+                        <div className="font-bold text-foreground">{typedModel.motorPowerW}W BLDC Hub</div>
+                      </div>
+                      <div className="rounded-xl border border-border bg-card p-3">
+                        <div className="text-[10px] text-muted-foreground font-semibold">Battery Pack</div>
+                        <div className="font-bold text-foreground">
+                          {cmsDoc?.batteryCapacity || '36V 6.6Ah / 7.8Ah Li-ion'}
+                        </div>
+                      </div>
+                      <div className="rounded-xl border border-border bg-card p-3">
+                        <div className="text-[10px] text-muted-foreground font-semibold">Controller</div>
+                        <div className="font-bold text-foreground">DC 36V, 17A</div>
+                      </div>
+                      <div className="rounded-xl border border-border bg-card p-3">
+                        <div className="text-[10px] text-muted-foreground font-semibold">Motor Warranty</div>
+                        <div className="font-bold text-foreground">{typedModel.warrantyMotorMonths ?? 24} Months</div>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="rounded-xl border border-border bg-card p-3">
+                        <div className="text-[10px] text-muted-foreground font-semibold">PAS Range</div>
+                        <div className="font-bold text-foreground">{typedModel.rangePasKm} km per charge</div>
+                      </div>
+                      <div className="rounded-xl border border-border bg-card p-3">
+                        <div className="text-[10px] text-muted-foreground font-semibold">Throttle Range</div>
+                        <div className="font-bold text-foreground">
+                          {typedModel.rangeThrottleKm ? `${typedModel.rangeThrottleKm} km per charge` : 'Included'}
+                        </div>
+                      </div>
+                      <div className="rounded-xl border border-border bg-card p-3">
+                        <div className="text-[10px] text-muted-foreground font-semibold">Motor Power</div>
+                        <div className="font-bold text-foreground">{typedModel.motorPowerW}W BLDC Hub</div>
+                      </div>
+                      <div className="rounded-xl border border-border bg-card p-3">
+                        <div className="text-[10px] text-muted-foreground font-semibold">Charging Time</div>
+                        <div className="font-bold text-foreground">
+                          {typedModel.chargeTimeHours ?? 3} Hours (5A Socket)
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -443,6 +574,21 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
           {/* 3. Direct Answer Block */}
           <DirectAnswer text={directAnswer} className="my-10" />
 
+          {/* 3b. Full Product Overview */}
+          {(cmsDoc?.description || catalogMatch?.fullDescription) && (
+            <section className="my-10 rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-primary">Overview</div>
+              <h2 className="text-2xl font-bold text-foreground">About {typedModel.name}</h2>
+              {cmsDoc?.description ? (
+                <RichText data={cmsDoc.description} enableGutter={false} className="text-sm text-muted-foreground" />
+              ) : (
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {catalogMatch?.fullDescription}
+                </p>
+              )}
+            </section>
+          )}
+
           {/* 4. Complete Technical Spec Table */}
           <section className="my-14 space-y-4">
             <div>
@@ -451,7 +597,7 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
                 {typedModel.name} Specifications
               </h2>
             </div>
-            <SpecTable model={typedModel} />
+            <SpecTable model={typedModel} additionalSpecifications={additionalSpecs} />
           </section>
 
           {/* 5. Who Should Buy / Who Should Not Buy */}
@@ -496,45 +642,47 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
           </section>
 
           {/* 6. Running Cost Block */}
-          <section className="my-14 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/5 via-card to-background p-6 sm:p-8 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-              <Calculator className="size-3.5" />
-              <span>Electricity vs Petrol Maths</span>
-            </div>
-
-            <div>
-              <h2 className="text-2xl font-bold text-foreground">
-                Running Cost: Less Than ₹{costPerKm} Per Kilometer
-              </h2>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Formula: Battery ({typedModel.batteryCapacityWh} Wh = {batteryKwh.toFixed(3)} kWh) × Electricity (₹7.00/unit) ÷ Range ({pasRange} km) = ₹{costPerKm}/km
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-4 pt-2">
-              <div className="rounded-xl border border-border bg-card p-4">
-                <div className="text-[11px] text-muted-foreground">Full Charge Cost</div>
-                <div className="text-2xl font-extrabold text-foreground mt-1">₹{costPerFullCharge}</div>
-                <div className="text-[10px] text-muted-foreground mt-1">0.3 units electricity</div>
+          {!isKit && typedModel.rangePasKm && (
+            <section className="my-14 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/5 via-card to-background p-6 sm:p-8 space-y-6">
+              <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+                <Calculator className="size-3.5" />
+                <span>Electricity vs Petrol Maths</span>
               </div>
 
-              <div className="rounded-xl border border-border bg-card p-4">
-                <div className="text-[11px] text-muted-foreground">Monthly E-Cycle Cost (25 km/day)</div>
-                <div className="text-2xl font-extrabold text-foreground mt-1">₹{monthlyCostEparv}</div>
-                <div className="text-[10px] text-muted-foreground mt-1">Negligible power bill impact</div>
+              <div>
+                <h2 className="text-2xl font-bold text-foreground">
+                  Running Cost: Less Than ₹{costPerKm} Per Kilometer
+                </h2>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Formula: Battery ({typedModel.batteryCapacityWh ?? 360} Wh = {batteryKwh.toFixed(3)} kWh) × Electricity (₹7.00/unit) ÷ Range ({pasRange} km) = ₹{costPerKm}/km
+                </p>
               </div>
 
-              <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4">
-                <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">Monthly Petrol Savings</div>
-                <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">
-                  ₹{monthlySavings}
+              <div className="grid md:grid-cols-3 gap-4 pt-2">
+                <div className="rounded-xl border border-border bg-card p-4">
+                  <div className="text-[11px] text-muted-foreground">Full Charge Cost</div>
+                  <div className="text-2xl font-extrabold text-foreground mt-1">₹{costPerFullCharge}</div>
+                  <div className="text-[10px] text-muted-foreground mt-1">0.3 units electricity</div>
                 </div>
-                <div className="text-[10px] text-muted-foreground mt-1">Compared to 100cc petrol scooter</div>
-              </div>
-            </div>
-          </section>
 
-          {/* 7. Compare vs 2 Sibling Models */}
+                <div className="rounded-xl border border-border bg-card p-4">
+                  <div className="text-[11px] text-muted-foreground">Monthly E-Cycle Cost (25 km/day)</div>
+                  <div className="text-2xl font-extrabold text-foreground mt-1">₹{monthlyCostEparv}</div>
+                  <div className="text-[10px] text-muted-foreground mt-1">Negligible power bill impact</div>
+                </div>
+
+                <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4">
+                  <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">Monthly Petrol Savings</div>
+                  <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">
+                    ₹{monthlySavings}
+                  </div>
+                  <div className="text-[10px] text-muted-foreground mt-1">Compared to 100cc petrol scooter</div>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* 7. Compare vs Sibling Models */}
           {siblingModels.length > 0 && (
             <section className="my-14 space-y-6">
               <div>
@@ -561,8 +709,10 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
                       <td className="py-3 px-4 text-foreground">{typedModel.name} (Current)</td>
                       <td className="py-3 px-4 text-foreground">₹{typedModel.priceSelling?.toLocaleString('en-IN')}</td>
                       <td className="py-3 px-4 text-muted-foreground">{typedModel.motorPowerW}W</td>
-                      <td className="py-3 px-4 text-emerald-600 dark:text-emerald-400">{typedModel.rangePasKm} km</td>
-                      <td className="py-3 px-4 text-muted-foreground">{typedModel.fork ?? 'Rigid'}</td>
+                      <td className="py-3 px-4 text-emerald-600 dark:text-emerald-400">
+                        {typedModel.rangePasKm ? `${typedModel.rangePasKm} km` : '—'}
+                      </td>
+                      <td className="py-3 px-4 text-muted-foreground">{typedModel.fork ?? '—'}</td>
                       <td className="py-3 px-4 text-xs text-primary font-bold">Viewing Now</td>
                     </tr>
                     {siblingModels.map((sib) => (
@@ -570,7 +720,9 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
                         <td className="py-3 px-4 font-medium text-foreground">{sib.name}</td>
                         <td className="py-3 px-4 text-foreground">₹{sib.priceSelling?.toLocaleString('en-IN')}</td>
                         <td className="py-3 px-4 text-muted-foreground">{sib.motorPowerW}W</td>
-                        <td className="py-3 px-4 text-muted-foreground">{sib.rangePasKm} km</td>
+                        <td className="py-3 px-4 text-muted-foreground">
+                          {sib.rangePasKm ? `${sib.rangePasKm} km` : '—'}
+                        </td>
                         <td className="py-3 px-4 text-muted-foreground">{sib.fork ?? 'Rigid'}</td>
                         <td className="py-3 px-4">
                           <Link
@@ -641,37 +793,40 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
   }
 
   // Fallback to Payload CMS Product if not a standard model
+  let fallbackProduct: Product | undefined
   try {
-    const payload = await getPayload({ config: configPromise })
-    const result = await payload.find({
+    const fallbackPayload = await getPayload({ config: configPromise })
+    const result = await fallbackPayload.find({
       collection: 'products',
       limit: 1,
       where: { slug: { equals: decodedSlug } },
     })
+    fallbackProduct = result.docs?.[0]
+  } catch {
+    fallbackProduct = undefined
+  }
 
-    const product = result.docs?.[0]
-    if (product) {
-      return (
-        <article className="pb-24 pt-16">
-          <PayloadRedirects disableNotFound url={url} />
-          <div className="container max-w-5xl">
-            <Breadcrumbs
-              items={[
-                { label: 'Home', href: '/' },
-                { label: 'Electric Cycles', href: '/electric-cycles' },
-                { label: product.name },
-              ]}
-            />
-            <div className="mt-8">
-              <h1 className="text-3xl font-bold">{product.name}</h1>
-              {product.shortDescription && <p className="mt-2 text-muted-foreground">{product.shortDescription}</p>}
-            </div>
+  if (fallbackProduct) {
+    return (
+      <article className="pb-24 pt-16">
+        <PayloadRedirects disableNotFound url={url} />
+        <div className="container max-w-5xl">
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Electric Cycles', href: '/electric-cycles' },
+              { label: fallbackProduct.name },
+            ]}
+          />
+          <div className="mt-8">
+            <h1 className="text-3xl font-bold">{fallbackProduct.name}</h1>
+            {fallbackProduct.shortDescription && (
+              <p className="mt-2 text-muted-foreground">{fallbackProduct.shortDescription}</p>
+            )}
           </div>
-        </article>
-      )
-    }
-  } catch (e) {
-    // ignore
+        </div>
+      </article>
+    )
   }
 
   notFound()
