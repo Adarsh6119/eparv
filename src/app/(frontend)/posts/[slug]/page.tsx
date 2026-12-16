@@ -20,6 +20,7 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import RichText from '@/components/RichText'
 import { PostHero } from '@/heros/PostHero'
+import { renderGuideText } from '@/utilities/renderGuideText'
 
 type Args = {
   params: Promise<{
@@ -242,7 +243,7 @@ export default async function GuidePostPage({ params: paramsPromise }: Args) {
               <span className="font-semibold text-foreground">
                 Ready to upgrade your daily commute with zero petrol expenses?
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 {guide.moneyPageLinks.map((link, idx) => (
                   <Link
                     key={idx}
@@ -265,7 +266,7 @@ export default async function GuidePostPage({ params: paramsPromise }: Args) {
                 </h2>
                 {section.body && (
                   <p className="text-base text-muted-foreground leading-relaxed whitespace-pre-line">
-                    {section.body}
+                    {renderGuideText(section.body)}
                   </p>
                 )}
                 {section.table && (
@@ -294,7 +295,7 @@ export default async function GuidePostPage({ params: paramsPromise }: Args) {
                                     : 'text-muted-foreground'
                                 }`}
                               >
-                                {cell}
+                                {renderGuideText(cell)}
                               </td>
                             ))}
                           </tr>
@@ -310,7 +311,7 @@ export default async function GuidePostPage({ params: paramsPromise }: Args) {
                 )}
                 {section.afterTableBody && (
                   <p className="text-base text-muted-foreground leading-relaxed whitespace-pre-line">
-                    {section.afterTableBody}
+                    {renderGuideText(section.afterTableBody)}
                   </p>
                 )}
                 {section.subsections && section.subsections.length > 0 && (
@@ -321,7 +322,7 @@ export default async function GuidePostPage({ params: paramsPromise }: Args) {
                           {sub.subheading}
                         </h3>
                         <p className="text-base text-muted-foreground leading-relaxed whitespace-pre-line">
-                          {sub.body}
+                          {renderGuideText(sub.body)}
                         </p>
                       </div>
                     ))}

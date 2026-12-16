@@ -558,6 +558,8 @@ Choose Eparv Panther if:
       { anchor: 'Eparv Lahari 110 km', url: '/electric-cycles/eparv-lahari' },
     ],
     siblingPostSlugs: [
+      'best-electric-cycle-under-30000',
+      'best-range-electric-cycle-in-india',
       'eparv-vs-emotorad-electric-cycle',
       'five-questions-before-buying-an-electric-cycle',
       'electric-cycles-explained',
@@ -835,6 +837,377 @@ A useful rule: choose a cycle whose claimed range is comfortably higher than you
         question: 'Can I try an electric cycle before buying?',
         answer:
           'Eparv offers free test rides at your doorstep or at an authorised dealer across supported cities.',
+      },
+    ],
+  },
+
+  'best-electric-cycle-under-30000': {
+    slug: 'best-electric-cycle-under-30000',
+    url: '/posts/best-electric-cycle-under-30000',
+    title: 'Best Electric Cycle Under ₹30,000 in India (2026)',
+    metaTitle: 'Best Electric Cycle Under ₹30,000 in India (2026) | Eparv',
+    metaDescription:
+      'Looking for the best electric cycle under 30000? Compare price, range and warranty of top e-cycles in India and book a free Eparv test ride.',
+    isPillar: false,
+    primaryKeyword: 'best electric cycle under 30000',
+    secondaryKeywords: [
+      'best electric cycle under 30000 in india',
+      'electric cycle under 30000',
+      'eparv satya price',
+      'eparv panther price',
+      'eparv visalka',
+      'eparv lahari',
+    ],
+    author: 'Eparv Product Team',
+    authorRole: 'EV Mobility & Product Evaluation Group',
+    lastReviewedDate: '2026-12-16',
+    readTimeMinutes: 7,
+    disclosure:
+      'Eparv makes electric cycles, and five models in this comparison are ours. Prices and specs can change, so confirm them with the seller before you buy.',
+    directAnswer:
+      'The best electric cycle under 30000 for most riders is the one that covers your daily distance with some battery to spare and has a clear warranty. A budget of ₹30,000 gives you real choice, from simple city commuters to long-range models.',
+    directAnswerKeyPoints: [
+      'Best for daily commuting: Eparv Satya or Eparv Panther, ₹24,999, 55 km range',
+      'Best with front suspension: Eparv Visalka, ₹26,999',
+      'Most powerful motor: Eparv Lahari, ₹26,999, 350W',
+      'Comfort roadster: Eparv Savitri, ₹24,999',
+    ],
+    moneyPageLinks: [
+      { anchor: 'Book a free Eparv test ride', url: '/book-test-ride' },
+      { anchor: 'Electric cycles under ₹25,000', url: '/electric-cycle-under-25000' },
+      { anchor: 'Best electric cycle in India', url: '/posts/best-electric-cycle-in-india' },
+    ],
+    siblingPostSlugs: [
+      'best-electric-cycle-in-india',
+      'electric-cycles-explained',
+      'electric-cycle-license-rto-rules-india',
+      'electric-cycle-real-range-pas-vs-throttle',
+    ],
+    sections: [
+      {
+        heading: 'Best electric cycles under ₹30,000 compared',
+        table: {
+          headers: ['Electric cycle', 'Price', 'Range', 'Motor', 'Top speed', 'Best for'],
+          rows: [
+            ['Eparv Satya', 'From ₹24,999', '55 km', '250W', '25 km/h', 'Daily commute'],
+            [
+              'Eparv Panther',
+              'From ₹24,999',
+              '55 km',
+              '250W',
+              '25 km/h',
+              'City rides, all-black look',
+            ],
+            ['Eparv Savitri', 'From ₹24,999', '40 km', '250W', '25 km/h', 'Comfort roadster'],
+            [
+              'Eparv Visalka',
+              'From ₹26,999',
+              '40 km',
+              '250W',
+              '25 km/h',
+              'Front suspension, trail style',
+            ],
+            ['Eparv Lahari', 'From ₹26,999', '40 km', '350W', '35 km/h', 'More power'],
+            [
+              'Stryder Amped 27.5T',
+              'About ₹24,500',
+              'Up to 35 km',
+              'Confirm with brand',
+              '25 km/h',
+              'Chain-drive feel',
+            ],
+            [
+              'Voltebyk Hybrid 7.8Ah',
+              'About ₹24,990',
+              'Confirm with brand',
+              'Confirm with brand',
+              'Confirm with brand',
+              'Entry-level hybrid',
+            ],
+            ['Hero Lectro H5', 'About ₹29,000', 'About 30 km', '250W', '25 km/h', 'Short trips'],
+          ],
+          caption:
+            'Eparv prices are starting prices. Other brands’ prices are approximate, seen in October–November 2026. Real range depends on riding mode, load and terrain. All Eparv models carry a 5-year frame, 24-month motor and 12-month battery warranty.',
+        },
+      },
+      {
+        heading: '1. Eparv Satya: best value under ₹30,000',
+        body: `Price: from ₹24,999 · Range: 55 km · Motor: 250W BLDC hub · Battery: 36V, 6.6Ah or 7.8Ah, detachable · Top speed: 25 km/h · Charging: 2–3 hours
+
+The Satya is a step-through city commuter, so getting on and off is easy. You get dual disc brakes, a motor cut-off when you brake, a digital LCD and a reinforced frame with a listed payload of about 110–140 kg. The battery comes off with a key, so you can charge it indoors on a standard 5A socket.
+
+• Why buy it: 55 km range, step-through comfort and quick charging
+• Keep in mind: it is a simple commuter, so look elsewhere if you want multiple gears or a 10Ah+ battery
+• Tip: ask which battery option the starting price includes
+
+[See the Eparv Satya](https://eparvmotors.com/electric-cycles/eparv-satya)`,
+      },
+      {
+        heading: '2. Eparv Panther: all-black city commuter',
+        body: `Price: from ₹24,999 · Range: 55 km · Motor: 250W · Top speed: 25 km/h
+
+The Panther is a sleek, all-black step-through e-bike. It matches the Satya on price, range and motor, so choose by the look and test ride you prefer.
+
+[See the Eparv Panther](https://eparvmotors.com/electric-cycles/eparv-panther)`,
+      },
+      {
+        heading: '3. Eparv Savitri: comfort roadster',
+        body: `Price: from ₹24,999 · Range: 40 km · Motor: 250W · Top speed: 25 km/h
+
+The Savitri is a practical roadster for everyday city rides. It suits riders who like an upright, traditional cycle.
+
+[See the Eparv Savitri](https://eparvmotors.com/electric-cycles/eparv-savitri)`,
+      },
+      {
+        heading: '4. Eparv Visalka: front suspension',
+        body: `Price: from ₹26,999 · Range: 40 km · Motor: 250W · Top speed: 25 km/h
+
+The Visalka is an off-road, trail-style MTB. Its front suspension helps on broken and uneven roads.
+
+[See the Eparv Visalka](https://eparvmotors.com/electric-cycles/eparv-visalka)`,
+      },
+      {
+        heading: '5. Eparv Lahari: most powerful motor',
+        body: `Price: from ₹26,999 · Range: 40 km · Motor: 350W · Top speed: 35 km/h
+
+The Lahari is a cruiser with multiple battery options, a touring saddle and front suspension. Its 350W motor and 35 km/h top speed are higher than the other models here.
+
+• Why buy it: more power and better comfort on longer rides
+• Keep in mind: it is above the 250W and 25 km/h low-speed limits, so confirm licence and registration rules before buying
+
+[See the Eparv Lahari](https://eparvmotors.com/electric-cycles/eparv-lahari)`,
+      },
+      {
+        heading: '6. Stryder Amped 27.5T',
+        body: `Price: about ₹24,500 · Battery: 8.7Ah · Range: up to 35 km
+
+The Amped has a chain drive, throttle mode and pedal assist, so it feels close to a regular cycle. It fits a daily commute of around 10–12 km each way with nightly charging. Ask for the warranty terms in writing.`,
+      },
+      {
+        heading: '7. Voltebyk Hybrid 7.8Ah',
+        body: `Price: about ₹24,990 · Battery: 36V 7.8Ah
+
+This is an entry-level hybrid sold mainly online. A larger 13Ah version is listed at about ₹31,990, which is above this budget. Check the current range and warranty on the brand’s page before ordering.`,
+      },
+      {
+        heading: '8. Hero Lectro H5',
+        body: `Price: about ₹29,000 · Range: about 30 km · Charging: 3–4 hours
+
+The H5 is a single-speed 27.5-inch cycle for short, flat trips. Its main draw is the familiar brand. A retailer listing says extended warranty needs registration within 7 days of purchase, so read the terms.
+
+Looking to spend less? See our [electric cycles under ₹25,000](https://eparvmotors.com/electric-cycle-under-25000). If you need a foldable model, the Eparv Fold X starts at ₹31,999, slightly above this budget.`,
+      },
+      {
+        heading: 'Which one should you choose?',
+        table: {
+          headers: ['Your need', 'Our pick'],
+          rows: [
+            ['Office or college commute', 'Eparv Satya or Panther'],
+            ['Traditional, upright ride', 'Eparv Savitri'],
+            ['Uneven roads', 'Eparv Visalka'],
+            ['More power', 'Eparv Lahari'],
+            ['Regular-cycle feel with a chain drive', 'Stryder Amped'],
+            ['Familiar big brand', 'Hero Lectro H5'],
+          ],
+        },
+      },
+      {
+        heading: 'What to check before buying',
+        body: `• Range: pick a claimed range comfortably higher than your daily round trip.
+• Riding mode: compare pedal-assist range with pedal-assist range, and throttle with throttle.
+• Battery: check voltage, Ah rating and whether it is removable.
+• Warranty: ask separately about frame, motor and battery.
+• Brakes: prefer disc brakes with a motor cut-off.
+• Service: find out how spares and technicians reach your city.
+• Test ride: check seat height, comfort and handling on your own route.
+
+For the full comparison across budgets, read our guide to the [best electric cycle in India](https://eparvmotors.com/posts/best-electric-cycle-in-india).`,
+      },
+      {
+        heading: 'What does it cost to run?',
+        body: 'Eparv estimates the Satya’s running cost at around ₹0.05 per km. At 20 km a day for 26 days, that is 520 km and about ₹26 a month. Your actual cost depends on your electricity rate and riding style, and does not include maintenance or battery replacement.',
+      },
+      {
+        heading: 'Book a free test ride',
+        body: 'Shortlisted a model? [Book a free Eparv test ride](https://eparvmotors.com/book-test-ride) or [WhatsApp us on +91 99689 84030](https://wa.me/919968984030) for price, offers and delivery in your city.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which is the best electric cycle under 30000 in India?',
+        answer:
+          'For daily commuting, the Eparv Satya and Panther are strong choices with 55 km range at ₹24,999. For front suspension, consider the Visalka.',
+      },
+      {
+        question: 'How much range can I expect under ₹30,000?',
+        answer:
+          'The models compared here list about 30 km to 55 km. Real range changes with riding mode, rider weight, terrain and tyre pressure.',
+      },
+      {
+        question: 'Do I need a licence for these electric cycles?',
+        answer:
+          'An e-cycle within 250W motor power and 25 km/h assisted speed does not need a driving licence or RTO registration. The Eparv Lahari (350W, 35 km/h) is above these limits, so confirm the rules for it before buying.',
+      },
+      {
+        question: 'How long does charging take?',
+        answer:
+          'Most e-cycles take between 2 and 5 hours on a home socket, depending on battery size.',
+      },
+      {
+        question: 'Can I test ride before buying?',
+        answer:
+          'Yes. Eparv offers free test rides at your doorstep or at an authorised dealer in supported cities.',
+      },
+    ],
+  },
+
+  'best-range-electric-cycle-in-india': {
+    slug: 'best-range-electric-cycle-in-india',
+    url: '/posts/best-range-electric-cycle-in-india',
+    title: 'Highest Range Electric Cycles in India (2026): Claimed vs Real',
+    metaTitle: 'Best Range Electric Cycle in India (2026): Claimed vs Real',
+    metaDescription:
+      'Which is the best range electric cycle in India? Compare claimed range and price, understand real-world range and pick the right e-cycle for your commute.',
+    isPillar: false,
+    primaryKeyword: 'best range electric cycle in india',
+    secondaryKeywords: [
+      'highest range electric cycle in india',
+      'electric cycle claimed vs real range',
+      'eparv fold x 80 km',
+      'electric cycle battery wh range',
+    ],
+    author: 'Eparv Product Team',
+    authorRole: 'EV Mobility & Product Evaluation Group',
+    lastReviewedDate: '2026-12-16',
+    readTimeMinutes: 7,
+    disclosure:
+      'Eparv makes electric cycles, and some models below are ours. Confirm current price and specs with the seller before buying.',
+    directAnswer:
+      'Among the models compared here, the Motovolt Kivo long-range variant has the highest claimed range at up to 105 km. The best range electric cycle in India for you, though, depends on your daily distance and budget. In the Eparv line-up, the Fold X has the longest listed range at 80 km.',
+    moneyPageLinks: [
+      { anchor: 'Book a free Eparv test ride', url: '/book-test-ride' },
+      { anchor: 'Eparv Fold X (80 km)', url: '/electric-cycles/eparv-fold-x' },
+      { anchor: 'PAS vs throttle range guide', url: '/posts/electric-cycle-real-range-pas-vs-throttle' },
+    ],
+    siblingPostSlugs: [
+      'electric-cycle-real-range-pas-vs-throttle',
+      'best-electric-cycle-in-india',
+      'best-electric-cycle-under-30000',
+      'electric-cycles-explained',
+    ],
+    sections: [
+      {
+        heading: 'Highest range electric cycles compared',
+        table: {
+          headers: ['Electric cycle', 'Claimed range', 'Price', 'Good fit for'],
+          rows: [
+            [
+              'Motovolt Kivo (Long Range)',
+              'Up to 105 km',
+              'About ₹40,700 ([Motovolt](https://motovolt.co/products/kivo-1))',
+              'Longest distances',
+            ],
+            [
+              'EMotorad Viper',
+              'Up to 85 km',
+              'About ₹66,999 ([source](https://epochindia.com/electric-cycle/))',
+              'Premium buyers',
+            ],
+            ['Eparv Fold X', '80 km', 'From ₹31,999', 'Folding, fat tyres'],
+            [
+              'EMotorad Doodle Pro',
+              'Up to 60 km',
+              'About ₹55,999 ([source](https://epochindia.com/electric-cycle/))',
+              'Folding fat-tyre style',
+            ],
+            ['Eparv Satya', '55 km', 'From ₹24,999', 'Daily commute'],
+            ['Eparv Panther', '55 km', 'From ₹24,999', 'City rides'],
+            ['Eparv Visalka', '40 km', 'From ₹26,999', 'Front suspension'],
+            ['Eparv Savitri', '40 km', 'From ₹24,999', 'Comfort roadster'],
+            ['Eparv Lahari', '40 km', 'From ₹26,999', '350W motor'],
+          ],
+          caption:
+            'These are brand or listing claims checked in December 2026, not our test results. These are pedal cycles with electric assist, not electric motorcycles, which quote far higher ranges.',
+        },
+      },
+      {
+        heading: 'Claimed range vs real range',
+        body: `A claimed range is usually measured in favourable conditions: a lighter rider, flat road, steady speed and often pedal assist. Daily riding with traffic, stops and flyovers uses more battery.
+
+As a planning rule of thumb, count on about 60–75% of the claimed figure. This is an estimate for buying decisions, not a measured result for any model.`,
+        table: {
+          headers: ['Claimed range', 'Plan for about'],
+          rows: [
+            ['105 km', '63–79 km'],
+            ['80 km', '48–60 km'],
+            ['55 km', '33–41 km'],
+            ['40 km', '24–30 km'],
+          ],
+        },
+      },
+      {
+        heading: 'What reduces your range',
+        body: `• Throttle use: the motor does all the work, so the battery drains faster than with pedal assist.
+• Weight: a heavier rider or a loaded carrier needs more power.
+• Slopes and flyovers: climbing draws much more current.
+• Stop-and-go traffic: repeated starts cost energy.
+• Low tyre pressure and headwind: both add resistance.
+• Battery age: capacity falls gradually with charge cycles.
+
+Read more in our guide to [pedal assist vs throttle range](https://eparvmotors.com/posts/electric-cycle-real-range-pas-vs-throttle).`,
+      },
+      {
+        heading: 'Check battery size, not only kilometres',
+        body: 'Battery capacity in watt-hours (Wh) equals voltage × amp-hours (Ah). A 36V, 7.8Ah battery holds about 281 Wh, while a 36V, 13Ah battery holds about 468 Wh. With the same rider, road and riding mode, the bigger battery goes farther, but it usually costs and weighs more.',
+      },
+      {
+        heading: 'How to test real range yourself',
+        body: `1. Charge the battery fully.
+2. Ride your usual route with your usual load.
+3. Use one riding mode throughout.
+4. Note the distance on a phone GPS app until the assist cuts off or weakens sharply.
+5. Compare that distance with the claim.
+
+On a short test ride you cannot drain the battery, so ask the seller which mode and rider weight the claim assumes.`,
+      },
+      {
+        heading: 'How much range do you need?',
+        body: 'Take your daily round trip and choose a claimed range at least twice that figure. This leaves room for real-world loss and battery ageing.',
+        table: {
+          headers: ['Daily round trip', 'Claimed range to look for', 'Eparv option'],
+          rows: [
+            ['Up to 20 km', '40 km or more', 'Savitri, Visalka'],
+            ['20–27 km', '55 km or more', 'Satya, Panther'],
+            ['27–40 km', '80 km or more', 'Fold X'],
+            ['Above 40 km', '105 km, or recharge midway', 'Compare long-range batteries'],
+          ],
+        },
+      },
+      {
+        heading: 'Find your range with a test ride',
+        body: 'See our full guide to the [best electric cycle in India](https://eparvmotors.com/posts/best-electric-cycle-in-india), or [book a free Eparv test ride](https://eparvmotors.com/book-test-ride). You can also [WhatsApp us on +91 99689 84030](https://wa.me/919968984030).',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which electric cycle has the best range in India?',
+        answer:
+          'Of the models compared here, the Motovolt Kivo long-range variant claims the most, up to 105 km. Range claims change, so check the latest specification.',
+      },
+      {
+        question: 'Why is my real range lower than claimed?',
+        answer:
+          'Rider weight, throttle use, slopes, traffic, tyre pressure and battery age all reduce it.',
+      },
+      {
+        question: 'Does pedal assist increase range?',
+        answer:
+          'Yes. You share the work with the motor, so the battery lasts longer than on throttle alone.',
+      },
+      {
+        question: 'Is a higher range worth the extra money?',
+        answer:
+          'Only if your daily distance needs it. For a short commute, a smaller battery costs less and is lighter.',
       },
     ],
   },
