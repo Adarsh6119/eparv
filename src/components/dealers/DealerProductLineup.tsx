@@ -1,9 +1,10 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 import { ArrowRight, BatteryCharging, Gauge, ShieldCheck, Zap } from 'lucide-react'
 
-import { MODEL_LIST, type EparvModel } from '@/data/models'
+import { getModelBySlug, MODEL_LIST, type EparvModel } from '@/data/models'
+import { findStudioImage, studioSrcSet } from '@/data/studioImages'
+import { DealerModelImage } from './DealerModelImage'
 
 interface DealerProductLineupProps {
   locationLabel?: string
@@ -53,32 +54,42 @@ export const DealerProductLineup: React.FC<DealerProductLineupProps> = ({
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {models.map((model) => (
-            <div
-              key={model.id}
-              className="rounded-2xl border border-border bg-card p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-primary/40 transition-colors"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-primary">
-                    {model.category}
-                  </span>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${model.badgeColor}`}
-                  >
-                    {model.badge}
-                  </span>
-                </div>
+          {models.map((model) => {
+            const studio = findStudioImage(model.slug, model.name)
+            const staticFallback =
+              studio?.card ??
+              getModelBySlug(model.cleanSlug || model.slug || model.id)?.image ??
+              '/cycles/panther.png'
+            const primarySrc = studio?.card ?? (model.image || staticFallback)
+            const primarySrcSet = studio ? studioSrcSet(studio) : undefined
 
-                <div className="relative h-36 w-full rounded-xl bg-muted/40 border border-border/60 overflow-hidden flex items-center justify-center p-3">
-                  <Image
-                    src={model.image}
-                    alt={`${model.name} electric cycle`}
-                    width={260}
-                    height={140}
-                    className="h-full w-auto object-contain"
-                  />
-                </div>
+            return (
+              <div
+                key={model.id}
+                className="rounded-2xl border border-border bg-card p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-primary/40 transition-colors"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary">
+                      {model.category}
+                    </span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${model.badgeColor}`}
+                    >
+                      {model.badge}
+                    </span>
+                  </div>
+
+                  <div className="relative h-36 w-full rounded-xl bg-[radial-gradient(120%_100%_at_50%_30%,#ffffff_0%,#f1f5f8_60%,#e5ecf1_100%)] border border-border/60 overflow-hidden flex items-center justify-center p-3">
+                    <DealerModelImage
+                      src={primarySrc}
+                      srcSet={primarySrcSet}
+                      sizes={studio ? '(min-width: 1024px) 320px, (min-width: 640px) 45vw, 90vw' : undefined}
+                      fallbackSrc={staticFallback}
+                      alt={`${model.name} electric cycle`}
+                      className="h-full w-auto max-w-full object-contain mix-blend-multiply"
+                    />
+                  </div>
 
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="text-lg font-extrabold text-foreground">{model.name}</h3>
@@ -139,7 +150,8 @@ export const DealerProductLineup: React.FC<DealerProductLineupProps> = ({
                 <ArrowRight className="size-3.5" />
               </Link>
             </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

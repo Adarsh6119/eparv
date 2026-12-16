@@ -102,4 +102,19 @@ describe('Dealership pages & sitemap', () => {
     expect(cityHtml).toContain('Eparv Electric Cycle Lineup for Lucknow Showrooms')
     expect(cityHtml).toContain('What to Keep Ready for Your Lucknow Application')
   })
+
+  it('renders dealer lineup images directly without /_next/image optimization URLs', () => {
+    const delhiMeta = DEALERSHIP_STATES.find((s) => s.stateSlug === 'delhi-ncr')!
+    const delhiCities = getDealershipCitiesByState('delhi-ncr', { includeNonIndexable: true })
+    const html = renderToStaticMarkup(
+      React.createElement(DealershipStateView, { stateMeta: delhiMeta, cities: delhiCities }),
+    )
+
+    expect(html).not.toContain('/_next/image')
+    expect(html).toContain('/cycles/hero/visalka-card.webp')
+    expect(html).toContain('/cycles/hero/panther-card.webp')
+    expect(html).toContain('/cycles/hero/lahari-card.webp')
+    expect(html).toContain('/cycles/hero/savitri-card.webp')
+    expect(html).toContain('/cycles/hero/satya-card.webp')
+  })
 })
